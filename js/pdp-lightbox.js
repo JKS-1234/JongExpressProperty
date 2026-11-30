@@ -1,43 +1,83 @@
-// Minimal image-gallery lightbox for individual static property pages.
-// window.lightboxGalleries and window.currentGalleryId are set inline
-// in each generated properties/<slug>/index.html page.
+const gallery = document.querySelector('.seo-main .gallery');
 
-function openLightbox(galleryId, imgIndex) {
-    currentGalleryId = galleryId;
-    currentImageIndex = imgIndex;
-    updateLightboxView();
-    const lightbox = document.getElementById('lightbox');
-    if (lightbox) lightbox.style.display = 'block';
-}
+if (gallery) {
+    const photos = Array.from(gallery.querySelectorAll('img'));
 
-function closeLightbox() {
-    const lightbox = document.getElementById('lightbox');
-    if (lightbox) lightbox.style.display = 'none';
-}
+    if (photos.length) {
+        const dialog = document.createElement('dialog');
+        dialog.className = 'property-lightbox';
+        dialog.setAttribute('aria-label', 'Property photo viewer');
 
-function changeLightboxImage(direction) {
-    let gallery = window.lightboxGalleries[currentGalleryId];
-    if (!gallery) return;
+        const closeButton = document.createElement('button');
+        closeButton.type = 'button';
+        closeButton.className = 'lightbox-control lightbox-close';
+        closeButton.setAttribute('aria-label', 'Close photo viewer');
+        closeButton.textContent = '\u00d7';
 
-    currentImageIndex += direction;
-    if (currentImageIndex >= gallery.length) currentImageIndex = 0;
-    else if (currentImageIndex < 0) currentImageIndex = gallery.length - 1;
+        const previousButton = document.createElement('button');
+        previousButton.type = 'button';
+        previousButton.className = 'lightbox-control lightbox-previous';
+        previousButton.setAttribute('aria-label', 'Previous photo');
+        previousButton.textContent = '\u2039';
 
-    updateLightboxView();
-}
+        const image = document.createElement('img');
+        image.className = 'lightbox-image';
 
-function updateLightboxView() {
-    let gallery = window.lightboxGalleries[currentGalleryId];
-    const imgEl = document.getElementById('lightbox-img');
-    const captionEl = document.getElementById('lightbox-caption');
+        const nextButton = document.createElement('button');
+        nextButton.type = 'button';
+        nextButton.className = 'lightbox-control lightbox-next';
+        nextButton.setAttribute('aria-label', 'Next photo');
+        nextButton.textContent = '\u203a';
 
-    if (imgEl && gallery) imgEl.src = gallery[currentImageIndex];
-    if (captionEl && gallery) captionEl.innerText = `📸 Image ${currentImageIndex + 1} of ${gallery.length}`;
-}
+        const caption = document.createElement('p');
+        caption.className = 'lightbox-caption';
+        caption.setAttribute('role', 'status');
+        caption.setAttribute('aria-live', 'polite');
 
-function slideImage(sliderId, direction) {
-    const slider = document.getElementById(sliderId);
-    if (!slider) return;
-    const scrollAmount = slider.clientWidth;
-    slider.scrollBy({ left: scrollAmount * direction, behavior: 'smooth' });
+        dialog.append(closeButton, previousButton, image, nextButton, caption);
+        document.body.appendChild(dialog);
+
+        let currentIndex = 0;
+
+        function showPhoto(index) {
+            currentIndex = (index + photos.length) % photos.length;
+            image.src = photos[currentIndex].currentSrc || photos[currentIndex].src;
+            image.alt = photos[currentIndex].alt;
+            caption.textContent = `Photo ${currentIndex + 1} of ${photos.length}`;
+        }
+
+        photos.forEach((photo, index) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'gallery-photo';
+            button.setAttribute('aria-label', `View photo ${index + 1} of ${photos.length} fullscreen`);
+            photo.parentNode.insertBefore(button, photo);
+            button.appendChild(photo);
+            button.addEventListener('click', () => {
+                showPhoto(index);
+                dialog.showModal();
+            });
+        });
+
+        if (photos.length === 1) {
+            previousButton.hidden = true;
+            nextButton.hidden = true;
+        }
+
+        closeButton.addEventListener('click', () => dialog.close());
+        previousButton.addEventListener('click', () => showPhoto(currentIndex - 1));
+        nextButton.addEventListener('click', () => showPhoto(currentIndex + 1));
+        dialog.addEventListener('click', event => {
+            if (event.target === dialog) dialog.close();
+        });
+        dialog.addEventListener('keydown', event => {
+            if (event.key === 'ArrowLeft' && photos.length > 1) {
+                event.preventDefault();
+                showPhoto(currentIndex - 1);
+            } else if (event.key === 'ArrowRight' && photos.length > 1) {
+                event.preventDefault();
+                showPhoto(currentIndex + 1);
+            }
+        });
+    }
 }

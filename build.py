@@ -375,10 +375,11 @@ def site_footer(ctx):
             f'  {WECHAT_WIDGET}')
 
 
-def page_shell(ctx, *, title, desc, path, og_image, body, jsonld=(), robots=None):
+def page_shell(ctx, *, title, desc, path, og_image, body, jsonld=(), robots=None, lightbox=False):
     url = SITE + path
     ld = ''.join(f'\n  <script type="application/ld+json">\n{js_json(o)}\n  </script>' for o in jsonld)
     robots_tag = f'\n  <meta name="robots" content="{robots}" />' if robots else ''
+    lightbox_script = '\n   <script src="/js/pdp-lightbox.js" defer></script>' if lightbox else ''
     return f"""<!DOCTYPE html>
 <html lang="en-MY">
 <head>
@@ -409,7 +410,7 @@ def page_shell(ctx, *, title, desc, path, og_image, body, jsonld=(), robots=None
   {site_header()}
 {body}
   {site_footer(ctx)}
-  <script src="/js/lang-switch.js" defer></script>
+  <script src="/js/lang-switch.js" defer></script>{lightbox_script}
 </body>
 </html>
 """
@@ -554,7 +555,7 @@ def build_property_page(ctx, l, listings):
                   "sku": l["slug"], "category": kind if l["status"] == 'sold' else f"{kind} for {sale_word(l)}", "url": page_url,
                   "brand": {"@type": "Brand", "name": BRAND}, "offers": offer}
     ld = [clean_ld(listing_ld), clean_ld(product_ld), clean_ld(breadcrumb_ld(trail))]
-    return page_shell(ctx, title=full_title, desc=desc, path=l["url"], og_image=abs_url(images[0]), body=body, jsonld=ld)
+    return page_shell(ctx, title=full_title, desc=desc, path=l["url"], og_image=abs_url(images[0]), body=body, jsonld=ld, lightbox=True)
 
 
 def price_range_sentence(group):
