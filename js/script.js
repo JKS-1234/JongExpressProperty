@@ -22,9 +22,35 @@ function slugify(value = '') {
         .replace(/^-+|-+$/g, '') || 'property';
 }
 
-function getPropertyPageUrl(title) {
+function getPropertyPageUrl(title, rowIndex) {
     const safeTitle = String(title || 'property').trim() || 'property';
-    return `https://jongexpressproperty.online/property/${slugify(safeTitle)}`;
+    const baseSlug = slugify(safeTitle);
+    let propertySlug = baseSlug;
+
+    if (Number.isInteger(rowIndex) && Array.isArray(window.allPropertyData)) {
+        const usedSlugs = new Set();
+        window.allPropertyData.slice(0, rowIndex).forEach(row => {
+            const previousTitle = String(row['Property Name'] || '').trim();
+            if (!previousTitle) return;
+
+            const previousBaseSlug = slugify(previousTitle);
+            let previousSlug = previousBaseSlug;
+            let suffix = 2;
+            while (usedSlugs.has(previousSlug)) {
+                previousSlug = `${previousBaseSlug}-${suffix}`;
+                suffix++;
+            }
+            usedSlugs.add(previousSlug);
+        });
+
+        let suffix = 2;
+        while (usedSlugs.has(propertySlug)) {
+            propertySlug = `${baseSlug}-${suffix}`;
+            suffix++;
+        }
+    }
+
+    return `https://jongexpressproperty.online/property/${propertySlug}`;
 }
 
 function getYouTubeEmbedUrl(url) {
@@ -304,7 +330,7 @@ function closeFullscreenImage() {
 // Enhanced share function that opens WhatsApp with property details
 function shareListing(title, index, price, address) {
     // Primary method: Share via native Web Share API with WhatsApp fallback
-    const propertyUrl = getPropertyPageUrl(title);
+    const propertyUrl = getPropertyPageUrl(title, index);
     const shareMessage = `Check out this property listing!\n\n📍 ${title}\n💰 ${price}\n📍 ${address}\n\n🔗 ${propertyUrl}`;
     
     if (navigator.share) {
@@ -462,6 +488,7 @@ function renderSimilarProperties(currentArea, currentType, currentName) {
         // Create a mini-card for the similar property
         const similarPropertyName = row['Property Name'];
         const similarWhatsappMsg = `Hi Jong, I'm interested in this property: ${similarPropertyName}`;
+        const propertyIndex = window.allPropertyData.indexOf(row);
         let card = `
             <div class="similar-card">
                 <img src="${localPhoto(String(row['Image Name'] || '').split(',')[0])}" alt="${similarPropertyName}" loading="lazy" decoding="async">
@@ -469,6 +496,7 @@ function renderSimilarProperties(currentArea, currentType, currentName) {
                     <h4>${similarPropertyName}</h4>
                     <p>${row['Price']}</p>
                     <a href="https://wa.me/60169242000?text=${encodeURIComponent(similarWhatsappMsg)}" target="_blank">💬 Inquire</a>
+                    <a class="listing-link" href="${getPropertyPageUrl(similarPropertyName, propertyIndex)}">🔗 View Listing</a>
                 </div>
             </div>
         `;

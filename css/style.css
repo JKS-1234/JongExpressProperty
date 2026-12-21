@@ -831,6 +831,7 @@ html, body {
 .similar-card-body h4 { font-size: 0.95rem; color: var(--primary); margin-bottom: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .similar-card-body p { color: var(--secondary); font-weight: bold; font-size: 1rem; margin-bottom: 10px; }
 .similar-card-body a { display: block; text-align: center; background: #25D366; color: white; padding: 10px; border-radius: 6px; text-decoration: none; font-size: 0.85rem; font-weight: bold; }
+.similar-card-body .listing-link { background: #3182ce; margin-top: 8px; }
 @media (max-width: 768px) {
     #similar-grid { gap: 12px; scroll-padding-left: 2px; padding-right: 20px; }
     .similar-card { flex-basis: 78%; max-width: none; }
