@@ -302,6 +302,7 @@ function openModal(index) {
     // Enhanced WhatsApp message with property details
     const whatsappMessage = `Hi Jong, I'm interested in this property:\n\n📍 ${title}\n💰 ${priceStr}\n📍 ${address}\n\nPlease tell me more details and arrange a viewing!`;
     document.getElementById('modal-whatsapp').href = `https://wa.me/60169242000?text=${encodeURIComponent(whatsappMessage)}`;
+    document.getElementById('modal-listing-link').href = getPropertyPageUrl(title, index);
     
     document.getElementById('modal-share-btn').onclick = function() {
         shareListing(title, index, priceStr, address);
