@@ -60,28 +60,50 @@
     btn.className = 'lang-btn';
     btn.setAttribute('aria-haspopup', 'listbox');
     btn.setAttribute('aria-expanded', 'false');
-    btn.textContent = '\uD83C\uDF10 ' + (current === 'en' ? 'Language' : cur.label.split(' ')[0]) + ' \u25BE';
 
     var menu = document.createElement('ul');
     menu.className = 'lang-menu';
     menu.setAttribute('role', 'listbox');
     menu.hidden = true;
-    LANGS.forEach(function (l) {
-      var li = document.createElement('li');
-      li.setAttribute('role', 'option');
-      li.textContent = l.label;
-      li.tabIndex = 0;
-      if (l.code === current) { li.className = 'active'; li.setAttribute('aria-selected', 'true'); }
-      var go = function () { if (l.code !== current) choose(l.code); else toggle(false); };
-      li.addEventListener('click', go);
-      li.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
-      menu.appendChild(li);
-    });
+
+    function updateUI(code) {
+      current = code;
+      var matched = LANGS.filter(function (l) { return l.code === code; })[0] || LANGS[0];
+      btn.textContent = '\uD83C\uDF10 ' + (code === 'en' ? 'Language' : matched.label.split(' ')[0]) + ' \u25BE';
+      Array.prototype.forEach.call(menu.children, function (item) {
+        var active = item.getAttribute('data-lang') === code;
+        item.className = active ? 'active' : '';
+        item.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+    }
 
     function toggle(open) {
       menu.hidden = !open;
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     }
+
+    LANGS.forEach(function (l) {
+      var li = document.createElement('li');
+      li.setAttribute('role', 'option');
+      li.setAttribute('data-lang', l.code);
+      li.textContent = l.label;
+      li.tabIndex = 0;
+      var go = function () {
+        if (l.code !== current) {
+          updateUI(l.code);
+          toggle(false);
+          choose(l.code);
+        } else {
+          toggle(false);
+        }
+      };
+      li.addEventListener('click', go);
+      li.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+      menu.appendChild(li);
+    });
+
+    updateUI(current);
+
     btn.addEventListener('click', function (e) { e.stopPropagation(); toggle(menu.hidden); });
     document.addEventListener('click', function () { toggle(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle(false); });
@@ -98,9 +120,39 @@
     }
   }
 
+  function initMobileNav() {
+    var header = document.querySelector('header');
+    var toggle = header && header.querySelector('.menu-toggle');
+    var nav = header && header.querySelector('nav');
+    if (!header || !toggle || !nav) return;
+
+    function setNav(open) {
+      header.classList.toggle('nav-open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    toggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setNav(!header.classList.contains('nav-open'));
+    });
+
+    nav.addEventListener('click', function (e) {
+      if (e.target && e.target.tagName === 'A') setNav(false);
+    });
+
+    document.addEventListener('click', function (e) {
+      if (header.classList.contains('nav-open') && !header.contains(e.target)) setNav(false);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && header.classList.contains('nav-open')) setNav(false);
+    });
+  }
+
   function init() {
     var host = document.getElementById('lang-switch');
     if (host) build(host);
+    initMobileNav();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

@@ -5,7 +5,7 @@
 .contact-fab-menu { position: absolute; bottom: calc(100% + 8px); left: 0; display: flex; flex-direction: column; gap: 6px; min-width: 160px; background: #fff; border-top: 4px solid var(--secondary, #d69e2e); border-radius: 10px; padding: 8px; box-shadow: 0 6px 24px rgba(0,0,0,0.3); }
 .contact-fab-menu[hidden] { display: none; }
 .contact-fab-menu a, .contact-fab-menu button { display: block; width: 100%; text-align: left; padding: 10px 14px; border: 0; border-radius: 6px; font: bold 15px 'Segoe UI', sans-serif; text-decoration: none; cursor: pointer; }
-.contact-fab-menu .contact-fab-wa { background: #25D366; color: #fff; }
+.contact-fab-menu .contact-fab-wa { background: #15803d; color: #fff; }
 .contact-fab-menu button { background: var(--primary, #1a365d); color: #fff; }
 .contact-fab-menu a:hover, .contact-fab-menu button:hover { filter: brightness(1.1); }
 .contact-fab-btn:focus-visible, .contact-fab-menu a:focus-visible, .contact-fab-menu button:focus-visible, .wechat-dialog button:focus-visible, .wechat-link:focus-visible { outline: 3px solid var(--secondary, #d69e2e); outline-offset: 2px; }
@@ -31,8 +31,9 @@ footer .wechat-link:hover { color: var(--secondary, #d69e2e); }
 .wechat-qr-panel p { margin: 0; color: #4a5568; font-size: 0.9rem; }
 .wechat-close { position: absolute; top: 6px; right: 8px; background: none; border: 0; font-size: 1.8rem; line-height: 1; color: #4a5568; cursor: pointer; padding: 4px 10px; }
 html.wechat-open { overflow: hidden; }
+body.modal-open .contact-fab { display: none; }
 
 @media (max-width: 600px) {
   .contact-fab { bottom: 14px; left: 12px; }
-  .contact-fab-btn { padding: 9px 14px; font-size: 14px; }
+  .contact-fab-btn { padding: 8px 13px; font-size: 13px; }
 }
