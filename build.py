@@ -191,10 +191,16 @@ def extract_facts(text):
 
 
 def parse_price(raw):
-    m = re.search(r'RM\s*([\d,]+(?:\.\d+)?)', str(raw or ''), re.I)
+    s = str(raw or '').strip()
+    m = re.search(r'RM\s*([\d,]+(?:\.\d+)?)(?:\s*(million|mil|k)\b|\s*(m)\b(?!\s*/))?', s, re.I)
     if not m:
         return None, 'Price on request'
     num = float(m.group(1).replace(',', ''))
+    suffix = (m.group(2) or m.group(3) or '').lower()
+    if suffix in ('m', 'mil', 'million'):
+        num *= 1_000_000
+    elif suffix == 'k':
+        num *= 1_000
     text = f"RM {num:,.0f}" if num == int(num) else f"RM {num:,.2f}"
     return num, text
 
@@ -334,7 +340,10 @@ def gtag_snippet():
 
 def site_header():
     links = ''.join(f'<a href="{h}">{escape_html(n)}</a>' for h, n in NAV_LINKS)
-    return f'<header><a href="/" class="logo">{BRAND}</a><nav style="display:flex;flex-wrap:wrap;align-items:center">{links}<div id="lang-switch"></div></nav></header>'
+    links += '<a href="/#contact">Contact<span class="notranslate">&nbsp;Jong</span></a>'
+    toggle = ('<button type="button" class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">'
+              '<span class="bar"></span><span class="bar"></span><span class="bar"></span></button>')
+    return f'<header><a href="/" class="logo"><span class="notranslate">{BRAND}</span></a>{toggle}<nav>{links}<div id="lang-switch"></div></nav></header>'
 
 
 def footer_links_html(indexable_areas, indexable_types):
@@ -343,6 +352,7 @@ def footer_links_html(indexable_areas, indexable_types):
     return (f'<div class="footer-cols"><div><h4>Miri Areas</h4><ul>{areas}</ul></div>'
             f'<div><h4>Property Types</h4><ul>{types}</ul></div>'
             f'<div><h4>{BRAND}</h4><ul><li><a href="/property/">All Miri listings</a></li><li><a href="/faq">FAQ</a></li>'
+            f'<li><a href="/privacy">Privacy Policy &amp; Terms</a></li>'
             f'<li><a href="https://wa.me/{PHONE_INTL}" rel="noopener">WhatsApp +60 16-924 2000</a></li>'
             f'<li><button type="button" class="wechat-link" data-wechat-open aria-haspopup="dialog">WeChat {WECHAT_ID}</button></li></ul></div></div>')
 
@@ -356,7 +366,7 @@ WECHAT_WIDGET = (
     '<div class="wechat-actions"><button type="button" data-wechat-copy aria-label="Copy WeChat ID ' + WECHAT_ID + '">Copy WeChat ID</button>'
     '<button type="button" data-wechat-qr aria-expanded="false" aria-controls="wechat-qr-panel">Scan QR</button></div>'
     '<p class="wechat-status" role="status" aria-live="polite"></p>'
-    '<div class="wechat-qr-panel" id="wechat-qr-panel" hidden><img src="/photos/wechat-qr.png" width="600" height="804" loading="lazy" alt="WeChat QR code for Jong (ivanjong0809)" />'
+    '<div class="wechat-qr-panel" id="wechat-qr-panel" hidden><img src="/photos/wechat-qr.png" width="600" height="804" decoding="async" alt="WeChat QR code for Jong (ivanjong0809)" />'
     '<p>Open WeChat &gt; Scan</p></div></div></div>\n'
     '  <script src="/js/wechat.js" defer></script>')
 
@@ -559,8 +569,8 @@ def build_property_page(ctx, l, listings):
 
 
 def price_range_sentence(group):
-    sales = [l["price_num"] for l in group if l["status"] == 'sale' and l["price_num"]]
-    rents = [l["price_num"] for l in group if l["status"] == 'rent' and l["price_num"]]
+    sales = [l["price_num"] for l in group if l["status"] == 'sale' and l["price_num"] and l["price_num"] >= 1000]
+    rents = [l["price_num"] for l in group if l["status"] == 'rent' and l["price_num"] and l["price_num"] >= 100]
     bits = []
     if sales:
         lo, hi = min(sales), max(sales)
@@ -691,11 +701,16 @@ def static_home_block(ctx, listings):
         for l in sorted(listings, key=lambda l: l["title"]))
     return f"""<section class="home-static-index" id="miri-property-index">
         <h2>Miri Property for Sale and Rent: Browse by Area and Type</h2>
-        <p>Looking for a house for sale in Miri, a house to rent, or a shoplot? Browse our verified listings by property type or neighbourhood, or open any individual listing below.</p>
+        <p>Looking for a house for sale in Miri, a house to rent, or a shoplot? Browse our verified listings by property type or neighbourhood, or explore our full listing directory.</p>
         <h3>Property types</h3><div class="chip-row">{t_chips}</div>
         <h3>Miri areas</h3><div class="chip-row">{a_chips}</div>
-        <h3>All current listings ({len(listings)})</h3>
-        <ul class="link-columns">{items}</ul>
+        <div class="directory-actions">
+            <a href="/property/" class="directory-cta">Browse All {len(listings)} Listings &rarr;</a>
+        </div>
+        <details class="directory-toggle">
+            <summary>View A&ndash;Z index of all {len(listings)} listings</summary>
+            <ul class="link-columns">{items}</ul>
+        </details>
     </section>"""
 
 
@@ -836,6 +851,8 @@ def main():
     entries = [("/", home), ("/property/", index_content)] + sitemap
     if os.path.exists("faq.html"):
         entries.append(("/faq", read_file("faq.html")))
+    if os.path.exists("privacy.html"):
+        entries.append(("/privacy", read_file("privacy.html")))
     out = []
     for path, content in entries:
         loc = SITE + path

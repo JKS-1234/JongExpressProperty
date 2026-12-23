@@ -37,6 +37,12 @@ header {
     font-size: 1.5rem;
     font-weight: bold;
     color: var(--secondary);
+    text-decoration: none;
+}
+header nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
 }
 nav a {
     color: white;
@@ -102,23 +108,29 @@ nav a:hover {
     text-align: center;
 }
 .contact-info {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 40px;
-    margin-top: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: 30px auto 0;
 }
 .info-block {
     background: var(--light);
-    padding: 20px;
-    border-radius: 8px;
-    min-width: 200px;
+    padding: 22px 20px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    word-break: break-word;
+}
+.info-block h3 {
+    color: var(--primary);
+    margin-bottom: 8px;
+    font-size: 1.05rem;
 }
 footer {
     background-color: var(--primary);
     color: white;
     text-align: center;
-    padding: 20px;
+    padding: 32px 5% 84px;
     margin-top: 20px;
 }
 .social-links a {
@@ -151,11 +163,14 @@ footer {
     border-radius: 8px;
     overflow: hidden;
     box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    width: 100%;
     max-width: 350px;
     text-align: left;
     transition: transform 0.3s ease;
     position: relative;
     cursor: pointer;
+    display: flex;
+    flex-direction: column;
 }
 .property-card:hover {
     transform: translateY(-5px);
@@ -254,7 +269,7 @@ footer {
 .whatsapp-btn {
     display: block;
     text-align: center;
-    background-color: #25D366;
+    background-color: #15803d;
     color: white;
     padding: 12px;
     text-decoration: none;
@@ -263,7 +278,25 @@ footer {
     transition: background 0.3s;
 }
 .whatsapp-btn:hover {
-    background-color: #128C7E;
+    background-color: #166534;
+}
+.card-details-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background-color: var(--primary);
+    color: #fff;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.25s, color 0.25s;
+}
+.card-details-btn:hover {
+    background-color: var(--secondary);
+    color: var(--primary);
 }
 .search-filter-wrapper {
     max-width: 700px;
@@ -367,44 +400,77 @@ footer {
 .menu-toggle {
     display: none;
     flex-direction: column;
+    justify-content: center;
     cursor: pointer;
     gap: 5px;
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-radius: 6px;
+    padding: 7px 9px;
 }
 .bar {
-    width: 25px;
-    height: 3px;
+    width: 22px;
+    height: 2.5px;
     background-color: white;
-    transition: all 0.3s ease;
+    border-radius: 2px;
+    transition: all 0.25s ease;
 }
 
 /* --- Mobile Responsiveness (Smartphones & Tablets) --- */
 @media (max-width: 768px) {
-    /* Stack the header logo and navigation links */
+    /* Compact single-row mobile header with collapsible menu */
     header {
-        flex-direction: column;
-        gap: 15px;
-        text-align: center;
-        padding: 1rem 15px;
-    }
-    
-    /* Make navigation links wrap neatly and always visible */
-    nav {
-        display: flex !important;
         flex-direction: row;
         flex-wrap: wrap;
-        justify-content: center;
-        gap: 15px;
-        position: relative;
-        background-color: transparent;
-        box-shadow: none;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0;
+        text-align: left;
+        padding: 0.8rem 16px;
     }
-    
-    nav a {
-        margin: 0 5px;
-        padding: 0;
-        font-size: 0.95rem;
-        width: auto;
-        border-bottom: none;
+
+    .logo {
+        font-size: 1.2rem;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    header.nav-open .menu-toggle .bar:nth-child(1) {
+        transform: translateY(7.5px) rotate(45deg);
+    }
+    header.nav-open .menu-toggle .bar:nth-child(2) {
+        opacity: 0;
+    }
+    header.nav-open .menu-toggle .bar:nth-child(3) {
+        transform: translateY(-7.5px) rotate(-45deg);
+    }
+
+    header nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding-top: 12px;
+        margin-top: 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    header.nav-open nav {
+        display: flex;
+    }
+
+    header nav a {
+        margin: 0;
+        padding: 10px 8px;
+        font-size: 1rem;
+        border-radius: 6px;
+    }
+
+    header nav a:hover {
+        background: rgba(255, 255, 255, 0.08);
     }
     
     /* Adjust the hero banner text for smaller screens */
@@ -437,10 +503,10 @@ footer {
         width: 100%;
     }
     
-    /* Stack contact info blocks vertically */
+    /* Stack contact info blocks cleanly */
     .contact-info {
-        flex-direction: column;
-        gap: 20px;
+        grid-template-columns: 1fr;
+        gap: 14px;
     }
     .info-block {
         width: 100%;
@@ -743,8 +809,8 @@ html, body {
     font-weight: bold;
 }
 @media (max-width: 768px) {
-    .lang-switch { margin-left: 0; }
-    .lang-menu { right: auto; left: 50%; transform: translateX(-50%); }
+    .lang-switch { margin: 8px 0 4px; align-self: flex-start; }
+    .lang-menu { right: auto; left: 0; transform: none; }
 }
 /* --- Quick Search Clickable Chips --- */
 .quick-tags {
@@ -753,26 +819,27 @@ html, body {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    margin-top: -5px;
-    margin-bottom: 5px;
+    margin-top: 4px;
+    margin-bottom: 8px;
 }
 .tag-label {
-    font-size: 0.85rem;
-    color: #718096;
-    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--primary);
+    font-weight: 700;
 }
 .quick-tag-btn {
-    background: #edf2f7;
+    background: #fff;
     border: 1px solid #cbd5e0;
     color: var(--primary);
-    padding: 5px 12px;
+    padding: 6px 14px;
     border-radius: 20px;
     font-size: 0.85rem;
     cursor: pointer;
     font-weight: 500;
     transition: all 0.2s ease;
 }
-.quick-tag-btn:hover {
+.quick-tag-btn:hover,
+.quick-tag-btn.active {
     background: var(--primary);
     color: white;
     border-color: var(--primary);
@@ -830,7 +897,7 @@ html, body {
 .similar-card-body { padding: 12px; }
 .similar-card-body h4 { font-size: 0.95rem; color: var(--primary); margin-bottom: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .similar-card-body p { color: var(--secondary); font-weight: bold; font-size: 1rem; margin-bottom: 10px; }
-.similar-card-body a { display: block; text-align: center; background: #25D366; color: white; padding: 10px; border-radius: 6px; text-decoration: none; font-size: 0.85rem; font-weight: bold; }
+.similar-card-body a { display: block; text-align: center; background: #15803d; color: white; padding: 10px; border-radius: 6px; text-decoration: none; font-size: 0.85rem; font-weight: bold; }
 .similar-card-body .listing-link { background: #3182ce; margin-top: 8px; }
 @media (max-width: 768px) {
     #similar-grid { gap: 12px; scroll-padding-left: 2px; padding-right: 20px; }

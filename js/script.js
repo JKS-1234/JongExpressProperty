@@ -73,130 +73,189 @@ function setMarket(marketType, btnElement) {
     resetAndFilter();
 }
 
-Papa.parse(csvUrl, {
-    download: true,
-    header: true,
-    complete: function(results) {
-        window.allPropertyData = results.data;
-        const data = results.data;
-        allPropertiesData = data; 
-        const grid = document.querySelector('.property-grid');
-        grid.innerHTML = '';
-        
-        // Safety check added so it doesn't crash if the spinner is missing
-        const spinner = document.getElementById('loading-spinner');
-        if (spinner) {
-            spinner.style.display = 'none';
+// Format raw Google Sheet prices cleanly and consistently (e.g. "RM 2 mil" -> "RM 2,000,000")
+function formatPrice(rawPrice, status) {
+    const s = String(rawPrice || '').trim();
+    if (!s) return 'Price on Request';
+    const match = s.match(/RM\s*([\d,]+(?:\.\d+)?)(?:\s*(million|mil|k)\b|\s*(m)\b(?!\s*\/))?/i);
+    if (!match) return s;
+
+    let num = parseFloat(match[1].replace(/,/g, ''));
+    if (Number.isNaN(num)) return s;
+
+    const suffix = (match[2] || match[3] || '').toLowerCase();
+    if (suffix === 'm' || suffix === 'mil' || suffix === 'million') num *= 1000000;
+    else if (suffix === 'k') num *= 1000;
+
+    const hasDecimals = Math.abs(num - Math.round(num)) > 0.001;
+    const formattedNum = num.toLocaleString('en-MY', {
+        minimumFractionDigits: hasDecimals ? 2 : 0,
+        maximumFractionDigits: hasDecimals ? 2 : 0
+    });
+
+    let prefix = s.slice(0, match.index).trim();
+    if (/^(start\s+from|from)$/i.test(prefix)) {
+        prefix = 'From ';
+    } else if (prefix) {
+        prefix = prefix.replace(/[:\-]+$/, '').trim() + ' · ';
+    }
+
+    const isRent = String(status || '').toLowerCase().includes('rent') || /per\s*month|\/\s*m(?:onth|o)?\b/i.test(s);
+    return `${prefix}RM ${formattedNum}${isRent ? ' / month' : ''}`;
+}
+
+function escapeAttr(val) {
+    return String(val || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function renderPropertyCatalog(data, isInitialLoad) {
+    if (!Array.isArray(data) || !data.length) return;
+    window.allPropertyData = data;
+    allPropertiesData = data;
+    const grid = document.querySelector('.property-grid');
+    if (!grid) return;
+
+    const spinner = document.getElementById('loading-spinner');
+    if (spinner) {
+        spinner.style.display = 'none';
+    }
+
+    const uniqueAreas = new Set();
+    const uniqueTypes = new Set();
+    const cardsHTML = [];
+
+    data.forEach((row, index) => {
+        const cleanName = String(row['Property Name'] || '').trim();
+        if (!cleanName) return;
+
+        let status = row['Status'] ? row['Status'].toLowerCase().trim() : 'sale';
+        let rawType = row['Type'] ? row['Type'].trim() : '';
+        let typeValue = rawType.toLowerCase();
+        let rawArea = row['Area'] ? row['Area'].trim() : '';
+        let areaValue = rawArea.toLowerCase();
+
+        if (rawType) uniqueTypes.add(rawType);
+        if (rawArea) uniqueAreas.add(rawArea);
+
+        let isProject = (typeValue.includes('project') || typeValue.includes('developer')) ? 'true' : 'false';
+
+        let badgeHTML = '';
+        if (isProject === 'true') {
+            badgeHTML = `<div class="badge-new">🏢 PROJECT</div>`;
         }
 
-        const uniqueAreas = new Set();
-        const uniqueTypes = new Set();
+        let statusText = 'FOR SALE';
+        let statusClass = 'status-sale';
+        if (status.includes('rent')) {
+            statusText = 'FOR RENT';
+            statusClass = 'status-rent';
+        } else if (status.includes('sold')) {
+            statusText = 'SOLD';
+            statusClass = 'status-sold';
+        }
+        let statusBadgeHTML = `<div class="status-badge ${statusClass}">${statusText}</div>`;
 
-        data.forEach((row, index) => {
-            if(!row['Property Name']) return; 
+        let desc = row['The Good (Pros)'] || '';
+        let beds = String(row['Room'] || row['room'] || row['Bedrooms'] || '').trim();
+        let baths = String(row['Toilet'] || row['toilet'] || row['Bathrooms'] || '').trim();
 
-            let status = row['Status'] ? row['Status'].toLowerCase().trim() : 'sale';
-            let rawType = row['Type'] ? row['Type'].trim() : '';
-            let typeValue = rawType.toLowerCase();
-            let rawArea = row['Area'] ? row['Area'].trim() : '';
-            let areaValue = rawArea.toLowerCase();
+        if (!beds || beds === '-') {
+            let bedMatch = desc.match(/(\d+)\s*\+?\s*Bedroom/i);
+            beds = bedMatch ? bedMatch[1] : '';
+        }
+        if (!baths || baths === '-') {
+            let bathMatch = desc.match(/(\d+)\s*Bathroom/i);
+            baths = bathMatch ? bathMatch[1] : '';
+        }
 
-            if (rawType) uniqueTypes.add(rawType);
-            if (rawArea) uniqueAreas.add(rawArea);
+        let amenityParts = [];
+        if (beds) amenityParts.push(`🛏️ ${beds}`);
+        if (baths) amenityParts.push(`🚿 ${baths}`);
+        let amenitiesHTML = amenityParts.length
+            ? `<div class="amenities-badge">${amenityParts.join(' &nbsp;|&nbsp; ')}</div>`
+            : '';
 
-            let isProject = (typeValue.includes('project') || typeValue.includes('developer')) ? 'true' : 'false';
-            
-            // 1. Dynamic Project Badge (Emoji fixed)
-            let badgeHTML = '';
-            if (isProject === 'true') {
-                badgeHTML = `<div class="badge-new">🏢 PROJECT</div>`;
-            }
+        let firstImage = row['Image Name'] ? localPhoto(row['Image Name'].split(',')[0]) : '';
+        let formattedPrice = formatPrice(row['Price'], status);
 
-            // 2. Dynamic Status Badge (Sale, Rent, Sold)
-            let statusText = 'FOR SALE';
-            let statusClass = 'status-sale';
-            if (status.includes('rent')) {
-                statusText = 'FOR RENT';
-                statusClass = 'status-rent';
-            } else if (status.includes('sold')) {
-                statusText = 'SOLD';
-                statusClass = 'status-sold';
-            }
-            let statusBadgeHTML = `<div class="status-badge ${statusClass}">${statusText}</div>`;
-
-            // 3. Extract Bedrooms & Bathrooms (Emojis fixed)
-            let desc = row['The Good (Pros)'] || '';
-            let beds = row['Room'] || row['room'] || row['Bedrooms'] || '-';
-            let baths = row['Toilet'] || row['toilet'] || row['Bathrooms'] || '-';
-            
-            // Fallback to reading the description text if columns are empty
-            if (beds === '-') {
-                let bedMatch = desc.match(/(\d+)\s*Bedroom/i);
-                if (bedMatch) beds = bedMatch[1];
-            }
-            if (baths === '-') {
-                let bathMatch = desc.match(/(\d+)\s*Bathroom/i);
-                if (bathMatch) baths = bathMatch[1];
-            }
-            let amenitiesHTML = `<div class="amenities-badge">🛏️ ${beds} &nbsp;|&nbsp; 🚿 ${baths}</div>`;
-
-            let firstImage = row['Image Name'] ? localPhoto(row['Image Name'].split(',')[0]) : '';
-
-            // Clean card HTML integrating the new badges
-            let cardHTML = `
-            <div class="property-card clickable-card" data-status="${status}" data-type="${typeValue || 'all'}" data-area="${areaValue || 'all'}" data-project="${isProject}" onclick="openModal(${index})">
+        cardsHTML.push(`
+            <div class="property-card clickable-card" data-status="${escapeAttr(status)}" data-type="${escapeAttr(typeValue || 'all')}" data-area="${escapeAttr(areaValue || 'all')}" data-project="${isProject}" onclick="openModal(${index})">
                 <div class="image-wrapper">
                     ${statusBadgeHTML}
                     ${badgeHTML}
                     ${amenitiesHTML}
-                    <img src="${firstImage}" alt="${row['Property Name']}" loading="lazy" decoding="async">
+                    <img src="${escapeAttr(firstImage)}" alt="${escapeAttr(cleanName)}" loading="lazy" decoding="async">
                 </div>
                 <div class="property-details">
-                    <h3 class="price">${row['Price']}</h3>
-                    <p style="font-size: 1.05rem; color: #4a5568; margin-bottom: 5px; font-weight: 500;">${row['Property Name']}</p>
-                    <p style="color: #718096; font-size: 0.9rem; margin-bottom: 15px;">${row['Area'] ? row['Area'].trim() + ', Sarawak' : 'Miri, Sarawak'}</p>
+                    <h3 class="price">${escapeAttr(formattedPrice)}</h3>
+                    <p style="font-size: 1.05rem; color: #2d3748; margin-bottom: 5px; font-weight: 600;">${escapeAttr(cleanName)}</p>
+                    <p style="color: #718096; font-size: 0.9rem; margin-bottom: 15px;">${escapeAttr(rawArea ? rawArea + ', Sarawak' : 'Miri, Sarawak')}</p>
                 </div>
                 <div style="padding: 0 20px 20px 20px; margin-top: auto;">
-                    <button class="whatsapp-btn" style="width: 100%; border:none; cursor:pointer;">View Details</button>
+                    <button type="button" class="card-details-btn">View Details</button>
                 </div>
             </div>
-            `;
-            grid.innerHTML += cardHTML;
-        });
+        `);
+    });
 
-        const typeFilter = document.getElementById('typeFilter');
-        if (typeFilter) {
-            typeFilter.innerHTML = '<option value="all">All Types</option>';
-            Array.from(uniqueTypes).sort().forEach(typeName => {
-                typeFilter.innerHTML += `<option value="${typeName.toLowerCase()}">${typeName}</option>`;
-            });
-        }
+    grid.innerHTML = cardsHTML.join('');
 
-        const areaFilter = document.getElementById('areaFilter');
-        if (areaFilter) {
-            areaFilter.innerHTML = '<option value="all">All Areas</option>';
-            Array.from(uniqueAreas).sort().forEach(areaName => {
-                areaFilter.innerHTML += `<option value="${areaName.toLowerCase()}">${areaName}</option>`;
-            });
-        }
+    const typeFilter = document.getElementById('typeFilter');
+    const prevType = typeFilter ? typeFilter.value : 'all';
+    if (typeFilter) {
+        typeFilter.innerHTML = '<option value="all">All Types</option>' +
+            Array.from(uniqueTypes).sort().map(typeName =>
+                `<option value="${escapeAttr(typeName.toLowerCase())}">${escapeAttr(typeName)}</option>`
+            ).join('');
+        if (prevType) typeFilter.value = prevType;
+    }
 
-        // Auto-search if someone shares a link with ?q=Keyword
-        const urlParams = new URLSearchParams(window.location.search);
+    const areaFilter = document.getElementById('areaFilter');
+    const prevArea = areaFilter ? areaFilter.value : 'all';
+    if (areaFilter) {
+        areaFilter.innerHTML = '<option value="all">All Areas</option>' +
+            Array.from(uniqueAreas).sort().map(areaName =>
+                `<option value="${escapeAttr(areaName.toLowerCase())}">${escapeAttr(areaName)}</option>`
+            ).join('');
+        if (prevArea) areaFilter.value = prevArea;
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    if (isInitialLoad) {
         const searchQuery = urlParams.get('q');
         if (searchQuery) {
             const searchBar = document.getElementById('searchBar');
             if (searchBar) searchBar.value = searchQuery;
         }
+    }
 
-        filterProperties();
+    filterProperties();
 
-        // Check if someone shared a specific property link to open the modal
+    if (isInitialLoad) {
         const sharedPropertyId = urlParams.get('p');
         if (sharedPropertyId !== null && allPropertiesData[sharedPropertyId]) {
             openModal(sharedPropertyId);
         }
     }
-});
+}
+
+let renderedPreloaded = false;
+if (Array.isArray(window.PRELOADED_PROPERTY_DATA) && window.PRELOADED_PROPERTY_DATA.length > 0) {
+    renderPropertyCatalog(window.PRELOADED_PROPERTY_DATA, true);
+    renderedPreloaded = true;
+}
+
+if (typeof Papa !== 'undefined') {
+    Papa.parse(csvUrl, {
+        download: true,
+        header: true,
+        complete: function(results) {
+            if (results && Array.isArray(results.data) && results.data.length > 0) {
+                renderPropertyCatalog(results.data, !renderedPreloaded);
+            }
+        }
+    });
+}
 
 function filterProperties() {
     const statusVal = document.getElementById('statusFilter') ? document.getElementById('statusFilter').value : 'all';
@@ -262,10 +321,10 @@ function openModal(index) {
     let row = allPropertiesData[index];
     if(!row) return;
 
-    let title = row['Property Name'];
+    let title = String(row['Property Name'] || '').trim();
     let address = row['Area'] ? `${row['Area'].trim()}, Sarawak` : 'Miri, Sarawak';
     let typeValue = row['Type'] ? row['Type'].trim() : 'Property';
-    let priceStr = row['Price'] ? String(row['Price']).trim() : 'Price on Request';
+    let priceStr = formatPrice(row['Price'], row['Status']);
     let rawDesc = row['The Good (Pros)'] ? String(row['The Good (Pros)']) : '';
     let mainImg = row['Image Name'] ? localPhoto(row['Image Name'].split(',')[0]) : 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=600&q=80';
     
@@ -312,10 +371,12 @@ function openModal(index) {
     renderSimilarProperties(row['Area'] || 'Miri', row['Type'] || 'Property', title);
 
     document.getElementById('property-modal').style.display = 'block';
+    document.body.classList.add('modal-open');
 }
 
 function closeModal() { 
-    document.getElementById('property-modal').style.display = 'none'; 
+    document.getElementById('property-modal').style.display = 'none';
+    document.body.classList.remove('modal-open');
 }
 
 function openFullscreenImage() {
@@ -366,7 +427,18 @@ window.onclick = function(event) {
     if (event.target == zoom) {
         closeFullscreenImage();
     }
-}
+};
+
+document.addEventListener('keydown', function(event) {
+    if (event.key !== 'Escape') return;
+    let zoom = document.getElementById('fullscreen-zoom');
+    let modal = document.getElementById('property-modal');
+    if (zoom && zoom.style.display === 'block') {
+        closeFullscreenImage();
+    } else if (modal && modal.style.display === 'block') {
+        closeModal();
+    }
+});
 
 // Resets all search bars and dropdowns, then reloads the grid
 function clearAllFilters() {
@@ -375,6 +447,7 @@ function clearAllFilters() {
     document.getElementById('statusFilter').value = 'all';
     document.getElementById('typeFilter').value = 'all';
     document.getElementById('areaFilter').value = 'all';
+    document.querySelectorAll('.quick-tag-btn.active').forEach(btn => btn.classList.remove('active'));
     
     // Resets the top market tabs back to "All Listings"
     currentMarket = 'all';
@@ -387,10 +460,14 @@ function clearAllFilters() {
 }
 
 // Function for one-click tag searches (e.g. clicking 'Pujut')
-function quickSearch(keyword) {
+function quickSearch(keyword, btnEl) {
     const searchBar = document.getElementById('searchBar');
     if (!searchBar) return;
     searchBar.value = keyword;
+
+    document.querySelectorAll('.quick-tag-btn').forEach(btn => {
+        btn.classList.toggle('active', btn === btnEl || btn.textContent.trim().toLowerCase() === keyword.toLowerCase());
+    });
     
     // Also update the browser URL query so people can share the search link!
     const newUrl = window.location.pathname + '?q=' + encodeURIComponent(keyword);
@@ -487,16 +564,17 @@ function renderSimilarProperties(currentArea, currentType, currentName) {
     
     similarMatches.forEach(row => {
         // Create a mini-card for the similar property
-        const similarPropertyName = row['Property Name'];
+        const similarPropertyName = String(row['Property Name'] || '').trim();
+        const similarPrice = formatPrice(row['Price'], row['Status']);
         const similarWhatsappMsg = `Hi Jong, I'm interested in this property: ${similarPropertyName}`;
         const propertyIndex = window.allPropertyData.indexOf(row);
         let card = `
             <div class="similar-card">
-                <img src="${localPhoto(String(row['Image Name'] || '').split(',')[0])}" alt="${similarPropertyName}" loading="lazy" decoding="async">
+                <img src="${escapeAttr(localPhoto(String(row['Image Name'] || '').split(',')[0]))}" alt="${escapeAttr(similarPropertyName)}" loading="lazy" decoding="async">
                 <div class="similar-card-body">
-                    <h4>${similarPropertyName}</h4>
-                    <p>${row['Price']}</p>
-                    <a href="https://wa.me/60169242000?text=${encodeURIComponent(similarWhatsappMsg)}" target="_blank">💬 Inquire</a>
+                    <h4>${escapeAttr(similarPropertyName)}</h4>
+                    <p>${escapeAttr(similarPrice)}</p>
+                    <a href="https://wa.me/60169242000?text=${encodeURIComponent(similarWhatsappMsg)}" target="_blank" rel="noopener noreferrer">💬 Inquire</a>
                     <a class="listing-link" href="${getPropertyPageUrl(similarPropertyName, propertyIndex)}">🔗 View Listing</a>
                 </div>
             </div>
