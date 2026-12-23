@@ -100,6 +100,201 @@ TYPES = [
      "filter": lambda l: l["status"] == "rent"},
 ]
 
+# Local Miri, Sarawak Chinese place names (Krokop = 珠巴, Pujut = 埔奕)
+AREA_ZH = {
+    "Pujut": "埔奕",
+    "Krokop": "珠巴",
+    "Senadin": "史纳丁",
+    "Permyjaya": "柏迈再也",
+    "Lutong": "罗东",
+    "Riam": "廉律",
+    "Luak": "鲁洼",
+    "Lopeng": "罗冰",
+    "Piasau": "卑尔骚",
+    "Taman Bayshore": "海湾花园",
+    "Marina": "滨海城",
+    "Times Square": "时代广场",
+    "Boulevard": "富丽华",
+    "Pelita": "百利达",
+    "Taman Tunku": "东姑村",
+    "Eastwood": "东林",
+    "Airport": "机场区",
+    "Town Area": "美里市区",
+    "The Wharf": "码头区",
+}
+
+TYPE_HREFLANG = {
+    "houses-for-sale-miri": {"zh-Hans-MY": "/zh/fangzi-chushou-miri", "ms-MY": "/ms/rumah-untuk-dijual-miri"},
+    "houses-for-rent-miri": {"zh-Hans-MY": "/zh/fangzi-chuzu-miri", "ms-MY": "/ms/rumah-sewa-miri"},
+    "shoplots-miri": {"zh-Hans-MY": "/zh/dianwu-chushou-miri", "ms-MY": "/ms/kedai-untuk-dijual-sewa-miri"},
+    "land-for-sale-miri": {"zh-Hans-MY": "/zh/tudi-chushou-miri", "ms-MY": "/ms/tanah-gudang-miri"},
+    "warehouses-miri": {"zh-Hans-MY": "/zh/cangku-gongchang-miri", "ms-MY": "/ms/tanah-gudang-miri"},
+    "property-for-rent-miri": {"zh-Hans-MY": "/zh/fangzi-chuzu-miri", "ms-MY": "/ms/rumah-sewa-miri"},
+}
+
+ZH_PAGES = [
+    {
+        "slug": "index", "path": "/zh/", "name": "美里房地产总览",
+        "h1": "美里房地产出售与出租 — 屋子、店屋、土地与仓库",
+        "title": "美里房地产出售与出租 | 美里房子、店屋、土地 | Jong Express Property",
+        "desc": "美里（Miri, Sarawak）真实房源出售与出租：排屋、半独立、独立屋、商业店屋、土地与工业仓库。注册房地产协商员 Jong (REN 84702, Kommons Realty) 透明服务。",
+        "intro": "欢迎浏览 Jong Express Property 美里（Miri, Sarawak）中文房产专页。我们坚持 100% 真实房源、绝无虚假广告，涵盖埔奕（Pujut）、史纳丁（Senadin）、柏迈再也（Permyjaya）、罗东（Lutong）、廉律（Riam）、珠巴（Krokop）、卑尔骚（Piasau）及美里滨海城（Marina）等热门区域，协助买家、卖家、业主与租户安心完成交易。",
+        "en_path": "/", "ms_path": "/ms/",
+        "wa_msg": "你好 Jong，我想了解美里房地产（屋子/店屋/土地）的出售或出租详情。",
+        "filter": lambda l: True,
+        "faqs": [
+            ("在美里买房或买店屋需要注意什么？", "所有房源均由砂拉越美里合法注册房地产协商员 Jong（REN 84702，隶属 Kommons Realty）核实，预约看房前即可了解售价、区域、地契与优缺点。"),
+            ("美里哪些地区最热门？", "住宅热门区包括埔奕（Pujut）、史纳丁（Senadin）、柏迈再也（Permyjaya）、廉律（Riam）、罗冰（Lopeng）、罗东（Lutong）及鲁洼（Luak）；商业店屋则集中在滨海城（Marina）、美里时代广场、富丽华（Boulevard）、百利达（Pelita）及珠巴（Krokop）。"),
+        ],
+    },
+    {
+        "slug": "dianwu-chushou-miri", "path": "/zh/dianwu-chushou-miri", "name": "美里店屋出售",
+        "h1": "美里店屋出售（店屋出售美里）",
+        "title": "美里店屋出售 | 店屋出售美里、角头与中间商业店铺 | Jong Express Property",
+        "desc": "美里店屋出售（店屋出售美里）：埔奕、滨海城 Marina、富丽华 Boulevard、卑尔骚 Piasau、珠巴 Krokop、百利达与罗东商业店屋出售，明码标价，欢迎预约看店。",
+        "intro": "正在寻找美里店屋出售（店屋出售美里）？这里汇总我们目前在美里（Miri, Sarawak）核实可售的两层、三层及四层中间与角头商业店屋，适合餐饮、办公室、诊所、零售或长期收租投资。每间店屋均清楚列出售价与所在商业区。",
+        "en_path": "/type/shoplots-miri", "ms_path": "/ms/kedai-untuk-dijual-sewa-miri",
+        "wa_msg": "你好 Jong，我想了解美里店屋出售的详情，请发更多资料给我。",
+        "filter": lambda l: l["status"] == "sale" and l["kind"] in ("shoplot", "commercial"),
+        "faqs": [
+            ("美里店屋出售价格大约多少？", "美里两层至三层中间店屋售价一般从约 RM 750,000 起，热门商业区（如富丽华 Boulevard、滨海城 Marina、美里时代广场及角头单位）可达 RM 1,400,000 至 RM 3,000,000 以上。"),
+            ("如何预约查看美里店屋？", "点击页面上的 WhatsApp 按钮或致电 +60 16-924 2000，告知您感兴趣的店屋名称，Jong（REN 84702）将为您安排实地看店并协助贷款与律师手续。"),
+        ],
+    },
+    {
+        "slug": "dianwu-chuzu-miri", "path": "/zh/dianwu-chuzu-miri", "name": "美里店屋出租",
+        "h1": "美里店屋出租（店屋出租美里）",
+        "title": "美里店屋出租 | 底楼、二楼与商业店铺出租 | Jong Express Property",
+        "desc": "美里店屋出租（店屋出租美里）：美里时代广场、滨海城 Marina、柏迈再也、史纳丁、廉律 Emart、珠巴与市区底楼及楼上店屋出租，月租透明。",
+        "intro": "寻找美里店屋出租？我们提供美里各大商业区（滨海城 Marina、美里时代广场、柏迈再也、史纳丁、廉律 Emart、珠巴 Krokop、罗东及市区）的底楼旺铺、一楼与二楼办公单位，租金公开透明，全程协助安排看店与租约。",
+        "en_path": "/type/shoplots-miri", "ms_path": "/ms/kedai-untuk-dijual-sewa-miri",
+        "wa_msg": "你好 Jong，我想找美里店屋出租，请问目前有哪些合适单位？",
+        "filter": lambda l: l["status"] == "rent" and l["kind"] in ("shoplot", "commercial"),
+        "faqs": [
+            ("美里店屋月租一般是多少？", "楼上办公单位月租通常从 RM 900 至 RM 2,500 起；底楼商业旺铺视地段与面积而定，一般介于 RM 1,500 至 RM 13,500/月。"),
+        ],
+    },
+    {
+        "slug": "fangzi-chushou-miri", "path": "/zh/fangzi-chushou-miri", "name": "美里房子出售",
+        "h1": "美里房子出售（房子出售美里）",
+        "title": "美里房子出售 | 房子出售美里：排屋、半独立、独立屋与新楼盘 | Jong Express Property",
+        "desc": "美里房子出售（美里卖屋）：单层/双层排屋、半独立屋、独立洋房、公寓与发展商新屋，涵盖埔奕 Pujut、史纳丁 Senadin、廉律 Riam、罗东与鲁洼，真实房源透明报价。",
+        "intro": "正在找美里房子出售（美里买房）？这里收录美里各区真实可售的单层与双层排屋、半独立屋（Semi-D）、独立屋/洋房、公寓以及全新发展商项目。无虚假房源，清楚标明售价、区域及房型资料。",
+        "en_path": "/type/houses-for-sale-miri", "ms_path": "/ms/rumah-untuk-dijual-miri",
+        "wa_msg": "你好 Jong，我想了解美里房子出售的资料，可以推荐适合的单位吗？",
+        "filter": lambda l: l["status"] == "sale" and l["kind"] in ("house", "project", "condo"),
+        "faqs": [
+            ("美里买房一般需要多少预算？", "美里单层排屋及部分新发展项目约 RM 338,000 至 RM 500,000 起；双层排屋与半独立屋常见于 RM 550,000 至 RM 1,300,000；大型独立洋房则可达 RM 1,500,000 以上。"),
+            ("可以协助申请房屋贷款吗？", "可以。Jong（Kommons Realty, REN 84702）可协助对接本地银行查询贷款资格，并全程跟进律师楼买卖合约（SPA）与交房流程。"),
+        ],
+    },
+    {
+        "slug": "fangzi-chuzu-miri", "path": "/zh/fangzi-chuzu-miri", "name": "美里房子出租",
+        "h1": "美里房子出租（房子出租美里）",
+        "title": "美里房子出租 | 美里租房、排屋半独立与公寓出租 | Jong Express Property",
+        "desc": "美里房子出租（美里租房）：史纳丁 Curtin 大学附近、廉律、柏迈再也、卑尔骚、珠巴与东姑村全家具/半家具住宅出租，月租公开，真实可看。",
+        "intro": "需要在美里租房？以下为美里目前可入住的排屋、半独立屋、独立屋及公寓出租单位，涵盖史纳丁（靠近科廷大学 Curtin）、柏迈再也、廉律、卑尔骚、珠巴及东姑村等区域，全程协助看房与签署正式租约。",
+        "en_path": "/type/houses-for-rent-miri", "ms_path": "/ms/rumah-sewa-miri",
+        "wa_msg": "你好 Jong，我想找美里房子出租，请问目前有哪些空房？",
+        "filter": lambda l: l["status"] == "rent" and l["kind"] in ("house", "condo"),
+        "faqs": [
+            ("美里租屋通常月租是多少？", "美里家庭式排屋与半独立屋月租一般介于 RM 1,200 至 RM 3,500/月，视家具配备与地段而定。"),
+        ],
+    },
+    {
+        "slug": "tudi-chushou-miri", "path": "/zh/tudi-chushou-miri", "name": "美里土地出售",
+        "h1": "美里土地出售（土地出售美里）",
+        "title": "美里土地出售 | 住宅地、商业地、工业地与混合区农业地 | Jong Express Property",
+        "desc": "美里土地出售：鲁洼、东林 Bypass、史纳丁、罗东、埔奕与都九（Tukau）住宅地、工业地、商业地及混合区农业地出售，透明报价。",
+        "intro": "寻找美里土地出售？无论您计划兴建厂房、独立屋住宅、商业项目或农业投资，以下为美里各区（东林 Eastwood、史纳丁、鲁洼/都九、埔奕及罗东）现正出售的各类土地资讯。",
+        "en_path": "/type/land-for-sale-miri", "ms_path": "/ms/tanah-gudang-miri",
+        "wa_msg": "你好 Jong，我想了解美里土地出售的详情与地契资料。",
+        "filter": lambda l: l["kind"] == "land",
+        "faqs": [
+            ("可以确认土地用途（Mixed Zone / 工业/住宅）吗？", "可以。预约看地前，我们可协助核实土地面积（点数/英亩）、地契类别与基本规划资料。"),
+        ],
+    },
+    {
+        "slug": "cangku-gongchang-miri", "path": "/zh/cangku-gongchang-miri", "name": "美里仓库与工厂",
+        "h1": "美里仓库与工厂出售及出租",
+        "title": "美里仓库与工厂出售出租 | 卑尔骚、史纳丁与东林工业区 | Jong Express Property",
+        "desc": "美里工业仓库与半独立厂房出售及出租：卑尔骚工业区 Piasau、史纳丁、杜当 Tudan、东林 Eastwood 与东姑村，适合仓储物流与企业办公。",
+        "intro": "寻找美里仓库或工业厂房？我们提供卑尔骚工业区（Piasau Industrial）、史纳丁（Senadin）、杜当工业区（Tudan）、东林（Eastwood）及东姑村的半独立仓库、独立厂房及企业工业单位，支持购买或租赁。",
+        "en_path": "/type/warehouses-miri", "ms_path": "/ms/tanah-gudang-miri",
+        "wa_msg": "你好 Jong，我想了解美里仓库/工厂出售或出租的详情。",
+        "filter": lambda l: l["kind"] == "warehouse",
+        "faqs": [
+            ("美里工业仓库主要分布在哪些地区？", "主要集中在卑尔骚工业区（Piasau）、史纳丁（Senadin Venture / Desa Senadin）、杜当（Tudan / Permy Technology Park）以及东林（Eastwood）。"),
+        ],
+    },
+]
+
+MS_PAGES = [
+    {
+        "slug": "index", "path": "/ms/", "name": "Hartanah Miri",
+        "h1": "Hartanah Miri Untuk Dijual & Disewa — Rumah, Kedai, Tanah & Gudang",
+        "title": "Hartanah Miri Untuk Dijual & Disewa | Rumah & Kedai Miri | Jong Express Property",
+        "desc": "Senarai hartanah sah di Miri, Sarawak: rumah untuk dijual, rumah sewa, kedai shoplot, tanah dan gudang di Pujut, Senadin, Permyjaya, Lutong & Riam. Ejen berdaftar REN 84702.",
+        "intro": "Selamat datang ke halaman Bahasa Malaysia Jong Express Property. Semua senarai rumah, kedai (shoplot), tanah dan gudang di Miri, Sarawak adalah 100% sah dan telus, diuruskan oleh Perunding Hartanah Berdaftar Jong (REN 84702, Kommons Realty).",
+        "en_path": "/", "zh_path": "/zh/",
+        "wa_msg": "Hai Jong, saya ingin bertanya tentang hartanah untuk dijual atau disewa di Miri.",
+        "filter": lambda l: True,
+        "faqs": [
+            ("Bagaimana cara membuat temujanji lawatan rumah di Miri?", "Klik butang WhatsApp pada mana-mana senarai atau hubungi +60 16-924 2000. Jong (REN 84702) akan mengatur lawatan mengikut masa yang sesuai untuk anda."),
+        ],
+    },
+    {
+        "slug": "rumah-untuk-dijual-miri", "path": "/ms/rumah-untuk-dijual-miri", "name": "Rumah Untuk Dijual",
+        "h1": "Rumah Untuk Dijual di Miri, Sarawak",
+        "title": "Rumah Untuk Dijual di Miri, Sarawak | Teres, Semi-D & Banglo | Jong Express Property",
+        "desc": "Cari rumah untuk dijual di Miri: rumah teres setingkat/dua tingkat, semi-detached, banglo, kondominium dan projek baru di Pujut, Senadin, Permyjaya, Riam, Luak & Lutong.",
+        "intro": "Mencari rumah untuk dijual di Miri? Lihat senarai terkini rumah teres, semi-D, banglo, kondominium serta projek perumahan baru di seluruh kawasan utama Miri dengan harga dan maklumat yang jelas.",
+        "en_path": "/type/houses-for-sale-miri", "zh_path": "/zh/fangzi-chushou-miri",
+        "wa_msg": "Hai Jong, saya berminat dengan rumah untuk dijual di Miri.",
+        "filter": lambda l: l["status"] == "sale" and l["kind"] in ("house", "project", "condo"),
+        "faqs": [
+            ("Berapakah harga rumah untuk dijual di Miri?", "Rumah teres setingkat bermula sekitar RM 338,000 hingga RM 500,000, manakala rumah semi-D dan banglo berbeza mengikut keluasan tanah serta lokasi di Pujut, Senadin, Lutong atau Luak."),
+        ],
+    },
+    {
+        "slug": "rumah-sewa-miri", "path": "/ms/rumah-sewa-miri", "name": "Rumah Sewa Miri",
+        "h1": "Rumah Sewa di Miri, Sarawak",
+        "title": "Rumah Sewa di Miri, Sarawak | Teres, Semi-D & Kondominium | Jong Express Property",
+        "desc": "Senarai rumah sewa di Miri, Sarawak: rumah teres, semi-D dan kondo di Senadin, Permyjaya, Riam, Piasau, Krokop dan Taman Tunku. Sewa bulanan dipaparkan dengan jelas.",
+        "intro": "Sedang mencari rumah sewa di Miri? Berikut ialah rumah teres, semi-D dan unit kondominium yang tersedia untuk disewa, lengkap dengan kadar sewa bulanan dan perjanjian penyewaan yang teratur.",
+        "en_path": "/type/houses-for-rent-miri", "zh_path": "/zh/fangzi-chuzu-miri",
+        "wa_msg": "Hai Jong, saya sedang mencari rumah sewa di Miri.",
+        "filter": lambda l: l["status"] == "rent" and l["kind"] in ("house", "condo"),
+        "faqs": [
+            ("Berapakah kadar sewa bulanan rumah di Miri?", "Kadar sewa rumah keluarga di Miri lazimnya bermula dari RM 1,200 hingga RM 3,500 sebulan bergantung kepada kawasan dan kelengkapan perabot."),
+        ],
+    },
+    {
+        "slug": "kedai-untuk-dijual-sewa-miri", "path": "/ms/kedai-untuk-dijual-sewa-miri", "name": "Kedai & Shoplot",
+        "h1": "Kedai & Shoplot Untuk Dijual dan Disewa di Miri",
+        "title": "Kedai & Shoplot Untuk Dijual & Disewa di Miri, Sarawak | Jong Express Property",
+        "desc": "Kedai dan shoplot untuk dijual atau disewa di Miri: tingkat bawah, tingkat 1 & 2 serta unit sudut di Marina, Times Square, Boulevard, Pujut, Pelita, Lutong dan Permyjaya.",
+        "intro": "Mencari kedai atau shoplot untuk perniagaan atau pelaburan di Miri? Lihat senarai shoplot 2 hingga 4 tingkat untuk dijual dan disewa di kawasan komersial utama seperti Marina, Miri Times Square, Boulevard, Pujut, Pelita dan Permyjaya.",
+        "en_path": "/type/shoplots-miri", "zh_path": "/zh/dianwu-chushou-miri",
+        "wa_msg": "Hai Jong, saya ingin bertanya tentang kedai / shoplot di Miri.",
+        "filter": lambda l: l["kind"] in ("shoplot", "commercial"),
+        "faqs": [
+            ("Adakah shoplot tersedia untuk dibeli dan disewa?", "Ya, kami mempunyai pilihan kedai tingkat bawah, tingkat atas untuk pejabat serta shoplot penuh untuk dijual dan disewa di seluruh Miri."),
+        ],
+    },
+    {
+        "slug": "tanah-gudang-miri", "path": "/ms/tanah-gudang-miri", "name": "Tanah & Gudang",
+        "h1": "Tanah & Gudang Industri di Miri, Sarawak",
+        "title": "Tanah & Gudang Industri Untuk Dijual & Disewa di Miri | Jong Express Property",
+        "desc": "Tanah kediaman, komersial, pertanian, industri serta gudang/kilang semi-D untuk dijual dan disewa di Piasau, Senadin, Eastwood, Tudan dan Luak, Miri.",
+        "intro": "Senarai terkini tanah untuk dijual serta gudang dan kilang industri untuk dijual atau disewa di zon perindustrian utama Miri termasuk Piasau, Senadin, Eastwood, Tudan dan Luak.",
+        "en_path": "/type/land-for-sale-miri", "zh_path": "/zh/tudi-chushou-miri",
+        "wa_msg": "Hai Jong, saya ingin maklumat lanjut tentang tanah atau gudang di Miri.",
+        "filter": lambda l: l["kind"] in ("land", "warehouse"),
+        "faqs": [],
+    },
+]
+
 # ---------------------------------------------------------------- text helpers
 
 
@@ -338,12 +533,25 @@ def gtag_snippet():
   </script>"""
 
 
-def site_header():
-    links = ''.join(f'<a href="{h}">{escape_html(n)}</a>' for h, n in NAV_LINKS)
-    links += '<a href="/#contact">Contact<span class="notranslate">&nbsp;Jong</span></a>'
-    toggle = ('<button type="button" class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">'
+def site_header(lang='en'):
+    if lang == 'zh':
+        nav_items = [("/zh/", "中文首页"), ("/zh/fangzi-chushou-miri", "房子出售"), ("/zh/dianwu-chushou-miri", "店屋出售"),
+                     ("/zh/fangzi-chuzu-miri", "房子出租"), ("/zh/dianwu-chuzu-miri", "店屋出租"), ("/zh/tudi-chushou-miri", "土地"), ("/", "English")]
+        contact_link = '<a href="/#contact">联系<span class="notranslate">&nbsp;Jong</span></a>'
+        toggle_label = "切换导航菜单"
+    elif lang == 'ms':
+        nav_items = [("/ms/", "Utama BM"), ("/ms/rumah-untuk-dijual-miri", "Rumah Jual"), ("/ms/rumah-sewa-miri", "Rumah Sewa"),
+                     ("/ms/kedai-untuk-dijual-sewa-miri", "Kedai"), ("/ms/tanah-gudang-miri", "Tanah & Gudang"), ("/", "English")]
+        contact_link = '<a href="/#contact">Hubungi<span class="notranslate">&nbsp;Jong</span></a>'
+        toggle_label = "Tukar menu navigasi"
+    else:
+        nav_items = NAV_LINKS
+        contact_link = '<a href="/#contact">Contact<span class="notranslate">&nbsp;Jong</span></a>'
+        toggle_label = "Toggle navigation menu"
+    links = ''.join(f'<a href="{h}">{escape_html(n)}</a>' for h, n in nav_items) + contact_link
+    toggle = (f'<button type="button" class="menu-toggle" aria-label="{toggle_label}" aria-expanded="false">'
               '<span class="bar"></span><span class="bar"></span><span class="bar"></span></button>')
-    return f'<header><a href="/" class="logo"><span class="notranslate">{BRAND}</span></a>{toggle}<nav>{links}<div id="lang-switch"></div></nav></header>'
+    return f'<header><a href="{"/" if lang == "en" else f"/{lang}/"}" class="logo"><span class="notranslate">{BRAND}</span></a>{toggle}<nav>{links}<div id="lang-switch"></div></nav></header>'
 
 
 def footer_links_html(indexable_areas, indexable_types):
@@ -351,6 +559,17 @@ def footer_links_html(indexable_areas, indexable_types):
     types = ''.join(f'<li><a href="/type/{t["slug"]}">{escape_html(t["name"])} in Miri</a></li>' for t in indexable_types)
     return (f'<div class="footer-cols"><div><h4>Miri Areas</h4><ul>{areas}</ul></div>'
             f'<div><h4>Property Types</h4><ul>{types}</ul></div>'
+            f'<div><h4>中文 / Bahasa Malaysia</h4><ul>'
+            f'<li><a href="/zh/">美里房地产总览 (中文)</a></li>'
+            f'<li><a href="/zh/dianwu-chushou-miri">美里店屋出售</a></li>'
+            f'<li><a href="/zh/dianwu-chuzu-miri">美里店屋出租</a></li>'
+            f'<li><a href="/zh/fangzi-chushou-miri">美里房子出售</a></li>'
+            f'<li><a href="/zh/fangzi-chuzu-miri">美里房子出租</a></li>'
+            f'<li><a href="/zh/tudi-chushou-miri">美里土地出售</a></li>'
+            f'<li><a href="/zh/cangku-gongchang-miri">美里仓库与工厂</a></li>'
+            f'<li><a href="/ms/">Hartanah Miri (BM)</a></li>'
+            f'<li><a href="/ms/rumah-untuk-dijual-miri">Rumah Untuk Dijual Miri</a></li>'
+            f'<li><a href="/ms/kedai-untuk-dijual-sewa-miri">Kedai &amp; Shoplot Miri</a></li></ul></div>'
             f'<div><h4>{BRAND}</h4><ul><li><a href="/property/">All Miri listings</a></li><li><a href="/faq">FAQ</a></li>'
             f'<li><a href="/privacy">Privacy Policy &amp; Terms</a></li>'
             f'<li><a href="https://wa.me/{PHONE_INTL}" rel="noopener">WhatsApp +60 16-924 2000</a></li>'
@@ -385,20 +604,24 @@ def site_footer(ctx):
             f'  {WECHAT_WIDGET}')
 
 
-def page_shell(ctx, *, title, desc, path, og_image, body, jsonld=(), robots=None, lightbox=False):
+def page_shell(ctx, *, title, desc, path, og_image, body, jsonld=(), robots=None, lightbox=False, lang='en-MY', og_locale='en_MY', header_lang='en', alternates=None):
     url = SITE + path
     ld = ''.join(f'\n  <script type="application/ld+json">\n{js_json(o)}\n  </script>' for o in jsonld)
     robots_tag = f'\n  <meta name="robots" content="{robots}" />' if robots else ''
     lightbox_script = '\n   <script src="/js/pdp-lightbox.js" defer></script>' if lightbox else ''
+    alt_map = dict(alternates or {})
+    if lang not in alt_map:
+        alt_map[lang] = path
+    alt_tags = '\n  '.join(f'<link rel="alternate" hreflang="{escape_html(code)}" href="{escape_html(SITE + p)}" />' for code, p in alt_map.items())
     return f"""<!DOCTYPE html>
-<html lang="en-MY">
+<html lang="{escape_html(lang)}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{escape_html(title)}</title>
   <meta name="description" content="{escape_html(desc)}" />{robots_tag}
   <link rel="canonical" href="{escape_html(url)}" />
-  <link rel="alternate" hreflang="en-MY" href="{escape_html(url)}" />
+  {alt_tags}
   <link rel="icon" type="image/png" href="/photos/icononly.png" />
   <meta property="og:title" content="{escape_html(title)}" />
   <meta property="og:description" content="{escape_html(desc)}" />
@@ -406,7 +629,7 @@ def page_shell(ctx, *, title, desc, path, og_image, body, jsonld=(), robots=None
   <meta property="og:url" content="{escape_html(url)}" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="{BRAND}" />
-  <meta property="og:locale" content="en_MY" />
+  <meta property="og:locale" content="{escape_html(og_locale)}" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{escape_html(title)}" />
   <meta name="twitter:description" content="{escape_html(desc)}" />
@@ -417,7 +640,7 @@ def page_shell(ctx, *, title, desc, path, og_image, body, jsonld=(), robots=None
   {gtag_snippet()}{ld}
 </head>
 <body>
-  {site_header()}
+  {site_header(header_lang)}
 {body}
   {site_footer(ctx)}
   <script src="/js/lang-switch.js" defer></script>{lightbox_script}
@@ -667,8 +890,146 @@ def build_type_page(ctx, t, group):
     <div class="chip-row">{t_chips}</div>
   </main>"""
     og = abs_url(group[0]["images"][0]) if group and group[0]["images"] else LOGO
+    alts = {"en-MY": path, "x-default": path}
+    alts.update(TYPE_HREFLANG.get(t["slug"], {}))
     return page_shell(ctx, title=t["title"], desc=t["desc"], path=path, og_image=og, body=body,
-                      jsonld=collection_ld(t["h1"], t["desc"], path, group, trail), robots=None if group else 'noindex, follow')
+                      jsonld=collection_ld(t["h1"], t["desc"], path, group, trail), robots=None if group else 'noindex, follow',
+                      alternates=alts)
+
+
+def localized_card_html(l, lang='zh'):
+    img = l["images"][0] if l["images"] else '/photos/icononly.png'
+    if lang == 'zh':
+        badge = {'sale': '出售', 'rent': '出租', 'sold': '已售'}[l["status"]]
+        price = l["price_text"].replace('/month', '/月')
+        area_zh = AREA_ZH.get(l["area_label"], '')
+        area_disp = f"{area_zh} ({l['area_label']})" if area_zh else l["area_label"]
+        alt_txt = f"{l['title']} - 美里{area_disp}{badge}"
+        sub = f"{badge} · {area_disp}, 美里"
+    else:
+        badge = {'sale': 'Untuk Dijual', 'rent': 'Untuk Disewa', 'sold': 'Telah Dijual'}[l["status"]]
+        price = l["price_text"].replace('/month', '/bulan')
+        alt_txt = f"{l['title']} - {badge.lower()} di {l['area_label']}, Miri"
+        sub = f"{badge} · {l['area_label']}, Miri"
+    return (f'<article class="card"><a href="{l["url"]}"><img src="{escape_html(img)}" alt="{escape_html(alt_txt)}" loading="lazy" decoding="async" />'
+            f'<div class="card-body"><div class="card-price">{escape_html(price)}</div>'
+            f'<div class="card-title">{escape_html(l["title"])}</div>'
+            f'<div class="card-area">{escape_html(sub)}</div></div></a></article>')
+
+
+def localized_price_summary(group, lang='zh'):
+    sales = [l["price_num"] for l in group if l["status"] == 'sale' and l["price_num"] and l["price_num"] >= 1000]
+    rents = [l["price_num"] for l in group if l["status"] == 'rent' and l["price_num"] and l["price_num"] >= 100]
+    if lang == 'zh':
+        parts = []
+        if sales:
+            lo, hi = min(sales), max(sales)
+            parts.append(f"售价从 RM {lo:,.0f}" + (f" 至 RM {hi:,.0f}" if hi != lo else ""))
+        if rents:
+            lo, hi = min(rents), max(rents)
+            parts.append(f"月租从 RM {lo:,.0f}" + (f" 至 RM {hi:,.0f}" if hi != lo else ""))
+        rng = ("，" + "；".join(parts)) if parts else ""
+        return f"目前共有 {len(group)} 个核实可看房源{rng}。" if group else "目前暂无此类别房源，欢迎通过 WhatsApp 联系我们获取最新未公开房源。"
+    parts = []
+    if sales:
+        lo, hi = min(sales), max(sales)
+        parts.append(f"harga jualan dari RM {lo:,.0f}" + (f" hingga RM {hi:,.0f}" if hi != lo else ""))
+    if rents:
+        lo, hi = min(rents), max(rents)
+        parts.append(f"sewa bulanan dari RM {lo:,.0f}" + (f" hingga RM {hi:,.0f}" if hi != lo else ""))
+    rng = (" dengan " + " dan ".join(parts)) if parts else ""
+    return f"Sebanyak {len(group)} senarai aktif tersedia buat masa ini{rng}." if group else "Tiada senarai aktif buat masa ini. Hubungi kami di WhatsApp untuk makluman terkini."
+
+
+def build_lang_page(ctx, page, group, lang='zh'):
+    is_zh = (lang == 'zh')
+    html_lang = 'zh-Hans-MY' if is_zh else 'ms-MY'
+    og_locale = 'zh_CN' if is_zh else 'ms_MY'
+    all_pages = ZH_PAGES if is_zh else MS_PAGES
+    home_label = "美里中文房产" if is_zh else "Hartanah Miri (BM)"
+    home_path = "/zh/" if is_zh else "/ms/"
+    trail = [("Home", "/")] if page["slug"] == "index" else [("Home", "/"), (home_label, home_path)]
+    trail.append((page["name"], page["path"]))
+
+    summary = localized_price_summary(group, lang)
+    nav_chips = ''.join(
+        f'<a href="{p["path"]}">{escape_html(p["name"])}</a>'
+        for p in all_pages if p["slug"] != page["slug"]
+    )
+    en_switch = f'<a href="{page["en_path"]}">English Version</a>'
+    other_switch = (f'<a href="{page["ms_path"]}">Bahasa Malaysia</a>' if is_zh else f'<a href="{page["zh_path"]}">中文版</a>')
+
+    area_counts = {}
+    for l in group:
+        if l["area_slugs"]:
+            area_counts[l["area_slugs"][0]] = area_counts.get(l["area_slugs"][0], 0) + 1
+    area_chips = ''.join(
+        f'<a href="/area/{s}">{escape_html((AREA_ZH.get(AREA_BY_SLUG[s]["name"], "") + " " + AREA_BY_SLUG[s]["name"]).strip() if is_zh else AREA_BY_SLUG[s]["name"])} ({n})</a>'
+        for s, n in sorted(area_counts.items(), key=lambda x: -x[1]) if s in ctx["area_ok"]
+    )
+    where_heading = "涵盖美里热门区域" if is_zh else "Kawasan Utama di Miri"
+    where_html = f'<h2>{where_heading}</h2><div class="chip-row">{area_chips}</div>' if area_chips else ''
+
+    # On hub /zh/ and /ms/, show top 24 active listings so the page stays crisp while category pages show all matching listings
+    display_group = group[:24] if page["slug"] == "index" else group
+    cards = f'<div class="card-grid">{"".join(localized_card_html(l, lang) for l in display_group)}</div>' if display_group else ''
+    list_heading = (f"精选美里房源（共 {len(group)} 间）" if page["slug"] == "index" else f"最新{page['name']}房源（{len(group)}）") if is_zh else (
+        f"Senarai Pilihan di Miri ({len(group)} hartanah)" if page["slug"] == "index" else f"Senarai {page['name']} ({len(group)})")
+    cat_heading = "浏览美里房产分类" if is_zh else "Layari Mengikut Kategori"
+    wa_label = "💬 WhatsApp 咨询 Jong (+60 16-924 2000)" if is_zh else "💬 Hubungi Jong di WhatsApp (+60 16-924 2000)"
+    all_btn_label = "查看全部房源" if is_zh else "Lihat Semua Senarai"
+    wa = urllib.parse.quote(page["wa_msg"])
+
+    faq_html = ''
+    faqs = page.get("faqs") or []
+    if faqs:
+        faq_title = "常见问题" if is_zh else "Soalan Lazim"
+        faq_items = ''.join(f'<h3>{escape_html(q)}</h3><p>{escape_html(a)}</p>' for q, a in faqs)
+        faq_html = f'<h2>{faq_title}</h2>{faq_items}'
+
+    body = f"""  <main class="seo-main">
+    {breadcrumb_html(trail)}
+    <h1>{escape_html(page['h1'])}</h1>
+    <p>{escape_html(page['intro'])}</p>
+    <p><strong>{escape_html(summary)}</strong></p>
+    <div class="chip-row">{nav_chips}{other_switch}{en_switch}</div>
+    <h2>{escape_html(list_heading)}</h2>
+    {cards}
+    <div class="cta-row">
+      <a class="wa-btn" href="https://wa.me/{PHONE_INTL}?text={wa}" target="_blank" rel="noopener">{wa_label}</a>
+      <a class="back-btn" href="/property/">{all_btn_label}</a>
+    </div>
+    {where_html}
+    {faq_html}
+    <h2>{cat_heading}</h2>
+    <div class="chip-row">{nav_chips}{other_switch}{en_switch}</div>
+  </main>"""
+
+    ld = [
+        clean_ld({"@context": "https://schema.org", "@type": "CollectionPage", "name": page["h1"],
+                  "description": page["desc"], "url": SITE + page["path"], "inLanguage": html_lang,
+                  "about": {"@type": "Place", "name": "Miri, Sarawak, Malaysia"}}),
+        {"@context": "https://schema.org", "@type": "ItemList", "numberOfItems": len(display_group),
+         "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": SITE + l["url"], "name": l["title"]}
+                             for i, l in enumerate(display_group)]},
+        breadcrumb_ld(trail),
+    ]
+    if faqs:
+        ld.append({
+            "@context": "https://schema.org", "@type": "FAQPage",
+            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs],
+        })
+
+    alts = {"en-MY": page["en_path"], "x-default": page["en_path"], html_lang: page["path"]}
+    if is_zh:
+        alts["ms-MY"] = page["ms_path"]
+    else:
+        alts["zh-Hans-MY"] = page["zh_path"]
+
+    og = abs_url(group[0]["images"][0]) if group and group[0]["images"] else LOGO
+    return page_shell(ctx, title=page["title"], desc=page["desc"], path=page["path"], og_image=og, body=body,
+                      jsonld=ld, robots=None if group else 'noindex, follow', lang=html_lang,
+                      og_locale=og_locale, header_lang=lang, alternates=alts)
 
 
 def build_property_index(ctx, listings):
@@ -704,6 +1065,19 @@ def static_home_block(ctx, listings):
         <p>Looking for a house for sale in Miri, a house to rent, or a shoplot? Browse our verified listings by property type or neighbourhood, or explore our full listing directory.</p>
         <h3>Property types</h3><div class="chip-row">{t_chips}</div>
         <h3>Miri areas</h3><div class="chip-row">{a_chips}</div>
+        <h3>中文 / Bahasa Malaysia</h3>
+        <div class="chip-row">
+            <a href="/zh/">美里房地产总览</a>
+            <a href="/zh/dianwu-chushou-miri">美里店屋出售</a>
+            <a href="/zh/dianwu-chuzu-miri">美里店屋出租</a>
+            <a href="/zh/fangzi-chushou-miri">美里房子出售</a>
+            <a href="/zh/fangzi-chuzu-miri">美里房子出租</a>
+            <a href="/zh/tudi-chushou-miri">美里土地出售</a>
+            <a href="/zh/cangku-gongchang-miri">美里仓库与工厂</a>
+            <a href="/ms/rumah-untuk-dijual-miri">Rumah Untuk Dijual Miri</a>
+            <a href="/ms/rumah-sewa-miri">Rumah Sewa Miri</a>
+            <a href="/ms/kedai-untuk-dijual-sewa-miri">Kedai &amp; Shoplot Miri</a>
+        </div>
         <div class="directory-actions">
             <a href="/property/" class="directory-cta">Browse All {len(listings)} Listings &rarr;</a>
         </div>
@@ -822,6 +1196,23 @@ def main():
             if f.endswith('.html') and f not in keep:
                 os.remove(os.path.join(d, f))
 
+    lang_count = 0
+    for lang_code, page_defs in (("zh", ZH_PAGES), ("ms", MS_PAGES)):
+        os.makedirs(lang_code, exist_ok=True)
+        keep = set()
+        for p in page_defs:
+            grp = sorted([l for l in active if p["filter"](l)], key=lambda l: (l["status"] != 'sale', l["title"]))
+            content = build_lang_page(ctx, p, grp, lang=lang_code)
+            fname = f"{p['slug']}.html"
+            write_file(f"{lang_code}/{fname}", content)
+            keep.add(fname)
+            if grp:
+                sitemap.append((p["path"], content))
+                lang_count += 1
+        for f in os.listdir(lang_code):
+            if f.endswith('.html') and f not in keep:
+                os.remove(os.path.join(lang_code, f))
+
     home = read_file("index.html")
     home = inject(home, "STATIC-LISTINGS", "\n    " + static_home_block(ctx, listings) + "\n    ")
     home = inject(home, "FOOTER-LINKS", ctx["footer_links"])
@@ -865,7 +1256,7 @@ def main():
     if f"Sitemap: {SITE}/sitemap.xml" not in robots:
         write_file("robots.txt", robots.rstrip('\n') + f"\n\nSitemap: {SITE}/sitemap.xml\n")
 
-    print(f"Generated {len(listings)} property pages, {len(areas_ok)} area pages, {len(types_ok)} type pages; sitemap has {len(out)} URLs.")
+    print(f"Generated {len(listings)} property pages, {len(areas_ok)} area pages, {len(types_ok)} type pages, {lang_count} multilingual pages; sitemap has {len(out)} URLs.")
 
 
 if __name__ == "__main__":

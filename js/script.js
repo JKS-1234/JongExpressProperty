@@ -257,18 +257,80 @@ if (typeof Papa !== 'undefined') {
     });
 }
 
+// Map Chinese & Bahasa Malaysia property search phrases to English listing keywords/filters
+const MULTILINGUAL_SEARCH_RULES = [
+    // Status intents
+    { re: /出售|卖屋|卖房|买房|买屋|买店|卖店|untuk\s+dijual|dijual|jual/g, status: 'sale' },
+    { re: /出租|租房|租屋|租店|招租|untuk\s+disewa|disewa|sewa/g, status: 'rent' },
+    // Property types
+    { re: /店屋|店铺|商铺|商业|kedai|shoplot/g, terms: ['shoplot', 'commercial', 'shophouse'] },
+    { re: /房子|屋子|住宅|住家|rumah/g, terms: ['house', 'terrace', 'semi detached', 'detached', 'bungalow', 'condo'] },
+    { re: /半独立|semi[\s-]*d/g, terms: ['semi detached', 'semi-detached'] },
+    { re: /独立屋|独立洋房|洋房|别墅|banglo/g, terms: ['detached', 'bungalow'] },
+    { re: /排屋|teres/g, terms: ['terrace'] },
+    { re: /公寓|套房|kondo/g, terms: ['condo', 'condominium', 'suites'] },
+    { re: /仓库|货仓|工厂|厂房|gudang|kilang/g, terms: ['warehouse', 'factory', 'industrial'] },
+    { re: /土地|地皮|农业地|工业地|tanah/g, terms: ['land'] },
+    { re: /角头|角落|corner/g, terms: ['corner'] },
+    { re: /中间|inter/g, terms: ['inter', 'intermediate'] },
+    { re: /单层|setingkat/g, terms: ['single storey'] },
+    { re: /双层|dua\s+tingkat/g, terms: ['double storey'] },
+    { re: /三层|tiga\s+tingkat/g, terms: ['three storey', 'triple storey', '3 storey'] },
+    { re: /底楼|楼下|tingkat\s+bawah/g, terms: ['ground floor'] },
+    { re: /全家具|精装|家具|berperabot/g, terms: ['furnished'] },
+    { re: /新屋|新楼盘|发展商|projek\s+baru/g, terms: ['brand new', 'project'] },
+    // Miri Chinese place names (Krokop = 珠巴, Pujut = 埔奕)
+    { re: /埔奕/g, terms: ['pujut'] },
+    { re: /珠巴/g, terms: ['krokop'] },
+    { re: /史纳丁|史纳汀|新纳丁/g, terms: ['senadin'] },
+    { re: /柏迈再也|柏迈/g, terms: ['permyjaya', 'permy'] },
+    { re: /罗东/g, terms: ['lutong'] },
+    { re: /廉律/g, terms: ['riam'] },
+    { re: /鲁洼/g, terms: ['luak'] },
+    { re: /罗冰/g, terms: ['lopeng'] },
+    { re: /卑尔骚/g, terms: ['piasau'] },
+    { re: /滨海城/g, terms: ['marina'] },
+    { re: /时代广场/g, terms: ['times square'] },
+    { re: /富丽华/g, terms: ['boulevard'] },
+    { re: /百利达/g, terms: ['pelita'] },
+    { re: /东姑村/g, terms: ['taman tunku'] },
+    { re: /海湾花园/g, terms: ['bayshore'] },
+    { re: /东林/g, terms: ['eastwood'] },
+    { re: /美里/g },
+];
+
+function parseMultilingualQuery(raw) {
+    let remaining = String(raw || '').toLowerCase().trim();
+    if (!remaining) return { impliedStatus: null, termGroups: [], leftover: '' };
+
+    let impliedStatus = null;
+    const termGroups = [];
+    MULTILINGUAL_SEARCH_RULES.forEach(rule => {
+        if (rule.re.test(remaining)) {
+            if (rule.status) impliedStatus = rule.status;
+            if (rule.terms) termGroups.push(rule.terms);
+            remaining = remaining.replace(rule.re, ' ');
+        }
+        rule.re.lastIndex = 0;
+    });
+    const leftover = remaining.replace(/\s+/g, ' ').trim();
+    return { impliedStatus, termGroups, leftover };
+}
+
 function filterProperties() {
     const statusVal = document.getElementById('statusFilter') ? document.getElementById('statusFilter').value : 'all';
     const typeVal = document.getElementById('typeFilter') ? document.getElementById('typeFilter').value : 'all';
     const areaVal = document.getElementById('areaFilter') ? document.getElementById('areaFilter').value : 'all';
     const searchVal = document.getElementById('searchBar') ? document.getElementById('searchBar').value.toLowerCase().trim() : '';
+    const parsed = parseMultilingualQuery(searchVal);
     
     const cards = document.querySelectorAll('.property-card');
     let matchedCount = 0;
     let visibleCount = 0;
     
     cards.forEach(card => {
-        const matchStatus = (statusVal === 'all' || card.getAttribute('data-status') === statusVal);
+        const cardStatus = card.getAttribute('data-status') || '';
+        const matchStatus = (statusVal === 'all' || cardStatus === statusVal);
         const matchType = (typeVal === 'all' || card.getAttribute('data-type') === typeVal);
         const matchArea = (areaVal === 'all' || card.getAttribute('data-area') === areaVal);
         const isProjectCard = card.getAttribute('data-project');
@@ -276,8 +338,20 @@ function filterProperties() {
                             (currentMarket === 'project' && isProjectCard === 'true') || 
                             (currentMarket === 'subsale' && isProjectCard === 'false');
         
-        const cardText = card.innerText.toLowerCase();
-        const matchSearch = (searchVal === '' || cardText.includes(searchVal));
+        const cardText = (card.innerText + ' ' + (card.getAttribute('data-type') || '') + ' ' + (card.getAttribute('data-area') || '')).toLowerCase();
+        let matchSearch = true;
+        if (searchVal !== '') {
+            if (cardText.includes(searchVal)) {
+                matchSearch = true;
+            } else if (parsed.impliedStatus || parsed.termGroups.length > 0) {
+                const statusOk = !parsed.impliedStatus || cardStatus.includes(parsed.impliedStatus);
+                const groupsOk = parsed.termGroups.every(group => group.some(t => cardText.includes(t)));
+                const leftoverOk = !parsed.leftover || parsed.leftover.split(' ').every(tok => cardText.includes(tok));
+                matchSearch = statusOk && groupsOk && leftoverOk;
+            } else {
+                matchSearch = false;
+            }
+        }
         
         if (matchStatus && matchType && matchArea && matchSearch && matchMarket) {
             matchedCount++;

@@ -1,4 +1,4 @@
-﻿name: Daily Property Sync
+name: Daily Property Sync
 
 on:
   schedule:
@@ -40,5 +40,5 @@ jobs:
         with:
           commit_message: "Automated Daily Sync: Updated Property Listings"
           branch: main
-          file_pattern: "property area type listings PageListing semi-detached.html js sitemap.xml robots.txt llms.txt index.html"
+          file_pattern: "property area type zh ms listings PageListing semi-detached.html js sitemap.xml robots.txt llms.txt index.html"
           add_options: "-A"
