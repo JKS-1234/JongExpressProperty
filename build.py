@@ -1055,6 +1055,58 @@ def build_property_index(ctx, listings):
     return page_shell(ctx, title=title, desc=desc, path=path, og_image=LOGO, body=body, jsonld=collection_ld(title, desc, path, listings, trail))
 
 
+def build_404_page(ctx, active_count):
+    a_chips, t_chips = other_links_chips(ctx)
+    wa_default = urllib.parse.quote("Hi Jong, I clicked a listing link that is no longer available. Could you recommend similar properties in Miri?")
+    body = f"""  <main class="seo-main" style="text-align:center; padding-top:48px; padding-bottom:56px;">
+    <div style="max-width:720px; margin:0 auto; background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:40px 28px; box-shadow:0 4px 16px rgba(0,0,0,0.06);">
+      <p style="font-size:3rem; font-weight:800; color:var(--secondary); line-height:1; margin-bottom:8px;">404</p>
+      <h1 style="margin-bottom:14px;">This Property May Have Been Sold, Rented, or Moved</h1>
+      <p style="font-size:1.05rem; color:#4a5568; margin-bottom:24px;">
+        Sorry, the page you are looking for is no longer available. Because we keep our listings 100% real and up to date, sold or rented units are removed promptly.
+        We currently have <strong>{active_count} verified properties</strong> available in Miri, Sarawak.
+      </p>
+      <div class="cta-row" style="justify-content:center;">
+        <a class="wa-btn" id="notfound-wa" href="https://wa.me/{PHONE_INTL}?text={wa_default}" target="_blank" rel="noopener">💬 Ask Jong for Similar Listings</a>
+        <a class="back-btn" href="/property/">Browse All {active_count} Listings</a>
+        <a class="btn" href="/">Back to Homepage</a>
+      </div>
+      <div style="text-align:left; margin-top:32px; border-top:1px solid #edf2f7; padding-top:24px;">
+        <h2 style="margin-top:0;">Browse by Property Type</h2>
+        <div class="chip-row">{t_chips}</div>
+        <h2>Browse by Miri Area</h2>
+        <div class="chip-row">{a_chips}</div>
+        <h2>中文 / Bahasa Malaysia</h2>
+        <div class="chip-row">
+          <a href="/zh/">美里房地产总览</a>
+          <a href="/zh/fangzi-chushou-miri">美里房子出售</a>
+          <a href="/zh/dianwu-chushou-miri">美里店屋出售</a>
+          <a href="/zh/fangzi-chuzu-miri">美里房子出租</a>
+          <a href="/ms/rumah-untuk-dijual-miri">Rumah Untuk Dijual Miri</a>
+          <a href="/ms/kedai-untuk-dijual-sewa-miri">Kedai &amp; Shoplot Miri</a>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script>
+    (function () {{
+      var el = document.getElementById('notfound-wa');
+      if (!el) return;
+      var msg = 'Hi Jong, I opened this link but it is no longer available: ' + window.location.href + '\\nCould you share similar properties in Miri?';
+      el.href = 'https://wa.me/{PHONE_INTL}?text=' + encodeURIComponent(msg);
+    }})();
+  </script>"""
+    return page_shell(
+        ctx,
+        title=f"Page Not Found (404) | {BRAND}",
+        desc="This property listing may have been sold, rented, or moved. Browse all currently available houses, shoplots, land and warehouses in Miri, Sarawak.",
+        path="/404.html",
+        og_image=LOGO,
+        body=body,
+        robots="noindex, follow",
+    )
+
+
 def static_home_block(ctx, listings):
     a_chips, t_chips = other_links_chips(ctx)
     items = ''.join(
@@ -1217,6 +1269,7 @@ def main():
     home = inject(home, "STATIC-LISTINGS", "\n    " + static_home_block(ctx, listings) + "\n    ")
     home = inject(home, "FOOTER-LINKS", ctx["footer_links"])
     write_file("index.html", home)
+    write_file("404.html", build_404_page(ctx, len(active)))
 
     # legacy duplicates: redirect stubs where a replacement exists, otherwise remove
     by_slug = {l["slug"]: l for l in listings}
