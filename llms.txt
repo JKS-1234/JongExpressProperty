@@ -15,7 +15,7 @@
 - Languages served: English, Chinese (中文), Bahasa Malaysia
 
 ## Live Miri Property Inventory Snapshot (Updated 2026-12-24)
-- Active verified listings: 234 (167 for sale, 67 for rent)
+- Active verified listings: 235 (167 for sale, 68 for rent)
 - Live Price Guide: https://jongexpressproperty.online/miri-property-price-guide
 
 ### Miri Property Prices by Area
@@ -29,7 +29,7 @@
 | Luak (鲁洼) | 19 | RM 488,000–RM 11,933,000 | RM 1,192,500 | RM 1,700/mo | https://jongexpressproperty.online/area/luak |
 | Lopeng (罗冰) | 9 | RM 550,000–RM 1,200,000 | RM 827,500 | RM 2,200–RM 2,500/mo | https://jongexpressproperty.online/area/lopeng |
 | Piasau (卑尔骚) | 10 | RM 728,000–RM 2,080,000 | RM 1,200,000 | RM 1,600–RM 9,000/mo | https://jongexpressproperty.online/area/piasau |
-| Taman Bayshore (海湾花园) | 5 | RM 900,000–RM 1,888,888 | RM 1,228,000 | N/A | https://jongexpressproperty.online/area/taman-bayshore |
+| Taman Bayshore (海湾花园) | 6 | RM 900,000–RM 1,888,888 | RM 1,228,000 | RM 5,000/mo | https://jongexpressproperty.online/area/taman-bayshore |
 | Krokop (珠巴) | 12 | RM 400,000–RM 8,000,000 | RM 1,100,000 | RM 900–RM 15,000/mo | https://jongexpressproperty.online/area/krokop |
 | Marina (滨海城) | 12 | RM 508,000–RM 2,000,000 | RM 1,254,000 | RM 1,200–RM 4,500/mo | https://jongexpressproperty.online/area/marina |
 
@@ -37,12 +37,12 @@
 | Category | Active | Price Range | URL |
 |---|---:|---|---|
 | Houses for Sale | 109 | RM 338,000–RM 8,500,000 | https://jongexpressproperty.online/type/houses-for-sale-miri |
-| Houses for Rent | 16 | RM 1,200–RM 4,000/mo | https://jongexpressproperty.online/type/houses-for-rent-miri |
+| Houses for Rent | 17 | RM 1,200–RM 5,000/mo | https://jongexpressproperty.online/type/houses-for-rent-miri |
 | Shoplots | 68 | RM 1,000–RM 4,300,000 | https://jongexpressproperty.online/type/shoplots-miri |
 | Land | 12 | RM 728,000–RM 93,007,800 | https://jongexpressproperty.online/type/land-for-sale-miri |
 | Warehouses | 23 | RM 2,500–RM 8,000,000 | https://jongexpressproperty.online/type/warehouses-miri |
 | Condos | 6 | RM 3,000–RM 888,000 | https://jongexpressproperty.online/type/condos-miri |
-| Property for Rent | 67 | RM 900–RM 20,000/mo | https://jongexpressproperty.online/type/property-for-rent-miri |
+| Property for Rent | 68 | RM 900–RM 20,000/mo | https://jongexpressproperty.online/type/property-for-rent-miri |
 
 ## Key Pages (English, 中文 & Bahasa Malaysia)
 - All Miri Listings: https://jongexpressproperty.online/property/
@@ -62,5 +62,5 @@
 - Kedai & Shoplot Miri: https://jongexpressproperty.online/ms/kedai-untuk-dijual-sewa-miri
 
 ## Live Machine-Readable Listing Feed
-- Sitemap (all 234+ pages): https://jongexpressproperty.online/sitemap.xml
+- Sitemap (all 235+ pages): https://jongexpressproperty.online/sitemap.xml
 - Google Sheets CSV Feed: https://docs.google.com/spreadsheets/d/e/2PACX-1vSaVVVJKkYOYo7Gs1vXMme9mBWAEtQUGkFbB7wcL_n-IGGkFzzwvq2yxQgWKuhyZKe-J4tYza3yzLtO/pub?output=csv
