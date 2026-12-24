@@ -1315,7 +1315,7 @@ def build_llms_txt(ctx, active, area_groups, type_groups):
         f"- WeChat ID: {WECHAT_ID}",
         "- Email: jongkiatshan@kommonsrealty.com",
         f"- Website: {SITE}/",
-        "- Social profiles: https://www.facebook.com/jongexpresssproperty | https://www.instagram.com/jongks1234 | https://www.tiktok.com/@expresspropertymiri",
+        "- Social profiles: https://www.facebook.com/jongexpresssproperty | https://www.instagram.com/jongexpressproperty/ | https://www.tiktok.com/@expresspropertymiri",
         "- Languages served: English, Chinese (中文), Bahasa Malaysia",
         "",
         f"## Live Miri Property Inventory Snapshot (Updated {TODAY})",
