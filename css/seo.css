@@ -69,9 +69,25 @@ footer .footer-cols ul { list-style: none; }
 .home-static-index { max-width: 1100px; margin: 0 auto; padding: 30px 5%; }
 .home-static-index h2 { color: var(--primary); margin-bottom: 10px; }
 .home-static-index h3 { color: var(--primary); margin: 20px 0 8px; }
-.directory-actions { margin: 22px 0 14px; }
+.directory-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 14px; }
 .directory-cta { display: inline-block; background: var(--primary); color: #fff; text-decoration: none; font-weight: 700; padding: 12px 24px; border-radius: 6px; transition: background 0.25s, color 0.25s; }
 .directory-cta:hover { background: var(--secondary); color: var(--primary); }
+.directory-cta-alt { background: #fff; color: var(--primary); border: 2px solid var(--primary); }
+.directory-cta-alt:hover { background: var(--primary); color: #fff; }
+.stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin: 22px 0 28px; }
+.stat-box { background: #fff; border: 1px solid #e2e8f0; border-top: 4px solid var(--secondary); border-radius: 10px; padding: 18px 16px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+.stat-box strong { display: block; font-size: 1.9rem; color: var(--primary); line-height: 1.1; margin-bottom: 6px; }
+.stat-box span { font-size: 0.9rem; color: #4a5568; font-weight: 600; }
+.table-wrap { overflow-x: auto; margin: 14px 0 28px; border-radius: 10px; border: 1px solid #e2e8f0; background: #fff; }
+.price-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; min-width: 560px; }
+.price-table th { background: var(--primary); color: #fff; text-align: left; padding: 12px 14px; font-weight: 600; }
+.price-table td { padding: 11px 14px; border-bottom: 1px solid #edf2f7; color: #2d3748; }
+.price-table tr:last-child td { border-bottom: 0; }
+.price-table tr:nth-child(even) td { background: #f8fafc; }
+.faq-list { display: flex; flex-direction: column; gap: 12px; margin: 14px 0 28px; }
+.faq-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px 18px; }
+.faq-box h3 { margin: 0 0 6px; color: var(--primary); font-size: 1.05rem; }
+.faq-box p { margin: 0; color: #4a5568; }
 .directory-toggle { margin-top: 10px; background: #fff; border: 1px solid #cbd5e0; border-radius: 8px; padding: 12px 16px; }
 .directory-toggle summary { cursor: pointer; font-weight: 600; color: var(--primary); list-style: none; display: flex; align-items: center; justify-content: space-between; }
 .directory-toggle summary::-webkit-details-marker { display: none; }

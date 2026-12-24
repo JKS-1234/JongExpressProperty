@@ -28,5 +28,5 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "chore: rebuild property pages, sitemap, and data"
-          file_pattern: "property area type zh ms listings PageListing semi-detached.html 404.html index.html sitemap.xml robots.txt"
+          file_pattern: "property area type zh ms listings PageListing semi-detached.html 404.html miri-property-price-guide.html llms.txt index.html sitemap.xml robots.txt"
           add_options: "-A"
