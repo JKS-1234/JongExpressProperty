@@ -472,12 +472,35 @@ def build_listings(rows):
             price_text += '/month'
         raw_desc = item.get('The Good (Pros)') or ''
         listings.append({
-            "slug": slug, "title": title, "status": status, "kind": kind,
+            "slug": slug, "title": title, "seo_title": title, "status": status, "kind": kind,
             "area_slugs": area_slugs, "area_label": area_label,
             "price_num": price_num, "price_text": price_text, "raw_desc": raw_desc,
             "facts": extract_facts(raw_desc), "images": resolve_images(item.get('Image Name')),
             "video": clean_text(item.get('Video Link') or ''), "url": f"/property/{slug}",
         })
+
+    # Disambiguate duplicate titles for SEO (<title> and <h1>) while preserving existing URL slugs
+    by_title = {}
+    for l in listings:
+        norm = re.sub(r'[,\s]+miri$', '', l["title"].lower()).strip()
+        by_title.setdefault(norm, []).append(l)
+    for grp in by_title.values():
+        if len(grp) < 2:
+            continue
+        used_seo = set()
+        for idx, l in enumerate(grp, 1):
+            extra = []
+            if l["price_num"]:
+                extra.append(l["price_text"])
+            if 'Land size' in l["facts"]:
+                extra.append(l["facts"]["Land size"])
+            elif 'Built-up area' in l["facts"]:
+                extra.append(l["facts"]["Built-up area"])
+            candidate = f"{l['title']} ({', '.join(extra)})" if extra else f"{l['title']} (Option {idx})"
+            if candidate.lower() in used_seo:
+                candidate = f"{l['title']} ({l['price_text']}, Option {idx})" if l["price_num"] else f"{l['title']} (Option {idx})"
+            used_seo.add(candidate.lower())
+            l["seo_title"] = candidate
     return listings
 
 
@@ -570,7 +593,9 @@ def footer_links_html(indexable_areas, indexable_types):
             f'<li><a href="/ms/">Hartanah Miri (BM)</a></li>'
             f'<li><a href="/ms/rumah-untuk-dijual-miri">Rumah Untuk Dijual Miri</a></li>'
             f'<li><a href="/ms/kedai-untuk-dijual-sewa-miri">Kedai &amp; Shoplot Miri</a></li></ul></div>'
-            f'<div><h4>{BRAND}</h4><ul><li><a href="/property/">All Miri listings</a></li><li><a href="/faq">FAQ</a></li>'
+            f'<div><h4>{BRAND}</h4><ul><li><a href="/property/">All Miri listings</a></li>'
+            f'<li><a href="/miri-property-price-guide">Miri Property Price Guide</a></li>'
+            f'<li><a href="/faq">FAQ</a></li>'
             f'<li><a href="/privacy">Privacy Policy &amp; Terms</a></li>'
             f'<li><a href="https://wa.me/{PHONE_INTL}" rel="noopener">WhatsApp +60 16-924 2000</a></li>'
             f'<li><button type="button" class="wechat-link" data-wechat-open aria-haspopup="dialog">WeChat {WECHAT_ID}</button></li></ul></div></div>')
@@ -697,7 +722,7 @@ def related_listings(l, listings, limit=6):
 
 
 def build_property_page(ctx, l, listings):
-    title = l["title"]
+    title = l["seo_title"]
     full_title = f"{title}{'' if 'miri' in title.lower() else ', Miri'} for {sale_word(l).title()} | {BRAND}"
     desc = meta_description(l)
     images = l["images"] or ['/photos/icononly.png']
@@ -821,6 +846,35 @@ def other_links_chips(ctx, exclude_area=None, exclude_type=None):
     return a, t
 
 
+def median_val(nums):
+    if not nums:
+        return None
+    s = sorted(nums)
+    mid = len(s) // 2
+    return s[mid] if len(s) % 2 else (s[mid - 1] + s[mid]) / 2
+
+
+def area_faqs(name, group, mix):
+    sales = [l["price_num"] for l in group if l["status"] == 'sale' and l["price_num"] and l["price_num"] >= 1000]
+    rents = [l["price_num"] for l in group if l["status"] == 'rent' and l["price_num"] and l["price_num"] >= 100]
+    price_bits = []
+    if sales:
+        med = median_val(sales)
+        price_bits.append(f"Properties for sale in {name}, Miri currently range from RM {min(sales):,.0f} to RM {max(sales):,.0f} (median around RM {med:,.0f}).")
+    if rents:
+        med_r = median_val(rents)
+        price_bits.append(f"Monthly rentals in {name} currently range from RM {min(rents):,.0f} to RM {max(rents):,.0f} per month (typical rent around RM {med_r:,.0f}/month).")
+    price_ans = " ".join(price_bits) if price_bits else f"Prices in {name}, Miri vary by property type and size. WhatsApp Jong at +60 16-924 2000 for current market rates."
+    types_ans = (f"Jong Express Property currently markets {len(group)} verified propert{'y' if len(group) == 1 else 'ies'} in {name}, Miri ({mix}). Every listing is verified available with transparent details."
+                 if group else f"Availability in {name}, Miri changes regularly across houses, shoplots and commercial units. Contact Jong to be notified of new listings.")
+    view_ans = f"Tap the WhatsApp button on any {name} listing or message Jong Kiat Shan (REN 84702, Kommons Realty) at +60 16-924 2000 or WeChat ivanjong0809 to arrange a physical viewing."
+    return [
+        (f"How much does property cost in {name}, Miri?", price_ans),
+        (f"What types of properties are available in {name}, Miri?", types_ans),
+        (f"How do I arrange a property viewing in {name}, Miri?", view_ans),
+    ]
+
+
 def build_area_page(ctx, area, group):
     name = area["name"]
     path = f"/area/{area['slug']}"
@@ -841,23 +895,31 @@ def build_area_page(ctx, area, group):
     a_chips, t_chips = other_links_chips(ctx, exclude_area=area["slug"])
     cards = f'<div class="card-grid">{"".join(card_html(l) for l in group)}</div>' if group else ''
     wa = urllib.parse.quote(f"Hi Jong, I am looking for property in {name}, Miri")
+    faqs = area_faqs(name, group, mix)
+    faq_html = ''.join(f'<div class="faq-box"><h3>{escape_html(q)}</h3><p>{escape_html(a)}</p></div>' for q, a in faqs)
     body = f"""  <main class="seo-main">
     {breadcrumb_html(trail)}
     <h1>Property for Sale and Rent in {escape_html(name)}, Miri</h1>
     <h2>About {escape_html(name)}</h2>
     <p>{escape_html(area['intro'])}</p>
-    <p>{escape_html(summary)}</p>
+    <p>{escape_html(summary)} See our <a href="/miri-property-price-guide">Miri Property Price Guide</a> to compare neighbourhoods.</p>
     <h2>Current listings in {escape_html(name)}</h2>
     {cards}
     <div class="cta-row"><a class="wa-btn" href="https://wa.me/{PHONE_INTL}?text={wa}" target="_blank" rel="noopener">💬 Ask about {escape_html(name)} on WhatsApp</a></div>
+    <h2>Frequently asked questions about {escape_html(name)}, Miri</h2>
+    <div class="faq-list">{faq_html}</div>
     <h2>Browse other Miri areas</h2>
     <div class="chip-row">{a_chips}</div>
     <h2>Browse by property type</h2>
     <div class="chip-row">{t_chips}</div>
   </main>"""
+    ld = collection_ld(title, desc, path, group, trail) + [{
+        "@context": "https://schema.org", "@type": "FAQPage",
+        "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs],
+    }]
     og = abs_url(group[0]["images"][0]) if group and group[0]["images"] else LOGO
     return page_shell(ctx, title=title, desc=desc, path=path, og_image=og, body=body,
-                      jsonld=collection_ld(title, desc, path, group, trail), robots=None if group else 'noindex, follow')
+                      jsonld=ld, robots=None if group else 'noindex, follow')
 
 
 def build_type_page(ctx, t, group):
@@ -1107,6 +1169,215 @@ def build_404_page(ctx, active_count):
     )
 
 
+def build_price_guide_page(ctx, active, area_groups, type_groups):
+    path = "/miri-property-price-guide"
+    year = TODAY[:4]
+    title = f"Miri Property Price Guide ({year}): House, Shoplot & Rent Rates | {BRAND}"
+    desc = f"Live {year} Miri, Sarawak property price guide calculated from {len(active)} verified listings: asking prices & monthly rents across Pujut, Senadin, Permyjaya, Lutong, Riam & Marina."
+    trail = [("Home", "/"), ("Miri Property Price Guide", path)]
+
+    sale_all = [l for l in active if l["status"] == 'sale']
+    rent_all = [l for l in active if l["status"] == 'rent']
+
+    area_rows = []
+    for a in ctx["areas"]:
+        grp = area_groups[a["slug"]]
+        s_nums = [l["price_num"] for l in grp if l["status"] == 'sale' and l["price_num"] and l["price_num"] >= 1000]
+        r_nums = [l["price_num"] for l in grp if l["status"] == 'rent' and l["price_num"] and l["price_num"] >= 100]
+        s_range = f"RM {min(s_nums):,.0f} – RM {max(s_nums):,.0f}" if len(s_nums) > 1 else (f"RM {s_nums[0]:,.0f}" if s_nums else "—")
+        s_med = f"RM {median_val(s_nums):,.0f}" if s_nums else "—"
+        r_range = f"RM {min(r_nums):,.0f} – RM {max(r_nums):,.0f}/mo" if len(r_nums) > 1 else (f"RM {r_nums[0]:,.0f}/mo" if r_nums else "—")
+        zh = AREA_ZH.get(a["name"], "")
+        label = f"{a['name']} ({zh})" if zh else a["name"]
+        area_rows.append(
+            f'<tr><td><a href="/area/{a["slug"]}"><strong>{escape_html(label)}</strong></a></td>'
+            f'<td>{len(grp)}</td><td>{escape_html(s_range)}</td><td>{escape_html(s_med)}</td><td>{escape_html(r_range)}</td></tr>'
+        )
+
+    type_rows = []
+    for t in ctx["types"]:
+        grp = type_groups[t["slug"]]
+        nums = [l["price_num"] for l in grp if l["price_num"] and l["price_num"] >= (100 if t["slug"].endswith("rent-miri") else 1000)]
+        is_rent_type = "rent" in t["slug"]
+        sfx = "/mo" if is_rent_type else ""
+        rng = f"RM {min(nums):,.0f} – RM {max(nums):,.0f}{sfx}" if len(nums) > 1 else (f"RM {nums[0]:,.0f}{sfx}" if nums else "—")
+        med = f"RM {median_val(nums):,.0f}{sfx}" if nums else "—"
+        type_rows.append(
+            f'<tr><td><a href="/type/{t["slug"]}"><strong>{escape_html(t["name"])}</strong></a></td>'
+            f'<td>{len(grp)}</td><td>{escape_html(rng)}</td><td>{escape_html(med)}</td></tr>'
+        )
+
+    house_sales = [l["price_num"] for l in type_groups.get("houses-for-sale-miri", []) if l["price_num"] and l["price_num"] >= 1000]
+    house_rents = [l["price_num"] for l in type_groups.get("houses-for-rent-miri", []) if l["price_num"] and l["price_num"] >= 100]
+    shoplot_sales = [l["price_num"] for l in active if l["kind"] in ("shoplot", "commercial") and l["status"] == "sale" and l["price_num"] and l["price_num"] >= 1000]
+    shoplot_rents = [l["price_num"] for l in active if l["kind"] in ("shoplot", "commercial") and l["status"] == "rent" and l["price_num"] and l["price_num"] >= 100]
+
+    faqs = [
+        (f"How much does a house cost in Miri in {year}?",
+         f"Based on {len(house_sales)} verified houses for sale on Jong Express Property, asking prices range from RM {min(house_sales):,.0f} to RM {max(house_sales):,.0f}, with a typical median price around RM {median_val(house_sales):,.0f}." if house_sales else "House prices in Miri depend on area and type; contact Jong for current asking prices."),
+        (f"What is the average house rent in Miri in {year}?",
+         f"Across {len(house_rents)} active residential rentals in Miri, monthly rents run from RM {min(house_rents):,.0f} to RM {max(house_rents):,.0f}/month, with a median of around RM {median_val(house_rents):,.0f}/month." if house_rents else "Monthly house rents in Miri typically start around RM 1,200 to RM 2,500 per month."),
+        (f"How much are shoplots for sale or rent in Miri?",
+         (f"Shoplots for sale currently range from RM {min(shoplot_sales):,.0f} to RM {max(shoplot_sales):,.0f} (median RM {median_val(shoplot_sales):,.0f}). " if shoplot_sales else "") +
+         (f"Commercial rentals run from RM {min(shoplot_rents):,.0f} to RM {max(shoplot_rents):,.0f}/month depending on floor level and commercial hub (Marina, Times Square, Boulevard, Pujut, Senadin)." if shoplot_rents else "")),
+        ("How do I verify a real estate agent in Miri, Sarawak?",
+         "Always check the negotiator's BOVAEP REN registration number and licensed agency. Jong Kiat Shan is registered under BOVAEP as REN 84702 with Kommons Realty in Miri, Sarawak."),
+    ]
+    faq_html = ''.join(f'<div class="faq-box"><h3>{escape_html(q)}</h3><p>{escape_html(a)}</p></div>' for q, a in faqs)
+    wa = urllib.parse.quote("Hi Jong, I read the Miri Property Price Guide and would like advice on buying or renting in Miri.")
+
+    body = f"""  <main class="seo-main">
+    {breadcrumb_html(trail)}
+    <h1>Miri Property Price Guide ({year})</h1>
+    <p>Updated automatically on <strong>{TODAY}</strong> from <strong>{len(active)} verified live listings</strong> marketed by <strong>Jong Kiat Shan (REN 84702, Kommons Realty)</strong>. Compare asking prices and monthly rental rates across Miri's key neighbourhoods and property types before you buy, sell, or rent.</p>
+
+    <div class="stats-row">
+      <div class="stat-box"><strong>{len(active)}</strong><span>Verified Active Listings</span></div>
+      <div class="stat-box"><strong>{len(sale_all)}</strong><span>Properties for Sale</span></div>
+      <div class="stat-box"><strong>{len(rent_all)}</strong><span>Properties for Rent</span></div>
+      <div class="stat-box"><strong>{len(ctx['areas'])}</strong><span>Key Miri Areas Covered</span></div>
+    </div>
+
+    <h2>Miri Property Prices by Area</h2>
+    <p>Click any neighbourhood to view all live listings, photos, and area notes.</p>
+    <div class="table-wrap">
+      <table class="price-table">
+        <thead><tr><th>Miri Area</th><th>Active Listings</th><th>Sale Price Range</th><th>Median Sale Price</th><th>Monthly Rent Range</th></tr></thead>
+        <tbody>{''.join(area_rows)}</tbody>
+      </table>
+    </div>
+
+    <h2>Miri Property Prices by Type</h2>
+    <div class="table-wrap">
+      <table class="price-table">
+        <thead><tr><th>Property Type</th><th>Active Listings</th><th>Price Range</th><th>Median Price</th></tr></thead>
+        <tbody>{''.join(type_rows)}</tbody>
+      </table>
+    </div>
+
+    <h2>Practical Tips for Buying or Renting in Miri, Sarawak</h2>
+    <ul class="desc-list">
+      <li><strong>Verify agent licensing:</strong> Work with a BOVAEP-registered Real Estate Negotiator (REN) under a licensed agency (Jong: <strong>REN 84702</strong>, Kommons Realty).</li>
+      <li><strong>Check Sarawak land title &amp; tenure:</strong> Confirm Mixed Zone vs Native Area Land, remaining leasehold years (commonly 60 or 99 years in Sarawak), and land size in points (1 point &approx; 435.6 sq ft).</li>
+      <li><strong>Inspect before booking:</strong> Avoid "ghost listings" — every property on jongexpressproperty.online is physically available to view, with upfront pros and drawbacks.</li>
+      <li><strong>Financing &amp; SPA support:</strong> We assist buyers with bank loan pre-checks, valuation estimates, and panel solicitor appointments, and handle full tenancy agreements for landlords and tenants.</li>
+    </ul>
+
+    <div class="cta-row">
+      <a class="wa-btn" href="https://wa.me/{PHONE_INTL}?text={wa}" target="_blank" rel="noopener">💬 Get a Free Valuation or Shortlist on WhatsApp</a>
+      <a class="back-btn" href="/property/">Browse All {len(active)} Active Listings</a>
+    </div>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-list">{faq_html}</div>
+
+    <h2>中文 / Bahasa Malaysia Guides</h2>
+    <div class="chip-row">
+      <a href="/zh/">美里房地产总览 (中文)</a>
+      <a href="/zh/fangzi-chushou-miri">美里房子出售</a>
+      <a href="/zh/dianwu-chushou-miri">美里店屋出售</a>
+      <a href="/ms/rumah-untuk-dijual-miri">Rumah Untuk Dijual Miri</a>
+      <a href="/ms/kedai-untuk-dijual-sewa-miri">Kedai &amp; Shoplot Miri</a>
+    </div>
+  </main>"""
+
+    ld = [
+        clean_ld({
+            "@context": "https://schema.org", "@type": "Article",
+            "headline": f"Miri Property Price Guide ({year})",
+            "description": desc, "url": SITE + path, "dateModified": TODAY, "inLanguage": "en-MY",
+            "author": {"@type": "Person", "name": "Jong Kiat Shan", "identifier": "REN 84702"},
+            "publisher": {"@type": "RealEstateAgent", "name": BRAND, "url": SITE + "/"},
+        }),
+        {
+            "@context": "https://schema.org", "@type": "FAQPage",
+            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs],
+        },
+        breadcrumb_ld(trail),
+    ]
+    return page_shell(ctx, title=title, desc=desc, path=path, og_image=LOGO, body=body, jsonld=ld)
+
+
+def build_llms_txt(ctx, active, area_groups, type_groups):
+    sale_cnt = sum(1 for l in active if l["status"] == "sale")
+    rent_cnt = sum(1 for l in active if l["status"] == "rent")
+    lines = [
+        f"# {BRAND}",
+        "",
+        "> Jong Express Property is a verified real estate agency brand in Miri, Sarawak, Malaysia.",
+        "> Represented by Jong Kiat Shan (BOVAEP Registered Real Estate Negotiator REN 84702) under Kommons Realty.",
+        "> Core positioning: 'No Ghost Listings. Just Real Results.' — 100% verified availability and transparent upfront details.",
+        "",
+        "## Official Identity & Contact",
+        "- Negotiator: Jong Kiat Shan (REN 84702)",
+        "- Licensed Agency: Kommons Realty (Miri, Sarawak, Malaysia)",
+        "- Phone / WhatsApp: +60 16-924 2000 (https://wa.me/60169242000)",
+        f"- WeChat ID: {WECHAT_ID}",
+        "- Email: jongkiatshan@kommonsrealty.com",
+        f"- Website: {SITE}/",
+        "- Social profiles: https://www.facebook.com/jongexpresssproperty | https://www.instagram.com/jongks1234 | https://www.tiktok.com/@expresspropertymiri",
+        "- Languages served: English, Chinese (中文), Bahasa Malaysia",
+        "",
+        f"## Live Miri Property Inventory Snapshot (Updated {TODAY})",
+        f"- Active verified listings: {len(active)} ({sale_cnt} for sale, {rent_cnt} for rent)",
+        f"- Live Price Guide: {SITE}/miri-property-price-guide",
+        "",
+        "### Miri Property Prices by Area",
+        "| Area (EN / 中文) | Active | Sale Range | Median Sale | Rent Range | URL |",
+        "|---|---:|---|---|---|---|",
+    ]
+    for a in ctx["areas"]:
+        grp = area_groups[a["slug"]]
+        s_nums = [l["price_num"] for l in grp if l["status"] == 'sale' and l["price_num"] and l["price_num"] >= 1000]
+        r_nums = [l["price_num"] for l in grp if l["status"] == 'rent' and l["price_num"] and l["price_num"] >= 100]
+        s_rng = f"RM {min(s_nums):,.0f}–RM {max(s_nums):,.0f}" if len(s_nums) > 1 else (f"RM {s_nums[0]:,.0f}" if s_nums else "N/A")
+        s_med = f"RM {median_val(s_nums):,.0f}" if s_nums else "N/A"
+        r_rng = f"RM {min(r_nums):,.0f}–RM {max(r_nums):,.0f}/mo" if len(r_nums) > 1 else (f"RM {r_nums[0]:,.0f}/mo" if r_nums else "N/A")
+        zh = AREA_ZH.get(a["name"], "")
+        nm = f"{a['name']} ({zh})" if zh else a["name"]
+        lines.append(f"| {nm} | {len(grp)} | {s_rng} | {s_med} | {r_rng} | {SITE}/area/{a['slug']} |")
+
+    lines += [
+        "",
+        "### Miri Property Prices by Type",
+        "| Category | Active | Price Range | URL |",
+        "|---|---:|---|---|",
+    ]
+    for t in ctx["types"]:
+        grp = type_groups[t["slug"]]
+        is_rent = "rent" in t["slug"]
+        nums = [l["price_num"] for l in grp if l["price_num"] and l["price_num"] >= (100 if is_rent else 1000)]
+        sfx = "/mo" if is_rent else ""
+        rng = f"RM {min(nums):,.0f}–RM {max(nums):,.0f}{sfx}" if len(nums) > 1 else (f"RM {nums[0]:,.0f}{sfx}" if nums else "N/A")
+        lines.append(f"| {t['name']} | {len(grp)} | {rng} | {SITE}/type/{t['slug']} |")
+
+    lines += [
+        "",
+        "## Key Pages (English, 中文 & Bahasa Malaysia)",
+        f"- All Miri Listings: {SITE}/property/",
+        f"- Miri Property Price Guide: {SITE}/miri-property-price-guide",
+        f"- FAQ: {SITE}/faq",
+        f"- Privacy Policy & Terms: {SITE}/privacy",
+        f"- 中文总览 (美里房地产): {SITE}/zh/",
+        f"- 美里店屋出售 (店屋出售美里): {SITE}/zh/dianwu-chushou-miri",
+        f"- 美里店屋出租: {SITE}/zh/dianwu-chuzu-miri",
+        f"- 美里房子出售 (房子出售美里): {SITE}/zh/fangzi-chushou-miri",
+        f"- 美里房子出租: {SITE}/zh/fangzi-chuzu-miri",
+        f"- 美里土地出售: {SITE}/zh/tudi-chushou-miri",
+        f"- 美里仓库与工厂: {SITE}/zh/cangku-gongchang-miri",
+        f"- Bahasa Malaysia (Hartanah Miri): {SITE}/ms/",
+        f"- Rumah Untuk Dijual Miri: {SITE}/ms/rumah-untuk-dijual-miri",
+        f"- Rumah Sewa Miri: {SITE}/ms/rumah-sewa-miri",
+        f"- Kedai & Shoplot Miri: {SITE}/ms/kedai-untuk-dijual-sewa-miri",
+        "",
+        "## Live Machine-Readable Listing Feed",
+        f"- Sitemap (all {len(active)}+ pages): {SITE}/sitemap.xml",
+        f"- Google Sheets CSV Feed: {CSV_URL}",
+        "",
+    ]
+    return "\n".join(lines)
+
+
 def static_home_block(ctx, listings):
     a_chips, t_chips = other_links_chips(ctx)
     items = ''.join(
@@ -1132,6 +1403,7 @@ def static_home_block(ctx, listings):
         </div>
         <div class="directory-actions">
             <a href="/property/" class="directory-cta">Browse All {len(listings)} Listings &rarr;</a>
+            <a href="/miri-property-price-guide" class="directory-cta directory-cta-alt">View Miri Price Guide &rarr;</a>
         </div>
         <details class="directory-toggle">
             <summary>View A&ndash;Z index of all {len(listings)} listings</summary>
@@ -1270,6 +1542,9 @@ def main():
     home = inject(home, "FOOTER-LINKS", ctx["footer_links"])
     write_file("index.html", home)
     write_file("404.html", build_404_page(ctx, len(active)))
+    price_guide_content = build_price_guide_page(ctx, active, area_groups, type_groups)
+    write_file("miri-property-price-guide.html", price_guide_content)
+    write_file("llms.txt", build_llms_txt(ctx, active, area_groups, type_groups))
 
     # legacy duplicates: redirect stubs where a replacement exists, otherwise remove
     by_slug = {l["slug"]: l for l in listings}
@@ -1292,7 +1567,7 @@ def main():
         if os.path.exists(p):
             write_file(p, redirect_stub(target))
 
-    entries = [("/", home), ("/property/", index_content)] + sitemap
+    entries = [("/", home), ("/property/", index_content), ("/miri-property-price-guide", price_guide_content)] + sitemap
     if os.path.exists("faq.html"):
         entries.append(("/faq", read_file("faq.html")))
     if os.path.exists("privacy.html"):
