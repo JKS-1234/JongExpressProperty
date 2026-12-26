@@ -14,8 +14,8 @@
 - Social profiles: https://www.facebook.com/jongexpresssproperty | https://www.instagram.com/jongks1234 | https://www.tiktok.com/@expresspropertymiri
 - Languages served: English, Chinese (中文), Bahasa Malaysia
 
-## Live Miri Property Inventory Snapshot (Updated 2026-12-25)
-- Active verified listings: 235 (167 for sale, 68 for rent)
+## Live Miri Property Inventory Snapshot (Updated 2026-12-26)
+- Active verified listings: 236 (167 for sale, 69 for rent)
 - Live Price Guide: https://jongexpressproperty.online/miri-property-price-guide
 
 ### Miri Property Prices by Area
@@ -38,11 +38,11 @@
 |---|---:|---|---|
 | Houses for Sale | 109 | RM 338,000–RM 8,500,000 | https://jongexpressproperty.online/type/houses-for-sale-miri |
 | Houses for Rent | 17 | RM 1,200–RM 5,000/mo | https://jongexpressproperty.online/type/houses-for-rent-miri |
-| Shoplots | 68 | RM 1,000–RM 4,300,000 | https://jongexpressproperty.online/type/shoplots-miri |
+| Shoplots | 69 | RM 1,000–RM 4,300,000 | https://jongexpressproperty.online/type/shoplots-miri |
 | Land | 12 | RM 728,000–RM 93,007,800 | https://jongexpressproperty.online/type/land-for-sale-miri |
 | Warehouses | 23 | RM 2,500–RM 8,000,000 | https://jongexpressproperty.online/type/warehouses-miri |
 | Condos | 6 | RM 3,000–RM 888,000 | https://jongexpressproperty.online/type/condos-miri |
-| Property for Rent | 68 | RM 900–RM 20,000/mo | https://jongexpressproperty.online/type/property-for-rent-miri |
+| Property for Rent | 69 | RM 900–RM 20,000/mo | https://jongexpressproperty.online/type/property-for-rent-miri |
 
 ## Key Pages (English, 中文 & Bahasa Malaysia)
 - All Miri Listings: https://jongexpressproperty.online/property/
@@ -62,5 +62,5 @@
 - Kedai & Shoplot Miri: https://jongexpressproperty.online/ms/kedai-untuk-dijual-sewa-miri
 
 ## Live Machine-Readable Listing Feed
-- Sitemap (all 235+ pages): https://jongexpressproperty.online/sitemap.xml
+- Sitemap (all 236+ pages): https://jongexpressproperty.online/sitemap.xml
 - Google Sheets CSV Feed: https://docs.google.com/spreadsheets/d/e/2PACX-1vSaVVVJKkYOYo7Gs1vXMme9mBWAEtQUGkFbB7wcL_n-IGGkFzzwvq2yxQgWKuhyZKe-J4tYza3yzLtO/pub?output=csv
