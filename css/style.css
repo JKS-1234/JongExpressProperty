@@ -116,10 +116,13 @@ nav a:hover {
 }
 .info-block {
     background: var(--light);
-    padding: 22px 20px;
+    padding: 22px 18px;
     border-radius: 10px;
     border: 1px solid #e2e8f0;
-    word-break: break-word;
+    overflow-wrap: break-word;
+}
+.info-block a {
+    font-size: 0.94rem;
 }
 .info-block h3 {
     color: var(--primary);

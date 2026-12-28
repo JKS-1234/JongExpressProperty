@@ -615,17 +615,28 @@ WECHAT_WIDGET = (
     '  <script src="/js/wechat.js" defer></script>')
 
 
-def contact_fab(wa_href):
-    return ('<div class="contact-fab" id="contact-fab"><button type="button" class="contact-fab-btn" aria-haspopup="true" aria-expanded="false" aria-controls="contact-fab-menu">\U0001F4AC Contact Us</button>'
+def contact_fab(wa_href, lang='en'):
+    btn_label = "\U0001F4AC 联系我们" if lang == 'zh' else ("\U0001F4AC Hubungi Kami" if lang == 'ms' else "\U0001F4AC Contact Us")
+    wc_label = "微信 WeChat" if lang == 'zh' else "WeChat"
+    return (f'<div class="contact-fab" id="contact-fab"><button type="button" class="contact-fab-btn" aria-haspopup="true" aria-expanded="false" aria-controls="contact-fab-menu">{btn_label}</button>'
             '<div class="contact-fab-menu" id="contact-fab-menu" role="menu" hidden>'
             f'<a role="menuitem" class="contact-fab-wa" href="{wa_href}" target="_blank" rel="noopener noreferrer">WhatsApp</a>'
-            '<button type="button" role="menuitem" data-wechat-open aria-haspopup="dialog">WeChat</button></div></div>')
+            f'<button type="button" role="menuitem" data-wechat-open aria-haspopup="dialog">{wc_label}</button></div></div>')
 
 
-def site_footer(ctx):
+def site_footer(ctx, lang='en'):
+    if lang == 'zh':
+        copy_line = f'&copy; {BRAND}. 砂拉越美里注册房地产协商员 Jong (REN 84702), Kommons Realty.'
+        wa_href = f"https://wa.me/{PHONE_INTL}?text=" + urllib.parse.quote("你好 Jong，我想了解美里房源详情。")
+    elif lang == 'ms':
+        copy_line = f'&copy; {BRAND}. Perunding Hartanah Berdaftar Jong (REN 84702), Kommons Realty, Miri, Sarawak.'
+        wa_href = f"https://wa.me/{PHONE_INTL}?text=" + urllib.parse.quote("Hai Jong, saya berminat dengan senarai hartanah di Miri.")
+    else:
+        copy_line = f'&copy; {BRAND}. Represented by Jong (REN 84702), Kommons Realty, Miri, Sarawak.'
+        wa_href = "https://wa.me/" + PHONE_INTL + "?text=Hi%20Jong,%20I%20am%20interested%20in%20your%20listings"
     return (f'<footer class="site-footer">{ctx["footer_links"]}'
-            f'<p>&copy; {BRAND}. Represented by Jong (REN 84702), Kommons Realty, Miri, Sarawak.</p></footer>\n'
-            f'  {contact_fab("https://wa.me/" + PHONE_INTL + "?text=Hi%20Jong,%20I%20am%20interested%20in%20your%20listings")}\n'
+            f'<p>{copy_line}</p></footer>\n'
+            f'  {contact_fab(wa_href, lang=lang)}\n'
             f'  {WECHAT_WIDGET}')
 
 
@@ -667,7 +678,7 @@ def page_shell(ctx, *, title, desc, path, og_image, body, jsonld=(), robots=None
 <body>
   {site_header(header_lang)}
 {body}
-  {site_footer(ctx)}
+  {site_footer(ctx, header_lang)}
   <script src="/js/lang-switch.js" defer></script>{lightbox_script}
 </body>
 </html>
@@ -1008,9 +1019,10 @@ def build_lang_page(ctx, page, group, lang='zh'):
     html_lang = 'zh-Hans-MY' if is_zh else 'ms-MY'
     og_locale = 'zh_CN' if is_zh else 'ms_MY'
     all_pages = ZH_PAGES if is_zh else MS_PAGES
+    root_label = "首页" if is_zh else "Utama"
     home_label = "美里中文房产" if is_zh else "Hartanah Miri (BM)"
     home_path = "/zh/" if is_zh else "/ms/"
-    trail = [("Home", "/")] if page["slug"] == "index" else [("Home", "/"), (home_label, home_path)]
+    trail = [(root_label, "/")] if page["slug"] == "index" else [(root_label, "/"), (home_label, home_path)]
     trail.append((page["name"], page["path"]))
 
     summary = localized_price_summary(group, lang)
@@ -1197,14 +1209,14 @@ def build_price_guide_page(ctx, active, area_groups, type_groups):
     type_rows = []
     for t in ctx["types"]:
         grp = type_groups[t["slug"]]
-        nums = [l["price_num"] for l in grp if l["price_num"] and l["price_num"] >= (100 if t["slug"].endswith("rent-miri") else 1000)]
-        is_rent_type = "rent" in t["slug"]
-        sfx = "/mo" if is_rent_type else ""
-        rng = f"RM {min(nums):,.0f} – RM {max(nums):,.0f}{sfx}" if len(nums) > 1 else (f"RM {nums[0]:,.0f}{sfx}" if nums else "—")
-        med = f"RM {median_val(nums):,.0f}{sfx}" if nums else "—"
+        s_nums = [l["price_num"] for l in grp if l["status"] == 'sale' and l["price_num"] and l["price_num"] >= 1000]
+        r_nums = [l["price_num"] for l in grp if l["status"] == 'rent' and l["price_num"] and l["price_num"] >= 100]
+        s_range = f"RM {min(s_nums):,.0f} – RM {max(s_nums):,.0f}" if len(s_nums) > 1 else (f"RM {s_nums[0]:,.0f}" if s_nums else "—")
+        s_med = f"RM {median_val(s_nums):,.0f}" if s_nums else "—"
+        r_range = f"RM {min(r_nums):,.0f} – RM {max(r_nums):,.0f}/mo" if len(r_nums) > 1 else (f"RM {r_nums[0]:,.0f}/mo" if r_nums else "—")
         type_rows.append(
             f'<tr><td><a href="/type/{t["slug"]}"><strong>{escape_html(t["name"])}</strong></a></td>'
-            f'<td>{len(grp)}</td><td>{escape_html(rng)}</td><td>{escape_html(med)}</td></tr>'
+            f'<td>{len(grp)}</td><td>{escape_html(s_range)}</td><td>{escape_html(s_med)}</td><td>{escape_html(r_range)}</td></tr>'
         )
 
     house_sales = [l["price_num"] for l in type_groups.get("houses-for-sale-miri", []) if l["price_num"] and l["price_num"] >= 1000]
@@ -1240,6 +1252,7 @@ def build_price_guide_page(ctx, active, area_groups, type_groups):
 
     <h2>Miri Property Prices by Area</h2>
     <p>Click any neighbourhood to view all live listings, photos, and area notes.</p>
+    <p class="table-scroll-hint">Swipe table horizontally to see all columns &rarr;</p>
     <div class="table-wrap">
       <table class="price-table">
         <thead><tr><th>Miri Area</th><th>Active Listings</th><th>Sale Price Range</th><th>Median Sale Price</th><th>Monthly Rent Range</th></tr></thead>
@@ -1248,9 +1261,10 @@ def build_price_guide_page(ctx, active, area_groups, type_groups):
     </div>
 
     <h2>Miri Property Prices by Type</h2>
+    <p class="table-scroll-hint">Swipe table horizontally to see all columns &rarr;</p>
     <div class="table-wrap">
       <table class="price-table">
-        <thead><tr><th>Property Type</th><th>Active Listings</th><th>Price Range</th><th>Median Price</th></tr></thead>
+        <thead><tr><th>Property Type</th><th>Active Listings</th><th>Sale Price Range</th><th>Median Sale Price</th><th>Monthly Rent Range</th></tr></thead>
         <tbody>{''.join(type_rows)}</tbody>
       </table>
     </div>
@@ -1340,16 +1354,17 @@ def build_llms_txt(ctx, active, area_groups, type_groups):
     lines += [
         "",
         "### Miri Property Prices by Type",
-        "| Category | Active | Price Range | URL |",
-        "|---|---:|---|---|",
+        "| Category | Active | Sale Range | Median Sale | Rent Range | URL |",
+        "|---|---:|---|---|---|---|",
     ]
     for t in ctx["types"]:
         grp = type_groups[t["slug"]]
-        is_rent = "rent" in t["slug"]
-        nums = [l["price_num"] for l in grp if l["price_num"] and l["price_num"] >= (100 if is_rent else 1000)]
-        sfx = "/mo" if is_rent else ""
-        rng = f"RM {min(nums):,.0f}–RM {max(nums):,.0f}{sfx}" if len(nums) > 1 else (f"RM {nums[0]:,.0f}{sfx}" if nums else "N/A")
-        lines.append(f"| {t['name']} | {len(grp)} | {rng} | {SITE}/type/{t['slug']} |")
+        s_nums = [l["price_num"] for l in grp if l["status"] == 'sale' and l["price_num"] and l["price_num"] >= 1000]
+        r_nums = [l["price_num"] for l in grp if l["status"] == 'rent' and l["price_num"] and l["price_num"] >= 100]
+        s_rng = f"RM {min(s_nums):,.0f}–RM {max(s_nums):,.0f}" if len(s_nums) > 1 else (f"RM {s_nums[0]:,.0f}" if s_nums else "N/A")
+        s_med = f"RM {median_val(s_nums):,.0f}" if s_nums else "N/A"
+        r_rng = f"RM {min(r_nums):,.0f}–RM {max(r_nums):,.0f}/mo" if len(r_nums) > 1 else (f"RM {r_nums[0]:,.0f}/mo" if r_nums else "N/A")
+        lines.append(f"| {t['name']} | {len(grp)} | {s_rng} | {s_med} | {r_rng} | {SITE}/type/{t['slug']} |")
 
     lines += [
         "",
