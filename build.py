@@ -121,7 +121,71 @@ AREA_ZH = {
     "Airport": "机场区",
     "Town Area": "美里市区",
     "The Wharf": "码头区",
+    "Bekenu": "柏哥奴",
+    "Bintulu": "民都鲁",
+    "Bypass": "美里绕道",
+    "Hilltop": "山顶区",
+    "Kota Samarahan": "三马拉汉",
+    "Kuala Baram": "瓜拉巴兰",
+    "Kuala Lumpur": "吉隆坡",
+    "Kuching": "古晋",
+    "Sungai Dalam": "双溪达南",
+    "Taman Awam": "美里公园区",
+    "Tanjung": "丹绒区",
+    "Tudan": "杜当",
+    "Waterfront": "滨海码头区",
 }
+
+PROJECT_CAT_LABEL = {
+    "landed": "Landed Housing",
+    "condo": "Condo & Apartment",
+    "commercial": "Commercial & Shoplot",
+    "land": "Land Development",
+}
+PROJECT_CAT_ZH = {
+    "landed": "有地住宅",
+    "condo": "公寓 / SOHO",
+    "commercial": "商业店屋",
+    "land": "土地发展",
+}
+PROJECT_CAT_MS = {
+    "landed": "Rumah Bertanah",
+    "condo": "Kondo & Pangsapuri",
+    "commercial": "Komersial & Shoplot",
+    "land": "Tanah",
+}
+OUTSIDE_MIRI = {"Kuching", "Bintulu", "Kota Samarahan", "Kuala Lumpur", "Bekenu"}
+
+
+def project_loc_short(area):
+    if area == "Kuala Lumpur":
+        return "Kuala Lumpur"
+    if area in OUTSIDE_MIRI:
+        return f"{area}, Sarawak"
+    return f"{area}, Miri"
+
+
+def project_loc_full(area):
+    if area == "Kuala Lumpur":
+        return "Kuala Lumpur, Malaysia"
+    if area in OUTSIDE_MIRI:
+        return f"{area}, Sarawak, Malaysia"
+    return f"{area}, Miri, Sarawak"
+
+
+def project_starting_price(p):
+    if p.get("min_price"):
+        return f"From RM {p['min_price']:,}"
+    if p.get("units"):
+        return p["units"][0]["price"]
+    return "Price on request"
+
+
+def load_projects():
+    raw = read_file("data/projects.json")
+    if not raw:
+        return []
+    return json.loads(raw)
 
 TYPE_HREFLANG = {
     "houses-for-sale-miri": {"zh-Hans-MY": "/zh/fangzi-chushou-miri", "ms-MY": "/ms/rumah-untuk-dijual-miri"},
@@ -542,8 +606,9 @@ def meta_description(l):
 
 # ---------------------------------------------------------------- html chrome
 
-NAV_LINKS = [("/", "Home"), ("/property/", "All Listings"), ("/type/houses-for-sale-miri", "Houses"),
-             ("/type/shoplots-miri", "Shoplots"), ("/type/property-for-rent-miri", "For Rent"), ("/faq", "FAQ")]
+NAV_LINKS = [("/", "Home"), ("/property/", "All Listings"), ("/projects/", "New Projects"),
+             ("/type/houses-for-sale-miri", "Houses"), ("/type/shoplots-miri", "Shoplots"),
+             ("/type/property-for-rent-miri", "For Rent"), ("/faq", "FAQ")]
 
 
 def gtag_snippet():
@@ -558,13 +623,14 @@ def gtag_snippet():
 
 def site_header(lang='en'):
     if lang == 'zh':
-        nav_items = [("/zh/", "中文首页"), ("/zh/fangzi-chushou-miri", "房子出售"), ("/zh/dianwu-chushou-miri", "店屋出售"),
-                     ("/zh/fangzi-chuzu-miri", "房子出租"), ("/zh/dianwu-chuzu-miri", "店屋出租"), ("/zh/tudi-chushou-miri", "土地"), ("/", "English")]
+        nav_items = [("/zh/", "中文首页"), ("/zh/xin-loupan-miri", "新楼盘"), ("/zh/fangzi-chushou-miri", "房子出售"),
+                     ("/zh/dianwu-chushou-miri", "店屋出售"), ("/zh/fangzi-chuzu-miri", "房子出租"),
+                     ("/zh/dianwu-chuzu-miri", "店屋出租"), ("/", "English")]
         contact_link = '<a href="/#contact">联系<span class="notranslate">&nbsp;Jong</span></a>'
         toggle_label = "切换导航菜单"
     elif lang == 'ms':
-        nav_items = [("/ms/", "Utama BM"), ("/ms/rumah-untuk-dijual-miri", "Rumah Jual"), ("/ms/rumah-sewa-miri", "Rumah Sewa"),
-                     ("/ms/kedai-untuk-dijual-sewa-miri", "Kedai"), ("/ms/tanah-gudang-miri", "Tanah & Gudang"), ("/", "English")]
+        nav_items = [("/ms/", "Utama BM"), ("/ms/projek-baru-miri", "Projek Baru"), ("/ms/rumah-untuk-dijual-miri", "Rumah Jual"),
+                     ("/ms/rumah-sewa-miri", "Rumah Sewa"), ("/ms/kedai-untuk-dijual-sewa-miri", "Kedai"), ("/", "English")]
         contact_link = '<a href="/#contact">Hubungi<span class="notranslate">&nbsp;Jong</span></a>'
         toggle_label = "Tukar menu navigasi"
     else:
@@ -581,9 +647,10 @@ def footer_links_html(indexable_areas, indexable_types):
     areas = ''.join(f'<li><a href="/area/{a["slug"]}">Property in {escape_html(a["name"])}</a></li>' for a in indexable_areas)
     types = ''.join(f'<li><a href="/type/{t["slug"]}">{escape_html(t["name"])} in Miri</a></li>' for t in indexable_types)
     return (f'<div class="footer-cols"><div><h4>Miri Areas</h4><ul>{areas}</ul></div>'
-            f'<div><h4>Property Types</h4><ul>{types}</ul></div>'
+            f'<div><h4>Property Types</h4><ul><li><a href="/projects/">New Developer Projects</a></li>{types}</ul></div>'
             f'<div><h4>中文 / Bahasa Malaysia</h4><ul>'
             f'<li><a href="/zh/">美里房地产总览 (中文)</a></li>'
+            f'<li><a href="/zh/xin-loupan-miri">美里新楼盘出售</a></li>'
             f'<li><a href="/zh/dianwu-chushou-miri">美里店屋出售</a></li>'
             f'<li><a href="/zh/dianwu-chuzu-miri">美里店屋出租</a></li>'
             f'<li><a href="/zh/fangzi-chushou-miri">美里房子出售</a></li>'
@@ -591,9 +658,11 @@ def footer_links_html(indexable_areas, indexable_types):
             f'<li><a href="/zh/tudi-chushou-miri">美里土地出售</a></li>'
             f'<li><a href="/zh/cangku-gongchang-miri">美里仓库与工厂</a></li>'
             f'<li><a href="/ms/">Hartanah Miri (BM)</a></li>'
+            f'<li><a href="/ms/projek-baru-miri">Projek Baru Miri</a></li>'
             f'<li><a href="/ms/rumah-untuk-dijual-miri">Rumah Untuk Dijual Miri</a></li>'
             f'<li><a href="/ms/kedai-untuk-dijual-sewa-miri">Kedai &amp; Shoplot Miri</a></li></ul></div>'
             f'<div><h4>{BRAND}</h4><ul><li><a href="/property/">All Miri listings</a></li>'
+            f'<li><a href="/projects/">New Developer Projects</a></li>'
             f'<li><a href="/miri-property-price-guide">Miri Property Price Guide</a></li>'
             f'<li><a href="/faq">FAQ</a></li>'
             f'<li><a href="/privacy">Privacy Policy &amp; Terms</a></li>'
@@ -1312,7 +1381,7 @@ def build_price_guide_page(ctx, active, area_groups, type_groups):
     return page_shell(ctx, title=title, desc=desc, path=path, og_image=LOGO, body=body, jsonld=ld)
 
 
-def build_llms_txt(ctx, active, area_groups, type_groups):
+def build_llms_txt(ctx, active, area_groups, type_groups, projects=()):
     sale_cnt = sum(1 for l in active if l["status"] == "sale")
     rent_cnt = sum(1 for l in active if l["status"] == "rent")
     lines = [
@@ -1370,10 +1439,12 @@ def build_llms_txt(ctx, active, area_groups, type_groups):
         "",
         "## Key Pages (English, 中文 & Bahasa Malaysia)",
         f"- All Miri Listings: {SITE}/property/",
+        f"- New Developer Projects Directory ({len(projects)} launches): {SITE}/projects/",
         f"- Miri Property Price Guide: {SITE}/miri-property-price-guide",
         f"- FAQ: {SITE}/faq",
         f"- Privacy Policy & Terms: {SITE}/privacy",
         f"- 中文总览 (美里房地产): {SITE}/zh/",
+        f"- 美里新楼盘与新发展项目 ({len(projects)} 个项目): {SITE}/zh/xin-loupan-miri",
         f"- 美里店屋出售 (店屋出售美里): {SITE}/zh/dianwu-chushou-miri",
         f"- 美里店屋出租: {SITE}/zh/dianwu-chuzu-miri",
         f"- 美里房子出售 (房子出售美里): {SITE}/zh/fangzi-chushou-miri",
@@ -1381,43 +1452,433 @@ def build_llms_txt(ctx, active, area_groups, type_groups):
         f"- 美里土地出售: {SITE}/zh/tudi-chushou-miri",
         f"- 美里仓库与工厂: {SITE}/zh/cangku-gongchang-miri",
         f"- Bahasa Malaysia (Hartanah Miri): {SITE}/ms/",
+        f"- Projek Perumahan Baru Miri ({len(projects)} projek): {SITE}/ms/projek-baru-miri",
         f"- Rumah Untuk Dijual Miri: {SITE}/ms/rumah-untuk-dijual-miri",
         f"- Rumah Sewa Miri: {SITE}/ms/rumah-sewa-miri",
         f"- Kedai & Shoplot Miri: {SITE}/ms/kedai-untuk-dijual-sewa-miri",
+    ]
+    if projects:
+        lines += [
+            "",
+            f"## Active New Developer Projects Marketed by EXPRESS / Kommons Realty ({len(projects)} Projects)",
+            "| Project | Area | Category | Starting Price | Completion | URL |",
+            "|---|---|---|---|---|---|",
+        ]
+        for p in projects:
+            lines.append(
+                f"| {p['name']} | {project_loc_short(p['area'])} | {PROJECT_CAT_LABEL.get(p['category'], p['category'])} | "
+                f"{project_starting_price(p)} | {p['completion']} | {SITE}/projects/{p['slug']} |"
+            )
+    lines += [
         "",
         "## Live Machine-Readable Listing Feed",
-        f"- Sitemap (all {len(active)}+ pages): {SITE}/sitemap.xml",
+        f"- Sitemap (all {len(active) + len(projects)}+ pages): {SITE}/sitemap.xml",
         f"- Google Sheets CSV Feed: {CSV_URL}",
         "",
     ]
     return "\n".join(lines)
 
 
-def static_home_block(ctx, listings):
+def project_card_html(p, lang='en'):
+    url = f"/projects/{p['slug']}"
+    img = p.get("image") or "/photos/icononly.png"
+    loc = project_loc_short(p["area"])
+    price_str = project_starting_price(p)
+    comp = p.get("completion") or "To be confirmed"
+    is_done = "completed" in comp.lower()
+    badge_cls = "proj-badge proj-done" if is_done else "proj-badge"
+    cat_label = PROJECT_CAT_ZH.get(p["category"], p["category"]) if lang == 'zh' else (
+        PROJECT_CAT_MS.get(p["category"], p["category"]) if lang == 'ms' else PROJECT_CAT_LABEL.get(p["category"], p["category"]))
+    if lang == 'zh':
+        area_zh = AREA_ZH.get(p["area"], "")
+        loc_disp = f"{area_zh} ({p['area']})" if area_zh else p["area"]
+        comp_disp = "现房 / 已完工" if comp.lower() == "completed" else f"预计完工：{comp}"
+        wa_msg = f"你好 Jong，我想了解新项目 {p['name']} ({loc_disp}, {price_str}) 的户型图与最新优惠。"
+        wa_btn_txt = "💬 WhatsApp 咨询"
+        view_txt = "查看详情"
+        alt_txt = f"{p['name']} - {loc_disp}{cat_label}新楼盘"
+    elif lang == 'ms':
+        loc_disp = loc
+        comp_disp = "Siap Dibina" if comp.lower() == "completed" else f"Siap: {comp}"
+        wa_msg = f"Hai Jong, saya berminat dengan projek baru {p['name']} di {loc} ({price_str}). Boleh kongsi pelan lantai & harga?"
+        wa_btn_txt = "💬 WhatsApp"
+        view_txt = "Lihat Projek"
+        alt_txt = f"{p['name']} - projek baru {cat_label.lower()} di {loc}"
+    else:
+        loc_disp = loc
+        comp_disp = "Completed" if comp.lower() == "completed" else f"Est. {comp}"
+        wa_msg = f"Hi Jong, I'm interested in the new project {p['name']} in {loc} ({price_str}). Could you share floor plans, availability & package details?"
+        wa_btn_txt = "💬 WhatsApp"
+        view_txt = "View Project"
+        alt_txt = f"{p['name']} - new {cat_label.lower()} project in {loc}"
+
+    unit_lines = ''.join(
+        f'<li><span>{escape_html(u["type"])}</span><strong>{escape_html(u["price"])}</strong></li>'
+        for u in p.get("units", [])
+    )
+    wa_href = f"https://wa.me/{PHONE_INTL}?text={urllib.parse.quote(wa_msg)}"
+    search_blob = f"{p['name']} {p['area']} {AREA_ZH.get(p['area'], '')} {p['category']} {comp} " + " ".join(u["type"] for u in p.get("units", []))
+    return (
+        f'<article class="card project-card" data-cat="{escape_html(p["category"])}" '
+        f'data-area="{escape_html(p["area"].lower())}" data-price="{p.get("min_price") or 999999999}" '
+        f'data-search="{escape_html(search_blob.lower())}">'
+        f'<a class="proj-img-link" href="{url}">'
+        f'<span class="{badge_cls}">{escape_html(comp_disp)}</span>'
+        f'<img src="{escape_html(img)}" alt="{escape_html(alt_txt)}" loading="lazy" decoding="async" />'
+        f'</a>'
+        f'<div class="card-body proj-card-body">'
+        f'<div class="card-area">{escape_html(cat_label)} · {escape_html(loc_disp)}</div>'
+        f'<h3 class="proj-card-title"><a href="{url}">{escape_html(p["name"])}</a></h3>'
+        f'<div class="card-price">{escape_html(price_str)}</div>'
+        f'<ul class="proj-unit-list">{unit_lines}</ul>'
+        f'<div class="proj-card-actions">'
+        f'<a class="proj-btn-view" href="{url}">{view_txt}</a>'
+        f'<a class="proj-btn-wa" href="{wa_href}" target="_blank" rel="noopener">{wa_btn_txt}</a>'
+        f'</div></div></article>'
+    )
+
+
+def build_project_page(ctx, p, all_projects):
+    path = f"/projects/{p['slug']}"
+    loc_short = project_loc_short(p["area"])
+    loc_full = project_loc_full(p["area"])
+    cat_label = PROJECT_CAT_LABEL.get(p["category"], p["category"].title())
+    start_price = project_starting_price(p)
+    comp = p.get("completion") or "To be confirmed"
+    page_url = SITE + path
+
+    title = f"{p['name']}, {loc_short} — New Project Prices & Completion | {BRAND}"
+    unit_summary = ", ".join(f"{u['type']} ({u['price']})" for u in p.get("units", [])[:3])
+    desc = f"{p['name']} in {loc_full}: {unit_summary}. Completion: {comp}. WhatsApp Jong (REN 84702, Kommons Realty) for floor plans & booking."
+    if len(desc) > 158:
+        desc = desc[:155].rsplit(' ', 1)[0].rstrip(',;:-') + '.'
+
+    wa_msg = (f"Hi Jong, I'm interested in the new project:\n\n{p['name']}\nLocation: {loc_full}\n"
+              f"Starting Price: {start_price}\n{page_url}\n\nPlease share floor plans, latest availability & booking package!")
+    wa_link = f"https://wa.me/{PHONE_INTL}?text={urllib.parse.quote(wa_msg)}"
+
+    images = p.get("images") or [p.get("image") or "/photos/icononly.png"]
+    gallery = ''.join(
+        f'<img src="{escape_html(src)}" alt="{escape_html(p["name"])} - new {cat_label.lower()} launch in {escape_html(loc_short)} (photo {i + 1})" '
+        f'loading="{"eager" if i == 0 else "lazy"}" decoding="async" />' for i, src in enumerate(images)
+    )
+
+    unit_rows = ''.join(
+        f'<tr><td><strong>{escape_html(u["type"])}</strong></td><td>{escape_html(u["price"])}</td></tr>'
+        for u in p.get("units", [])
+    )
+
+    # Match local Miri area intro & link if available
+    matched_area = next((a for a in AREAS if re.search(a["re"], p["area"], re.I)), None)
+    area_section = ''
+    if matched_area:
+        area_section = (f'<h2>About {escape_html(matched_area["name"])}, Miri</h2>'
+                        f'<p>{escape_html(matched_area["intro"])}</p>'
+                        f'<div class="chip-row"><a href="/area/{matched_area["slug"]}">View all sub-sale &amp; rental properties in {escape_html(matched_area["name"])}</a>'
+                        f'<a href="/miri-property-price-guide">Compare Miri area prices</a></div>')
+
+    # Related projects (same area first, then same category)
+    related = sorted(
+        [o for o in all_projects if o["slug"] != p["slug"]],
+        key=lambda o: (0 if o["area"].lower() == p["area"].lower() else 1, 0 if o["category"] == p["category"] else 1, o["min_price"] or 999999999)
+    )[:6]
+    related_html = (f'<h2>Similar New Projects in {escape_html(loc_short)} &amp; Nearby</h2>'
+                    f'<div class="card-grid">{"".join(project_card_html(r) for r in related)}</div>') if related else ''
+
+    faqs = [
+        (f"What is the starting price for {p['name']}?",
+         f"{p['name']} in {loc_full} starts at {start_price}. Available options include {unit_summary}. Prices are indicative and subject to developer updates."),
+        (f"When is the estimated completion date for {p['name']}?",
+         f"The estimated completion status for {p['name']} is {comp}. Contact Jong (REN 84702) for the latest site progress and phase availability."),
+        (f"How do I get floor plans or book a unit at {p['name']}?",
+         f"WhatsApp Jong Kiat Shan (REN 84702, Kommons Realty / EXPRESS Group) at +60 16-924 2000 or WeChat ivanjong0809 for official e-brochures, floor plans, loan eligibility checks, and show-unit viewing appointments."),
+    ]
+    faq_html = ''.join(f'<div class="faq-box"><h3>{escape_html(q)}</h3><p>{escape_html(a)}</p></div>' for q, a in faqs)
+    trail = [("Home", "/"), ("New Projects", "/projects/"), (p["name"], path)]
+
+    body = f"""  <main class="seo-main">
+    {breadcrumb_html(trail)}
+    <p><span class="badge">New Project</span> <span class="badge{' rent' if 'completed' in comp.lower() else ''}">{escape_html(comp)}</span> {escape_html(cat_label)} · {escape_html(loc_short)}</p>
+    <h1>{escape_html(p['name'])} — {escape_html(loc_short)}</h1>
+    <p class="price-line">{escape_html(start_price)}</p>
+    <div class="{'gallery single' if len(images) == 1 else 'gallery'}">{gallery}</div>
+    <p><strong>{escape_html(p['name'])}</strong> is a new {escape_html(cat_label.lower())} development located in <strong>{escape_html(loc_full)}</strong>, marketed through EXPRESS Group (Kommons Realty). Estimated completion: <strong>{escape_html(comp)}</strong>. Contact Jong Kiat Shan (REN 84702) for official floor plans, remaining lot availability, and bank loan assistance.</p>
+
+    <div class="facts">
+      <div><strong>Starting Price</strong>{escape_html(start_price)}</div>
+      <div><strong>Location</strong>{escape_html(loc_full)}</div>
+      <div><strong>Category</strong>{escape_html(cat_label)}</div>
+      <div><strong>Completion</strong>{escape_html(comp)}</div>
+      <div><strong>Agency</strong>Kommons Realty (REN 84702)</div>
+    </div>
+
+    <h2>Unit Types &amp; Indicative Prices</h2>
+    <div class="table-wrap">
+      <table class="price-table">
+        <thead><tr><th>Unit Type</th><th>Indicative Price</th></tr></thead>
+        <tbody>{unit_rows}</tbody>
+      </table>
+    </div>
+    <p style="font-size:0.9rem; color:#718096;">* Prices and completion dates are indicative and subject to developer changes. Please confirm latest lot availability and packages with Jong.</p>
+
+    <div class="cta-row">
+      <a class="wa-btn" href="{wa_link}" target="_blank" rel="noopener">💬 WhatsApp Jong for Floor Plans &amp; Booking (+60 16-924 2000)</a>
+      <a class="back-btn" href="/projects/">Browse All {len(all_projects)} New Projects</a>
+    </div>
+
+    {area_section}
+
+    <h2>Frequently Asked Questions about {escape_html(p['name'])}</h2>
+    <div class="faq-list">{faq_html}</div>
+
+    {related_html}
+  </main>"""
+
+    offer = None
+    if p.get("min_price") and p.get("max_price") and p["max_price"] > p["min_price"]:
+        offer = {"@type": "AggregateOffer", "url": page_url, "lowPrice": f"{p['min_price']:.2f}",
+                 "highPrice": f"{p['max_price']:.2f}", "priceCurrency": "MYR",
+                 "offerCount": len(p.get("units", [])), "availability": "https://schema.org/InStock"}
+    elif p.get("min_price"):
+        offer = {"@type": "Offer", "url": page_url, "price": f"{p['min_price']:.2f}", "priceCurrency": "MYR",
+                 "availability": "https://schema.org/InStock",
+                 "seller": {"@type": "RealEstateAgent", "name": BRAND, "url": SITE + "/", "telephone": "+" + PHONE_INTL}}
+
+    img_abs = [abs_url(i) for i in images]
+    locality = p["area"] if p["area"] in OUTSIDE_MIRI else "Miri"
+    region = "Kuala Lumpur" if p["area"] == "Kuala Lumpur" else "Sarawak"
+    address = {"@type": "PostalAddress", "streetAddress": p["area"], "addressLocality": locality, "addressRegion": region, "addressCountry": "MY"}
+    ld = [
+        clean_ld({"@context": "https://schema.org", "@type": "RealEstateListing", "name": f"{p['name']} ({loc_short})",
+                  "url": page_url, "description": desc, "image": img_abs, "inLanguage": "en-MY",
+                  "contentLocation": {"@type": "Place", "name": loc_full, "address": address}, "offers": offer}),
+        clean_ld({"@context": "https://schema.org", "@type": "Product", "name": p["name"], "description": desc,
+                  "image": img_abs, "sku": p["slug"], "category": f"New {cat_label}", "url": page_url,
+                  "brand": {"@type": "Brand", "name": BRAND}, "offers": offer}),
+        {"@context": "https://schema.org", "@type": "FAQPage",
+         "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]},
+        breadcrumb_ld(trail),
+    ]
+    return page_shell(ctx, title=title, desc=desc, path=path, og_image=abs_url(images[0]), body=body, jsonld=ld, lightbox=True)
+
+
+def build_projects_index(ctx, projects, lang='en'):
+    is_zh = (lang == 'zh')
+    is_ms = (lang == 'ms')
+    path = "/zh/xin-loupan-miri" if is_zh else ("/ms/projek-baru-miri" if is_ms else "/projects/")
+    html_lang = "zh-Hans-MY" if is_zh else ("ms-MY" if is_ms else "en-MY")
+    og_locale = "zh_CN" if is_zh else ("ms_MY" if is_ms else "en_MY")
+    n = len(projects)
+
+    areas_sorted = sorted({p["area"] for p in projects})
+    area_opts = ''.join(
+        f'<option value="{escape_html(a.lower())}">{escape_html((AREA_ZH.get(a, "") + " " + a).strip() if is_zh else a)}</option>'
+        for a in areas_sorted
+    )
+    cats = [("landed", PROJECT_CAT_ZH["landed"] if is_zh else (PROJECT_CAT_MS["landed"] if is_ms else "Landed")),
+            ("condo", PROJECT_CAT_ZH["condo"] if is_zh else (PROJECT_CAT_MS["condo"] if is_ms else "Condo & SOHO")),
+            ("commercial", PROJECT_CAT_ZH["commercial"] if is_zh else (PROJECT_CAT_MS["commercial"] if is_ms else "Commercial & Shoplot")),
+            ("land", PROJECT_CAT_ZH["land"] if is_zh else (PROJECT_CAT_MS["land"] if is_ms else "Land"))]
+    cat_opts = ''.join(f'<option value="{k}">{escape_html(v)}</option>' for k, v in cats)
+
+    if is_zh:
+        title = f"美里新楼盘与新发展项目出售 ({n}个项目) | 排屋、半独立、公寓与店屋 | {BRAND}"
+        desc = f"最新 {n} 个美里及砂拉越发展商新楼盘与商业项目：排屋、半独立、独立屋、公寓与店屋，涵盖鲁洼、史纳丁、埔奕、罗东、罗冰、机场区与绕道。联系 Jong (REN 84702) 获取户型图与最新价单。"
+        h1 = f"美里与砂拉越新楼盘与新发展项目（{n} 个在售项目）"
+        intro = "浏览 Kommons Realty / EXPRESS 团队目前代理的所有全新发展商项目，涵盖美里鲁洼（Luak）、史纳丁（Senadin）、埔奕（Pujut）、罗东（Lutong）、罗冰（Lopeng）、机场区（Airport）、美里绕道（Bypass）及东姑村，以及民都鲁、古晋与吉隆坡精选项目。支持按区域、类别与预算筛选，点击任意项目即可查看完整价目表或直接 WhatsApp Jong 索取户型图。"
+        trail = [("首页", "/"), ("美里中文房产", "/zh/"), ("美里新楼盘", path)]
+        search_ph = "🔍 搜索项目名称、区域或房型（如 Alcasa, Luak, 鲁洼, 排屋, 半独立）"
+        all_cat_lbl, all_area_lbl, any_budget_lbl = "全部类别", "全部区域", "不限预算"
+        sort_opts = '<option value="default">默认排序</option><option value="asc">价格从低到高</option><option value="desc">价格从高到低</option>'
+        clear_lbl = "✖ 重置筛选"
+        wa_cta = "💬 WhatsApp 咨询 Jong 索取最新新楼盘价单"
+        wa_msg = "你好 Jong，我想了解美里最新发展商新楼盘与优惠配套，请推荐适合我的项目！"
+        faqs = [
+            ("购买美里发展商新楼盘需要付中介费吗？", "通常购买发展商一手新屋由发展商直接支付代理佣金，买家无需额外支付中介费。具体优惠与律师费补贴欢迎 WhatsApp Jong (REN 84702) 确认。"),
+            ("美里新发展排屋与半独立屋售价大约多少？", "目前美里单层排屋新项目从 RM 270,000 – RM 488,000 起，双层排屋多在 RM 523,000 – RM 708,000 之间，双层半独立屋常见于 RM 788,000 – RM 1,430,000。"),
+            ("如何预约参观示范屋与查看户型图？", "点击任何项目的 WhatsApp 按钮或联系 +60 16-924 2000，告知您的预算与心仪区域，Jong 将为您发送官方电子手册（e-Brochure）并安排参观示范屋。"),
+        ]
+    elif is_ms:
+        title = f"Projek Perumahan Baru di Miri & Sarawak ({n} Projek) | {BRAND}"
+        desc = f"Lihat {n} projek perumahan dan komersial baru di Miri & Sarawak: rumah teres, semi-D, banglo, kondominium & shoplot di Luak, Senadin, Pujut, Lutong, Lopeng & Airport. Hubungi Jong (REN 84702)."
+        h1 = f"Projek Perumahan & Komersial Baru di Miri & Sarawak ({n} Projek)"
+        intro = "Terokai semua projek pemaju terkini di bawah rangkaian EXPRESS Group (Kommons Realty) merangkumi kawasan utama Miri seperti Luak, Senadin, Pujut, Lutong, Lopeng, Airport, Bypass dan Taman Tunku serta projek terpilih di Bintulu, Kuching dan Kuala Lumpur."
+        trail = [("Utama", "/"), ("Hartanah Miri (BM)", "/ms/"), ("Projek Baru", path)]
+        search_ph = "🔍 Cari nama projek, kawasan atau jenis rumah..."
+        all_cat_lbl, all_area_lbl, any_budget_lbl = "Semua Kategori", "Semua Kawasan", "Semua Bajet"
+        sort_opts = '<option value="default">Susunan Asal</option><option value="asc">Harga Terendah</option><option value="desc">Harga Tertinggi</option>'
+        clear_lbl = "✖ Set Semula"
+        wa_cta = "💬 Hubungi Jong di WhatsApp untuk Pelan Lantai & Harga Terkini"
+        wa_msg = "Hai Jong, saya berminat dengan projek perumahan baru di Miri. Boleh kongsikan pilihan ikut bajet saya?"
+        faqs = [
+            ("Berapakah harga projek rumah baru di Miri?", "Rumah teres setingkat bermula dari RM 270,000 hingga RM 488,000, rumah teres dua tingkat sekitar RM 523,000 hingga RM 708,000, dan rumah semi-D dua tingkat dari RM 788,000 ke atas."),
+            ("Bagaimana cara mendapatkan e-brosur dan semakan kelayakan pinjaman?", "Klik butang WhatsApp pada mana-mana projek atau hubungi Jong (REN 84702, Kommons Realty) di +60 16-924 2000 untuk pelan lantai, pakej pemaju dan temujanji rumah contoh."),
+        ]
+    else:
+        title = f"New Housing & Commercial Projects in Miri, Sarawak ({n} Launches) | {BRAND}"
+        desc = f"Explore {n} active developer projects in Miri & Sarawak: new terrace houses, semi-detached homes, condos, shoplots & land in Luak, Senadin, Pujut, Lutong, Lopeng & Airport. Book with Jong (REN 84702)."
+        h1 = f"New Developer Projects in Miri & Sarawak ({n} Active Launches)"
+        intro = "Browse all active developer launches marketed by EXPRESS Group (Kommons Realty) across Miri — including Luak, Senadin, Pujut, Lutong, Lopeng, Airport, Bypass, Taman Tunku, and Tudan — plus selected developments in Bekenu, Bintulu, Kuching, Kota Samarahan, and Kuala Lumpur. Filter by area, category, or budget below, and WhatsApp Jong (REN 84702) for official floor plans and viewing appointments."
+        trail = [("Home", "/"), ("New Projects", path)]
+        search_ph = "🔍 Search project name, area or unit type (e.g. Alcasa, Luak, Terrace, Semi-D, Shoplot)..."
+        all_cat_lbl, all_area_lbl, any_budget_lbl = "All Categories", "All Areas", "Any Budget"
+        sort_opts = '<option value="default">Default Order</option><option value="asc">Lowest Price First</option><option value="desc">Highest Price First</option>'
+        clear_lbl = "✖ Reset"
+        wa_cta = "💬 WhatsApp Jong for Floor Plans & Developer Packages (+60 16-924 2000)"
+        wa_msg = "Hi Jong, I'm browsing your New Developer Projects directory and would like recommendations based on my budget."
+        faqs = [
+            ("How much do new developer houses cost in Miri, Sarawak?",
+             "New single-storey terrace launches in Miri start from around RM 270,000 to RM 488,000, double-storey terraces typically start from RM 523,000 to RM 708,000, and new double-storey semi-detached homes commonly range from RM 788,000 to RM 1,430,000."),
+            ("Can Jong help with e-brochures, show-unit viewings, and bank loans?",
+             "Yes. Jong Kiat Shan (REN 84702, Kommons Realty) provides official developer floor plans, latest lot availability, show-unit appointments, and bank loan eligibility checks for all projects listed here."),
+            ("Are prices and completion dates guaranteed?",
+             "All prices and estimated completion dates are indicative based on current developer releases and subject to change. WhatsApp Jong at +60 16-924 2000 for live unit availability and current developer packages."),
+        ]
+
+    cards = ''.join(project_card_html(p, lang=lang) for p in projects)
+    faq_html = ''.join(f'<div class="faq-box"><h3>{escape_html(q)}</h3><p>{escape_html(a)}</p></div>' for q, a in faqs)
+    lang_chips = (
+        '<a href="/projects/">English (All 81 Projects)</a>'
+        '<a href="/zh/xin-loupan-miri">中文版 (美里新楼盘)</a>'
+        '<a href="/ms/projek-baru-miri">Bahasa Malaysia (Projek Baru)</a>'
+        '<a href="/miri-property-price-guide">Miri Price Guide</a>'
+    )
+
+    body = f"""  <main class="seo-main">
+    {breadcrumb_html(trail)}
+    <h1>{escape_html(h1)}</h1>
+    <p>{escape_html(intro)}</p>
+    <div class="chip-row">{lang_chips}</div>
+
+    <div class="proj-filter-bar" id="proj-filter-bar">
+      <input type="text" id="proj-search" class="proj-input" placeholder="{escape_html(search_ph)}" aria-label="Search projects" />
+      <div class="proj-filter-row">
+        <select id="proj-cat" class="proj-select" aria-label="Category"><option value="all">{all_cat_lbl}</option>{cat_opts}</select>
+        <select id="proj-area" class="proj-select" aria-label="Area"><option value="all">{all_area_lbl}</option>{area_opts}</select>
+        <select id="proj-budget" class="proj-select" aria-label="Budget">
+          <option value="all">{any_budget_lbl}</option>
+          <option value="400000">Up to RM 400k</option>
+          <option value="500000">Up to RM 500k</option>
+          <option value="600000">Up to RM 600k</option>
+          <option value="700000">Up to RM 700k</option>
+          <option value="900000">Up to RM 900k</option>
+          <option value="1200000">Up to RM 1.2M</option>
+          <option value="2000000">Up to RM 2M</option>
+        </select>
+        <select id="proj-sort" class="proj-select" aria-label="Sort">{sort_opts}</select>
+        <button type="button" id="proj-clear" class="proj-clear-btn">{clear_lbl}</button>
+      </div>
+      <div class="proj-count" id="proj-count">Showing <strong>{n}</strong> of <strong>{n}</strong> projects</div>
+    </div>
+
+    <div class="card-grid proj-grid" id="proj-grid">{cards}</div>
+    <p id="proj-empty" style="display:none; text-align:center; padding:32px 16px; color:#4a5568; font-weight:600;">No matching projects found. Try adjusting your filters or WhatsApp Jong for more options.</p>
+
+    <div class="cta-row">
+      <a class="wa-btn" href="https://wa.me/{PHONE_INTL}?text={urllib.parse.quote(wa_msg)}" target="_blank" rel="noopener">{wa_cta}</a>
+      <a class="back-btn" href="/property/">Browse Sub-Sale &amp; Rental Listings</a>
+    </div>
+
+    <h2>{"常见问题" if is_zh else ("Soalan Lazim" if is_ms else "Frequently Asked Questions")}</h2>
+    <div class="faq-list">{faq_html}</div>
+  </main>
+  <script>
+    (function () {{
+      var grid = document.getElementById('proj-grid');
+      if (!grid) return;
+      var cards = Array.prototype.slice.call(grid.querySelectorAll('.project-card'));
+      cards.forEach(function (c, i) {{ c.dataset.orig = String(i); }});
+      var qEl = document.getElementById('proj-search');
+      var catEl = document.getElementById('proj-cat');
+      var areaEl = document.getElementById('proj-area');
+      var budEl = document.getElementById('proj-budget');
+      var sortEl = document.getElementById('proj-sort');
+      var clearEl = document.getElementById('proj-clear');
+      var countEl = document.getElementById('proj-count');
+      var emptyEl = document.getElementById('proj-empty');
+
+      function apply() {{
+        var q = (qEl.value || '').toLowerCase().trim();
+        var cat = catEl.value;
+        var area = areaEl.value;
+        var bud = budEl.value === 'all' ? Infinity : Number(budEl.value);
+        var mode = sortEl.value;
+
+        var sorted = cards.slice().sort(function (a, b) {{
+          if (mode === 'asc') return Number(a.dataset.price) - Number(b.dataset.price);
+          if (mode === 'desc') return Number(b.dataset.price) - Number(a.dataset.price);
+          return Number(a.dataset.orig) - Number(b.dataset.orig);
+        }});
+        var shown = 0;
+        sorted.forEach(function (card) {{
+          var okCat = cat === 'all' || card.dataset.cat === cat;
+          var okArea = area === 'all' || card.dataset.area === area;
+          var okBud = Number(card.dataset.price) <= bud;
+          var okQ = !q || (card.dataset.search || '').indexOf(q) !== -1;
+          var vis = okCat && okArea && okBud && okQ;
+          card.style.display = vis ? '' : 'none';
+          if (vis) shown++;
+          grid.appendChild(card);
+        }});
+        countEl.innerHTML = 'Showing <strong>' + shown + '</strong> of <strong>' + cards.length + '</strong> projects';
+        emptyEl.style.display = shown === 0 ? 'block' : 'none';
+      }}
+
+      [qEl, catEl, areaEl, budEl, sortEl].forEach(function (el) {{
+        el.addEventListener(el === qEl ? 'input' : 'change', apply);
+      }});
+      clearEl.addEventListener('click', function () {{
+        qEl.value = ''; catEl.value = 'all'; areaEl.value = 'all'; budEl.value = 'all'; sortEl.value = 'default';
+        apply();
+      }});
+    }})();
+  </script>"""
+
+    ld = [
+        clean_ld({"@context": "https://schema.org", "@type": "CollectionPage", "name": h1, "description": desc,
+                  "url": SITE + path, "inLanguage": html_lang, "about": {"@type": "Place", "name": "Miri, Sarawak, Malaysia"}}),
+        {"@context": "https://schema.org", "@type": "ItemList", "numberOfItems": n,
+         "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/projects/{p['slug']}", "name": p["name"]}
+                             for i, p in enumerate(projects)]},
+        {"@context": "https://schema.org", "@type": "FAQPage",
+         "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]},
+        breadcrumb_ld(trail),
+    ]
+    alts = {"en-MY": "/projects/", "zh-Hans-MY": "/zh/xin-loupan-miri", "ms-MY": "/ms/projek-baru-miri", "x-default": "/projects/"}
+    og = abs_url(projects[0]["image"]) if projects else LOGO
+    return page_shell(ctx, title=title, desc=desc, path=path, og_image=og, body=body, jsonld=ld,
+                      lang=html_lang, og_locale=og_locale, header_lang=lang, alternates=alts)
+
+
+def static_home_block(ctx, listings, projects=()):
     a_chips, t_chips = other_links_chips(ctx)
     items = ''.join(
         f'<li><a href="{l["url"]}">{escape_html(l["title"])}</a> — {escape_html(l["price_text"])} ({"for rent" if l["status"] == "rent" else "sold" if l["status"] == "sold" else "for sale"}, {escape_html(l["area_label"])})</li>'
         for l in sorted(listings, key=lambda l: l["title"]))
+    proj_cta = f'<a href="/projects/" class="directory-cta directory-cta-gold">Explore {len(projects)} New Developer Projects &rarr;</a>' if projects else ''
     return f"""<section class="home-static-index" id="miri-property-index">
         <h2>Miri Property for Sale and Rent: Browse by Area and Type</h2>
-        <p>Looking for a house for sale in Miri, a house to rent, or a shoplot? Browse our verified listings by property type or neighbourhood, or explore our full listing directory.</p>
-        <h3>Property types</h3><div class="chip-row">{t_chips}</div>
+        <p>Looking for a house for sale in Miri, a house to rent, a shoplot, or a new developer launch? Browse our verified listings by property type or neighbourhood, or explore our full directories.</p>
+        <h3>Property types</h3><div class="chip-row"><a href="/projects/">New Developer Projects ({len(projects)})</a>{t_chips}</div>
         <h3>Miri areas</h3><div class="chip-row">{a_chips}</div>
         <h3>中文 / Bahasa Malaysia</h3>
         <div class="chip-row">
             <a href="/zh/">美里房地产总览</a>
+            <a href="/zh/xin-loupan-miri">美里新楼盘 ({len(projects)})</a>
             <a href="/zh/dianwu-chushou-miri">美里店屋出售</a>
             <a href="/zh/dianwu-chuzu-miri">美里店屋出租</a>
             <a href="/zh/fangzi-chushou-miri">美里房子出售</a>
             <a href="/zh/fangzi-chuzu-miri">美里房子出租</a>
             <a href="/zh/tudi-chushou-miri">美里土地出售</a>
             <a href="/zh/cangku-gongchang-miri">美里仓库与工厂</a>
+            <a href="/ms/projek-baru-miri">Projek Baru Miri ({len(projects)})</a>
             <a href="/ms/rumah-untuk-dijual-miri">Rumah Untuk Dijual Miri</a>
             <a href="/ms/rumah-sewa-miri">Rumah Sewa Miri</a>
             <a href="/ms/kedai-untuk-dijual-sewa-miri">Kedai &amp; Shoplot Miri</a>
         </div>
         <div class="directory-actions">
             <a href="/property/" class="directory-cta">Browse All {len(listings)} Listings &rarr;</a>
+            {proj_cta}
             <a href="/miri-property-price-guide" class="directory-cta directory-cta-alt">View Miri Price Guide &rarr;</a>
         </div>
         <details class="directory-toggle">
@@ -1536,6 +1997,7 @@ def main():
                 os.remove(os.path.join(d, f))
 
     lang_count = 0
+    projects = load_projects()
     for lang_code, page_defs in (("zh", ZH_PAGES), ("ms", MS_PAGES)):
         os.makedirs(lang_code, exist_ok=True)
         keep = set()
@@ -1548,18 +2010,41 @@ def main():
             if grp:
                 sitemap.append((p["path"], content))
                 lang_count += 1
+        if projects:
+            proj_lang_fname = "xin-loupan-miri.html" if lang_code == "zh" else "projek-baru-miri.html"
+            proj_lang_path = f"/{lang_code}/" + proj_lang_fname[:-5]
+            proj_lang_content = build_projects_index(ctx, projects, lang=lang_code)
+            write_file(f"{lang_code}/{proj_lang_fname}", proj_lang_content)
+            keep.add(proj_lang_fname)
+            sitemap.append((proj_lang_path, proj_lang_content))
+            lang_count += 1
         for f in os.listdir(lang_code):
             if f.endswith('.html') and f not in keep:
                 os.remove(os.path.join(lang_code, f))
 
+    proj_index_content = None
+    if projects:
+        os.makedirs("projects", exist_ok=True)
+        keep_proj = {"index.html"}
+        for p in projects:
+            p_content = build_project_page(ctx, p, projects)
+            write_file(f"projects/{p['slug']}.html", p_content)
+            keep_proj.add(f"{p['slug']}.html")
+            sitemap.append((f"/projects/{p['slug']}", p_content))
+        proj_index_content = build_projects_index(ctx, projects, lang='en')
+        write_file("projects/index.html", proj_index_content)
+        for f in os.listdir("projects"):
+            if f.endswith('.html') and f not in keep_proj:
+                os.remove(os.path.join("projects", f))
+
     home = read_file("index.html")
-    home = inject(home, "STATIC-LISTINGS", "\n    " + static_home_block(ctx, listings) + "\n    ")
+    home = inject(home, "STATIC-LISTINGS", "\n    " + static_home_block(ctx, listings, projects) + "\n    ")
     home = inject(home, "FOOTER-LINKS", ctx["footer_links"])
     write_file("index.html", home)
     write_file("404.html", build_404_page(ctx, len(active)))
     price_guide_content = build_price_guide_page(ctx, active, area_groups, type_groups)
     write_file("miri-property-price-guide.html", price_guide_content)
-    write_file("llms.txt", build_llms_txt(ctx, active, area_groups, type_groups))
+    write_file("llms.txt", build_llms_txt(ctx, active, area_groups, type_groups, projects))
 
     # legacy duplicates: redirect stubs where a replacement exists, otherwise remove
     by_slug = {l["slug"]: l for l in listings}
@@ -1582,7 +2067,10 @@ def main():
         if os.path.exists(p):
             write_file(p, redirect_stub(target))
 
-    entries = [("/", home), ("/property/", index_content), ("/miri-property-price-guide", price_guide_content)] + sitemap
+    entries = [("/", home), ("/property/", index_content), ("/miri-property-price-guide", price_guide_content)]
+    if proj_index_content is not None:
+        entries.append(("/projects/", proj_index_content))
+    entries += sitemap
     if os.path.exists("faq.html"):
         entries.append(("/faq", read_file("faq.html")))
     if os.path.exists("privacy.html"):
@@ -1599,7 +2087,7 @@ def main():
     if f"Sitemap: {SITE}/sitemap.xml" not in robots:
         write_file("robots.txt", robots.rstrip('\n') + f"\n\nSitemap: {SITE}/sitemap.xml\n")
 
-    print(f"Generated {len(listings)} property pages, {len(areas_ok)} area pages, {len(types_ok)} type pages, {lang_count} multilingual pages; sitemap has {len(out)} URLs.")
+    print(f"Generated {len(listings)} property pages, {len(projects)} project pages, {len(areas_ok)} area pages, {len(types_ok)} type pages, {lang_count} multilingual pages; sitemap has {len(out)} URLs.")
 
 
 if __name__ == "__main__":

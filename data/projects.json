@@ -1,0 +1,1758 @@
+[
+  {
+    "slug": "81-taman-delight",
+    "name": "81 Taman Delight",
+    "area": "Airport",
+    "category": "landed",
+    "completion": "Year 2027",
+    "units": [
+      {
+        "type": "Double Storey Terrace",
+        "price": "From RM 478,000",
+        "price_num": 478000
+      },
+      {
+        "type": "Double Storey Semi Detached",
+        "price": "From RM 898,000",
+        "price_num": 898000
+      }
+    ],
+    "min_price": 478000,
+    "max_price": 898000,
+    "image": "/photos/projects/81-taman-delight.jpg",
+    "images": [
+      "/photos/projects/81-taman-delight.jpg"
+    ]
+  },
+  {
+    "slug": "kn-airport-garden",
+    "name": "KN Airport Garden",
+    "area": "Airport",
+    "category": "landed",
+    "completion": "End of Year 2026",
+    "units": [
+      {
+        "type": "Double Storey Terrace",
+        "price": "From RM 698,000",
+        "price_num": 698000
+      },
+      {
+        "type": "Double Storey Semi Detached",
+        "price": "From RM 938,000",
+        "price_num": 938000
+      }
+    ],
+    "min_price": 698000,
+    "max_price": 938000,
+    "image": "/photos/projects/kn-airport-garden.jpg",
+    "images": [
+      "/photos/projects/kn-airport-garden.jpg"
+    ]
+  },
+  {
+    "slug": "sun-sky-avenue-2",
+    "name": "Sun Sky Avenue 2",
+    "area": "Airport",
+    "category": "landed",
+    "completion": "2nd Quarter of 2027",
+    "units": [
+      {
+        "type": "Single Storey Terrace Corner",
+        "price": "From RM 618,000",
+        "price_num": 618000
+      },
+      {
+        "type": "Double Storey Terrace",
+        "price": "From RM 628,000",
+        "price_num": 628000
+      },
+      {
+        "type": "Single Storey Detached",
+        "price": "RM 998,000",
+        "price_num": 998000
+      }
+    ],
+    "min_price": 618000,
+    "max_price": 998000,
+    "image": "/photos/projects/sun-sky-avenue-2.jpg",
+    "images": [
+      "/photos/projects/sun-sky-avenue-2.jpg"
+    ]
+  },
+  {
+    "slug": "zenith-residence",
+    "name": "Zenith Residence",
+    "area": "Airport",
+    "category": "landed",
+    "completion": "Completed",
+    "units": [
+      {
+        "type": "Double Storey Terrace",
+        "price": "RM 698,000",
+        "price_num": 698000
+      }
+    ],
+    "min_price": 698000,
+    "max_price": 698000,
+    "image": "/photos/projects/zenith-residence.jpg",
+    "images": [
+      "/photos/projects/zenith-residence.jpg"
+    ]
+  },
+  {
+    "slug": "shaan-residence",
+    "name": "Shaan Residence",
+    "area": "Airport",
+    "category": "landed",
+    "completion": "3rd June 2027",
+    "units": [
+      {
+        "type": "Double Storey Terrace",
+        "price": "From RM 698,000",
+        "price_num": 698000
+      },
+      {
+        "type": "Double Storey Bungalow",
+        "price": "RM 1,380,000",
+        "price_num": 1380000
+      }
+    ],
+    "min_price": 698000,
+    "max_price": 1380000,
+    "image": "/photos/projects/shaan-residence.jpg",
+    "images": [
+      "/photos/projects/shaan-residence.jpg"
+    ]
+  },
+  {
+    "slug": "golden-siong-bekenu",
+    "name": "Golden Siong Bekenu",
+    "area": "Bekenu",
+    "category": "landed",
+    "completion": "First Quarter of 2028",
+    "units": [
+      {
+        "type": "Double Storey Terrace",
+        "price": "From RM 598,000",
+        "price_num": 598000
+      }
+    ],
+    "min_price": 598000,
+    "max_price": 598000,
+    "image": "/photos/projects/golden-siong-bekenu.jpg",
+    "images": [
+      "/photos/projects/golden-siong-bekenu.jpg"
+    ]
+  },
+  {
+    "slug": "royal-palm",
+    "name": "Royal Palm",
+    "area": "Bekenu",
+    "category": "landed",
+    "completion": "Q4 2027",
+    "units": [
+      {
+        "type": "Single Storey Semi Detached",
+        "price": "From RM 458,000",
+        "price_num": 458000
+      }
+    ],
+    "min_price": 458000,
+    "max_price": 458000,
+    "image": "/photos/projects/royal-palm.jpg",
+    "images": [
+      "/photos/projects/royal-palm.jpg"
+    ]
+  },
+  {
+    "slug": "richmond-park",
+    "name": "Richmond Park",
+    "area": "Bypass",
+    "category": "landed",
+    "completion": "Phase 2 = Year 2027",
+    "units": [
+      {
+        "type": "Double Storey Terrace",
+        "price": "From RM 708,000",
+        "price_num": 708000
+      },
+      {
+        "type": "Double Storey Semi Detached",
+        "price": "RM 988,000",
+        "price_num": 988000
+      }
+    ],
+    "min_price": 708000,
+    "max_price": 988000,
+    "image": "/photos/projects/richmond-park.jpg",
+    "images": [
+      "/photos/projects/richmond-park.jpg"
+    ]
+  },
+  {
+    "slug": "safa-residential",
+    "name": "Safa Residential",
+    "area": "Eastwood",
+    "category": "landed",
+    "completion": "2 Year Upon SPA",
+    "units": [
+      {
+        "type": "Double Storey Terrace",
+        "price": "From RM 614,000",
+        "price_num": 614000
+      }
+    ],
+    "min_price": 614000,
+    "max_price": 614000,
+    "image": "/photos/projects/safa-residential.jpg",
+    "images": [
+      "/photos/projects/safa-residential.jpg"
+    ]
+  },
+  {
+    "slug": "aurum-pine",
+    "name": "Aurum Pine",
+    "area": "Hilltop",
+    "category": "landed",
+    "completion": "Dec 2026",
+    "units": [
+      {
+        "type": "2.5 Storey Terrace Corner",
+        "price": "From RM 1,000,000",
+        "price_num": 1000000
+      }
+    ],
+    "min_price": 1000000,
+    "max_price": 1000000,
+    "image": "/photos/projects/aurum-pine.jpg",
+    "images": [
+      "/photos/projects/aurum-pine.jpg"
+    ]
+  },
+  {
+    "slug": "hilltop-8",
+    "name": "Hilltop 8",
+    "area": "Hilltop",
+    "category": "landed",
+    "completion": "1.5 Years",
+    "units": [
+      {
+        "type": "Double Storey Semi Detached",
+        "price": "From RM 1,330,000",
+        "price_num": 1330000
+      }
+    ],
+    "min_price": 1330000,
+    "max_price": 1330000,
+    "image": "/photos/projects/hilltop-8.jpg",
+    "images": [
+      "/photos/projects/hilltop-8.jpg"
+    ]
+  },
+  {
+    "slug": "north-city-5",
+    "name": "North City 5",
+    "area": "Kuala Baram",
+    "category": "landed",
+    "completion": "around Year 2027",
+    "units": [
+      {
+        "type": "Single Storey Terrace",
+        "price": "From RM 388,000",
+        "price_num": 388000
+      }
+    ],
+    "min_price": 388000,
+    "max_price": 388000,
+    "image": "/photos/projects/north-city-5.jpg",
+    "images": [
+      "/photos/projects/north-city-5.jpg"
+    ]
+  },
+  {
+    "slug": "taman-harmoni-rose",
+    "name": "Taman Harmoni Rose",
+    "area": "Kuala Baram",
+    "category": "landed",
+    "completion": "Jan 2027",
+    "units": [
+      {
+        "type": "Single Storey Terrace",
+        "price": "From RM 438,000",
+        "price_num": 438000
+      }
+    ],
+    "min_price": 438000,
+    "max_price": 438000,
+    "image": "/photos/projects/taman-harmoni-rose.jpg",
+    "images": [
+      "/photos/projects/taman-harmoni-rose.jpg"
+    ]
+  },
+  {
+    "slug": "taman-harmoni-sri-pertiwi",
+    "name": "Taman Harmoni Sri Pertiwi",
+    "area": "Kuala Baram",
+    "category": "landed",
+    "completion": "Early Year 2028",
+    "units": [
+      {
+        "type": "Single Storey Terrace",
+        "price": "RM 270,000",
+        "price_num": 270000
+      }
+    ],
+    "min_price": 270000,
+    "max_price": 270000,
+    "image": "/photos/projects/taman-harmoni-sri-pertiwi.jpg",
+    "images": [
+      "/photos/projects/taman-harmoni-sri-pertiwi.jpg"
+    ]
+  },
+  {
+    "slug": "boxpark",
+    "name": "BoxPark",
+    "area": "Kuching",
+    "category": "landed",
+    "completion": "Jun 2025",
+    "units": [
+      {
+        "type": "Double Storey Terrace",
+        "price": "From RM 588,000",
+        "price_num": 588000
+      }
+    ],
+    "min_price": 588000,
+    "max_price": 588000,
+    "image": "/photos/projects/boxpark.jpg",
+    "images": [
+      "/photos/projects/boxpark.jpg"
+    ]
+  },
+  {
+    "slug": "amfield-lopeng",
+    "name": "Amfield Lopeng",
+    "area": "Lopeng",
+    "category": "landed",
+    "completion": "Year 2027",
+    "units": [
+      {
+        "type": "Double Storey Terrace",
+        "price": "From RM 688,000",
+        "price_num": 688000
+      },
+      {
+        "type": "Double Storey Semi Detached",
+        "price": "From RM 958,000",
+        "price_num": 958000
+      }
+    ],
+    "min_price": 688000,
+    "max_price": 958000,
+    "image": "/photos/projects/amfield-lopeng.jpg",
+    "images": [
+      "/photos/projects/amfield-lopeng.jpg"
+    ]
+  },
+  {
+    "slug": "ardence-cahya",
+    "name": "Ardence Cahya",
+    "area": "Lopeng",
+    "category": "landed",
+    "completion": "Mid of 2026",
+    "units": [
+      {
+        "type": "Double Storey Terrace",
+        "price": "From RM 665,800",
+        "price_num": 665800
+      }
+    ],
+    "min_price": 665800,
+    "max_price": 665800,
+    "image": "/photos/projects/ardence-cahya.jpg",
+    "images": [
+      "/photos/projects/ardence-cahya.jpg"
+    ]
+  },
+  {
+    "slug": "saujana-impian",
+    "name": "Saujana Impian",
+    "area": "Lopeng",
+    "category": "landed",
+    "completion": "End of 2027",
+    "units": [
+      {
+        "type": "Double Storey Terrace",
+        "price": "From RM 668,000",
+        "price_num": 668000
+      }
+    ],
+    "min_price": 668000,
+    "max_price": 668000,
+    "image": "/photos/projects/saujana-impian.jpg",
+    "images": [
+      "/photos/projects/saujana-impian.jpg"
+    ]
+  },
+  {
+    "slug": "xiang-xiang-lopeng",
+    "name": "Xiang Xiang Lopeng",
+    "area": "Lopeng",
+    "category": "landed",
+    "completion": "Completed",
+    "units": [
+      {
+        "type": "Double Storey Detached",
+        "price": "From RM 1,680,000",
+        "price_num": 1680000
+      }
+    ],
+    "min_price": 1680000,
+    "max_price": 1680000,
+    "image": "/photos/projects/xiang-xiang-lopeng.jpg",
+    "images": [
+      "/photos/projects/xiang-xiang-lopeng.jpg"
+    ]
+  },
+  {
+    "slug": "amfield-luak",
+    "name": "Amfield Luak",
+    "area": "Luak",
+    "category": "landed",
+    "completion": "Year 2026",
+    "units": [
+      {
+        "type": "Double Storey Terrace Corner",
+        "price": "From RM 808,000",
+        "price_num": 808000
+      }
+    ],
+    "min_price": 808000,
+    "max_price": 808000,
+    "image": "/photos/projects/amfield-luak.jpg",
+    "images": [
+      "/photos/projects/amfield-luak.jpg"
+    ]
+  },
+  {
+    "slug": "barnhaus-esplanade",
+    "name": "Barnhaus Esplanade",
+    "area": "Luak",
+    "category": "landed",
+    "completion": "Q2 of Year 2028",
+    "units": [
+      {
+        "type": "Single Storey Terrace",
+        "price": "From RM 658,888",
+        "price_num": 658888
+      }
+    ],
+    "min_price": 658888,
+    "max_price": 658888,
+    "image": "/photos/projects/barnhaus-esplanade.jpg",
+    "images": [
+      "/photos/projects/barnhaus-esplanade.jpg"
+    ]
+  },
+  {
+    "slug": "coastal-villa",
+    "name": "Coastal Villa",
+    "area": "Luak",
+    "category": "landed",
+    "completion": "Completed",
+    "units": [
+      {
+        "type": "Double Storey Terrace",
+        "price": "RM 578,000",
+        "price_num": 578000
+      }
+    ],
+    "min_price": 578000,
+    "max_price": 578000,
+    "image": "/photos/projects/coastal-villa.jpg",
+    "images": [
+      "/photos/projects/coastal-villa.jpg"
+    ]
+  },
+  {
+    "slug": "hillside-residence",
+    "name": "Hillside Residence",
+    "area": "Luak",
+    "category": "landed",
+    "completion": "Completed",
+    "units": [
+      {
+        "type": "Double Storey Semi Detached",
+        "price": "From RM 1,288,888",
+        "price_num": 1288888
+      }
+    ],
+    "min_price": 1288888,
+    "max_price": 1288888,
+    "image": "/photos/projects/hillside-residence.jpg",
+    "images": [
+      "/photos/projects/hillside-residence.jpg"
+    ]
+  },
+  {
+    "slug": "kan-jia-garden-14",
+    "name": "Kan Jia Garden 14",
+    "area": "Luak",
+    "category": "landed",
+    "completion": "Q3 of Year 2028",
+    "units": [
+      {
+        "type": "Double Storey Terrace",
+        "price": "From RM 688,000",
+        "price_num": 688000
+      },
+      {
+        "type": "Double Storey Semi Detached",
+        "price": "From RM 958,888",
+        "price_num": 958888
+      }
+    ],
+    "min_price": 688000,
+    "max_price": 958888,
+    "image": "/photos/projects/kan-jia-garden-14.jpg",
+    "images": [
+      "/photos/projects/kan-jia-garden-14.jpg"
+    ]
+  },
+  {
+    "slug": "rh-paramount",
+    "name": "RH Paramount",
+    "area": "Luak",
+    "category": "landed",
+    "completion": "Year 2026",
+    "units": [
+      {
+        "type": "Double Storey Terrace",
+        "price": "From RM 688,000",
+        "price_num": 688000
+      },
+      {
+        "type": "Double Storey Semi Detached",
+        "price": "From RM 958,888",
+        "price_num": 958888
+      }
+    ],
+    "min_price": 688000,
+    "max_price": 958888,
+    "image": "/photos/projects/rh-paramount.jpg",
+    "images": [
+      "/photos/projects/rh-paramount.jpg"
+    ]
+  },
+  {
+    "slug": "serene-shangrila",
+    "name": "Serene Shangrila",
+    "area": "Luak",
+    "category": "landed",
+    "completion": "End of Year 2026/Early of Year 2027",
+    "units": [
+      {
+        "type": "Double Storey Terrace",
+        "price": "From RM 608,888",
+        "price_num": 608888
+      },
+      {
+        "type": "2.5 Storey Semi Detached",
+        "price": "From RM 1,738,888",
+        "price_num": 1738888
+      },
+      {
+        "type": "2.5 Storey Detached",
+        "price": "From RM 928,888",
+        "price_num": 928888
+      }
+    ],
+    "min_price": 608888,
+    "max_price": 1738888,
+    "image": "/photos/projects/serene-shangrila.jpg",
+    "images": [
+      "/photos/projects/serene-shangrila.jpg"
+    ]
+  },
+  {
+    "slug": "alcasa-terra",
+    "name": "Alcasa Terra",
+    "area": "Luak",
+    "category": "landed",
+    "completion": "Jul 2027",
+    "units": [
+      {
+        "type": "Double Storey Terrace",
+        "price": "From RM 698,000",
+        "price_num": 698000
+      },
+      {
+        "type": "Double Storey Semi Detached",
+        "price": "From RM 1,088,000",
+        "price_num": 1088000
+      }
+    ],
+    "min_price": 698000,
+    "max_price": 1088000,
+    "image": "/photos/projects/alcasa-terra.jpg",
+    "images": [
+      "/photos/projects/alcasa-terra.jpg"
+    ]
+  },
+  {
+    "slug": "the-manor-garden",
+    "name": "The Manor Garden",
+    "area": "Luak",
+    "category": "landed",
+    "completion": "Dec 2027",
+    "units": [
+      {
+        "type": "Double Storey Zero Boundary Semi Detached",
+        "price": "RM 818,000",
+        "price_num": 818000
+      }
+    ],
+    "min_price": 818000,
+    "max_price": 818000,
+    "image": "/photos/projects/the-manor-garden.jpg",
+    "images": [
+      "/photos/projects/the-manor-garden.jpg"
+    ]
+  },
+  {
+    "slug": "topaz-height",
+    "name": "Topaz Height",
+    "area": "Luak",
+    "category": "landed",
+    "completion": "Year 2027",
+    "units": [
+      {
+        "type": "Double Storey Semi Detached",
+        "price": "RM 788,000",
+        "price_num": 788000
+      }
+    ],
+    "min_price": 788000,
+    "max_price": 788000,
+    "image": "/photos/projects/topaz-height.jpg",
+    "images": [
+      "/photos/projects/topaz-height.jpg"
+    ]
+  },
+  {
+    "slug": "tropical-residence",
+    "name": "Tropical Residence",
+    "area": "Luak",
+    "category": "landed",
+    "completion": "End of Year 2028",
+    "units": [
+      {
+        "type": "Single Storey Terrace",
+        "price": "From RM 488,000",
+        "price_num": 488000
+      },
+      {
+        "type": "Double Storey Terrace",
+        "price": "From RM 628,000",
+        "price_num": 628000
+      },
+      {
+        "type": "Single Storey Semi Detached",
+        "price": "From RM 728,000",
+        "price_num": 728000
+      },
+      {
+        "type": "Double Storey Semi Detached",
+        "price": "From RM 938,000",
+        "price_num": 938000
+      }
+    ],
+    "min_price": 488000,
+    "max_price": 938000,
+    "image": "/photos/projects/tropical-residence.jpg",
+    "images": [
+      "/photos/projects/tropical-residence.jpg"
+    ]
+  },
+  {
+    "slug": "viana-fokus",
+    "name": "Viana Fokus",
+    "area": "Luak",
+    "category": "landed",
+    "completion": "Dec 2026",
+    "units": [
+      {
+        "type": "Single Storey Semi Detached",
+        "price": "From RM 700,000",
+        "price_num": 700000
+      }
+    ],
+    "min_price": 700000,
+    "max_price": 700000,
+    "image": "/photos/projects/viana-fokus.jpg",
+    "images": [
+      "/photos/projects/viana-fokus.jpg"
+    ]
+  },
+  {
+    "slug": "viana-ville",
+    "name": "Viana Ville",
+    "area": "Luak",
+    "category": "landed",
+    "completion": "Dec 2026",
+    "units": [
+      {
+        "type": "Double Storey Terrace",
+        "price": "From RM 655,000",
+        "price_num": 655000
+      }
+    ],
+    "min_price": 655000,
+    "max_price": 655000,
+    "image": "/photos/projects/viana-ville.jpg",
+    "images": [
+      "/photos/projects/viana-ville.jpg"
+    ]
+  },
+  {
+    "slug": "bayshore-villa",
+    "name": "Bayshore Villa",
+    "area": "Lutong",
+    "category": "landed",
+    "completion": "Year 2026",
+    "units": [
+      {
+        "type": "Double Storey Semi Detached",
+        "price": "From RM 826,800",
+        "price_num": 826800
+      }
+    ],
+    "min_price": 826800,
+    "max_price": 826800,
+    "image": "/photos/projects/bayshore-villa.jpg",
+    "images": [
+      "/photos/projects/bayshore-villa.jpg"
+    ]
+  },
+  {
+    "slug": "lutong-new-world",
+    "name": "Lutong New World",
+    "area": "Lutong",
+    "category": "landed",
+    "completion": "Jun 2027",
+    "units": [
+      {
+        "type": "Single Storey Semi Detached",
+        "price": "From RM 700,888",
+        "price_num": 700888
+      },
+      {
+        "type": "Double Storey Semi Detached",
+        "price": "RM 814,888",
+        "price_num": 814888
+      }
+    ],
+    "min_price": 700888,
+    "max_price": 814888,
+    "image": "/photos/projects/lutong-new-world.jpg",
+    "images": [
+      "/photos/projects/lutong-new-world.jpg"
+    ]
+  },
+  {
+    "slug": "3-houz",
+    "name": "3 Houz",
+    "area": "Pujut",
+    "category": "landed",
+    "completion": "Year 2027",
+    "units": [
+      {
+        "type": "Double Storey Terrace with Attic",
+        "price": "From RM 950,000",
+        "price_num": 950000
+      },
+      {
+        "type": "Three Storey Semi Detached",
+        "price": "RM 1,480,000",
+        "price_num": 1480000
+      }
+    ],
+    "min_price": 950000,
+    "max_price": 1480000,
+    "image": "/photos/projects/3-houz.jpg",
+    "images": [
+      "/photos/projects/3-houz.jpg"
+    ]
+  },
+  {
+    "slug": "da-sing-development",
+    "name": "Da Sing Development",
+    "area": "Pujut",
+    "category": "landed",
+    "completion": "Completed",
+    "units": [
+      {
+        "type": "Double Storey Detached",
+        "price": "RM 1,388,800",
+        "price_num": 1388800
+      },
+      {
+        "type": "Double Storey Semi Detached",
+        "price": "RM 948,000",
+        "price_num": 948000
+      }
+    ],
+    "min_price": 948000,
+    "max_price": 1388800,
+    "image": "/photos/projects/da-sing-development.jpg",
+    "images": [
+      "/photos/projects/da-sing-development.jpg"
+    ]
+  },
+  {
+    "slug": "jade-avenue",
+    "name": "Jade Avenue",
+    "area": "Pujut",
+    "category": "landed",
+    "completion": "4th Quarter of Year 2027",
+    "units": [
+      {
+        "type": "Double Storey Terrace",
+        "price": "From RM 696,008",
+        "price_num": 696008
+      }
+    ],
+    "min_price": 696008,
+    "max_price": 696008,
+    "image": "/photos/projects/jade-avenue.jpg",
+    "images": [
+      "/photos/projects/jade-avenue.jpg"
+    ]
+  },
+  {
+    "slug": "regency-park",
+    "name": "Regency Park",
+    "area": "Pujut",
+    "category": "landed",
+    "completion": "1st Quarter of Year 2027",
+    "units": [
+      {
+        "type": "Double Storey Semi Detached",
+        "price": "From RM 1,330,000",
+        "price_num": 1330000
+      }
+    ],
+    "min_price": 1330000,
+    "max_price": 1330000,
+    "image": "/photos/projects/regency-park.jpg",
+    "images": [
+      "/photos/projects/regency-park.jpg"
+    ]
+  },
+  {
+    "slug": "the-noble",
+    "name": "The Noble",
+    "area": "Pujut",
+    "category": "landed",
+    "completion": "Completed",
+    "units": [
+      {
+        "type": "Double Storey Terrace Corner",
+        "price": "From RM 1,141,800",
+        "price_num": 1141800
+      },
+      {
+        "type": "Double Storey Semi Detached",
+        "price": "From RM 1,430,000",
+        "price_num": 1430000
+      }
+    ],
+    "min_price": 1141800,
+    "max_price": 1430000,
+    "image": "/photos/projects/the-noble.jpg",
+    "images": [
+      "/photos/projects/the-noble.jpg"
+    ]
+  },
+  {
+    "slug": "brighton-residence",
+    "name": "Brighton Residence",
+    "area": "Senadin",
+    "category": "landed",
+    "completion": "Jun 2026",
+    "units": [
+      {
+        "type": "Double Storey Terrace",
+        "price": "From RM 575,040",
+        "price_num": 575040
+      },
+      {
+        "type": "Double Storey Semi Detached",
+        "price": "RM 871,680",
+        "price_num": 871680
+      },
+      {
+        "type": "Double Storey \"Zero-Lot Bungalow\"",
+        "price": "RM 871,680",
+        "price_num": 871680
+      }
+    ],
+    "min_price": 575040,
+    "max_price": 871680,
+    "image": "/photos/projects/brighton-residence.jpg",
+    "images": [
+      "/photos/projects/brighton-residence.jpg"
+    ]
+  },
+  {
+    "slug": "carlton-villa",
+    "name": "Carlton Villa",
+    "area": "Senadin",
+    "category": "landed",
+    "completion": "Dec 2025",
+    "units": [
+      {
+        "type": "Single Storey Terrace",
+        "price": "From RM 439,000",
+        "price_num": 439000
+      },
+      {
+        "type": "Double Storey Terrace",
+        "price": "From RM 579,000",
+        "price_num": 579000
+      }
+    ],
+    "min_price": 439000,
+    "max_price": 579000,
+    "image": "/photos/projects/carlton-villa.jpg",
+    "images": [
+      "/photos/projects/carlton-villa.jpg"
+    ]
+  },
+  {
+    "slug": "greenville",
+    "name": "Greenville",
+    "area": "Senadin",
+    "category": "landed",
+    "completion": "Completed",
+    "units": [
+      {
+        "type": "Double Storey Semi Detached",
+        "price": "From RM 788,800",
+        "price_num": 788800
+      }
+    ],
+    "min_price": 788800,
+    "max_price": 788800,
+    "image": "/photos/projects/greenville.jpg",
+    "images": [
+      "/photos/projects/greenville.jpg"
+    ]
+  },
+  {
+    "slug": "il-lago",
+    "name": "Il Lago",
+    "area": "Senadin",
+    "category": "landed",
+    "completion": "Year 2027",
+    "units": [
+      {
+        "type": "Single Storey Semi Detached",
+        "price": "From RM 657,000",
+        "price_num": 657000
+      },
+      {
+        "type": "1.5 Storey Semi Detached",
+        "price": "RM 787,000",
+        "price_num": 787000
+      }
+    ],
+    "min_price": 657000,
+    "max_price": 787000,
+    "image": "/photos/projects/il-lago.jpg",
+    "images": [
+      "/photos/projects/il-lago.jpg"
+    ]
+  },
+  {
+    "slug": "kan-jia-13",
+    "name": "Kan Jia 13",
+    "area": "Senadin",
+    "category": "landed",
+    "completion": "Jun 2026",
+    "units": [
+      {
+        "type": "Single Storey Terrace",
+        "price": "From RM 438,000",
+        "price_num": 438000
+      }
+    ],
+    "min_price": 438000,
+    "max_price": 438000,
+    "image": "/photos/projects/kan-jia-13.jpg",
+    "images": [
+      "/photos/projects/kan-jia-13.jpg"
+    ]
+  },
+  {
+    "slug": "kan-jia-garden-12",
+    "name": "Kan Jia Garden 12",
+    "area": "Senadin",
+    "category": "landed",
+    "completion": "Apr 2026",
+    "units": [
+      {
+        "type": "Single Storey Semi Detached",
+        "price": "From RM 598,400",
+        "price_num": 598400
+      }
+    ],
+    "min_price": 598400,
+    "max_price": 598400,
+    "image": "/photos/projects/kan-jia-garden-12.jpg",
+    "images": [
+      "/photos/projects/kan-jia-garden-12.jpg"
+    ]
+  },
+  {
+    "slug": "kan-jia-phase-2",
+    "name": "Kan Jia Phase 2",
+    "area": "Senadin",
+    "category": "landed",
+    "completion": "Completed",
+    "units": [
+      {
+        "type": "Single Storey Bungalow",
+        "price": "RM 888,000",
+        "price_num": 888000
+      }
+    ],
+    "min_price": 888000,
+    "max_price": 888000,
+    "image": "/photos/projects/kan-jia-phase-2.jpg",
+    "images": [
+      "/photos/projects/kan-jia-phase-2.jpg"
+    ]
+  },
+  {
+    "slug": "kan-jia-phase-6",
+    "name": "Kan Jia Phase 6",
+    "area": "Senadin",
+    "category": "landed",
+    "completion": "Completed",
+    "units": [
+      {
+        "type": "Single Storey Semi Detached",
+        "price": "From RM 605,888",
+        "price_num": 605888
+      }
+    ],
+    "min_price": 605888,
+    "max_price": 605888,
+    "image": "/photos/projects/kan-jia-phase-6.jpg",
+    "images": [
+      "/photos/projects/kan-jia-phase-6.jpg"
+    ]
+  },
+  {
+    "slug": "lakeshore-villa",
+    "name": "Lakeshore Villa",
+    "area": "Senadin",
+    "category": "landed",
+    "completion": "Year 2026",
+    "units": [
+      {
+        "type": "Single Storey Terrace",
+        "price": "RM 429,999",
+        "price_num": 429999
+      },
+      {
+        "type": "Double Storey Terrace",
+        "price": "From RM 523,000",
+        "price_num": 523000
+      }
+    ],
+    "min_price": 429999,
+    "max_price": 523000,
+    "image": "/photos/projects/lakeshore-villa.jpg",
+    "images": [
+      "/photos/projects/lakeshore-villa.jpg"
+    ]
+  },
+  {
+    "slug": "seri-jaya",
+    "name": "Seri Jaya",
+    "area": "Senadin",
+    "category": "landed",
+    "completion": "Year 2027/2028",
+    "units": [
+      {
+        "type": "Single Storey Terrace",
+        "price": "From RM 378,000",
+        "price_num": 378000
+      },
+      {
+        "type": "Single Storey Semi Detached",
+        "price": "From RM 578,000",
+        "price_num": 578000
+      }
+    ],
+    "min_price": 378000,
+    "max_price": 578000,
+    "image": "/photos/projects/seri-jaya.jpg",
+    "images": [
+      "/photos/projects/seri-jaya.jpg",
+      "/photos/projects/seri-jaya-2.jpg"
+    ]
+  },
+  {
+    "slug": "soffione-villa",
+    "name": "Soffione Villa",
+    "area": "Senadin",
+    "category": "landed",
+    "completion": "End of Year 2026",
+    "units": [
+      {
+        "type": "Single Storey Terrace Corner",
+        "price": "From RM 580,800",
+        "price_num": 580800
+      },
+      {
+        "type": "Double Storey Terrace Corner",
+        "price": "RM 718,800",
+        "price_num": 718800
+      }
+    ],
+    "min_price": 580800,
+    "max_price": 718800,
+    "image": "/photos/telegram-image1797233016.jpg",
+    "images": [
+      "/photos/telegram-image1797233016.jpg"
+    ]
+  },
+  {
+    "slug": "alpine-green",
+    "name": "Alpine Green",
+    "area": "Taman Tunku",
+    "category": "landed",
+    "completion": "Mid 2026",
+    "units": [
+      {
+        "type": "Single Storey Terrace",
+        "price": "From RM 459,900",
+        "price_num": 459900
+      }
+    ],
+    "min_price": 459900,
+    "max_price": 459900,
+    "image": "/photos/projects/alpine-green.jpg",
+    "images": [
+      "/photos/projects/alpine-green.jpg"
+    ]
+  },
+  {
+    "slug": "common-trade",
+    "name": "Common Trade",
+    "area": "Taman Tunku",
+    "category": "landed",
+    "completion": "Completed",
+    "units": [
+      {
+        "type": "Double Storey Semi Detached",
+        "price": "From RM 880,000",
+        "price_num": 880000
+      }
+    ],
+    "min_price": 880000,
+    "max_price": 880000,
+    "image": "/photos/projects/common-trade.jpg",
+    "images": [
+      "/photos/projects/common-trade.jpg"
+    ]
+  },
+  {
+    "slug": "highland-jaya",
+    "name": "Highland Jaya",
+    "area": "Taman Tunku",
+    "category": "landed",
+    "completion": "Early Year 2028",
+    "units": [
+      {
+        "type": "Single Storey Terrace",
+        "price": "From RM 468,800",
+        "price_num": 468800
+      }
+    ],
+    "min_price": 468800,
+    "max_price": 468800,
+    "image": "/photos/projects/highland-jaya.jpg",
+    "images": [
+      "/photos/projects/highland-jaya.jpg"
+    ]
+  },
+  {
+    "slug": "taman-wang-3",
+    "name": "Taman Wang 3",
+    "area": "Taman Tunku",
+    "category": "landed",
+    "completion": "2nd Quarter of 2027",
+    "units": [
+      {
+        "type": "Single Storey Terrace",
+        "price": "From RM 445,000",
+        "price_num": 445000
+      },
+      {
+        "type": "Double Storey Terrace",
+        "price": "From RM 565,000",
+        "price_num": 565000
+      }
+    ],
+    "min_price": 445000,
+    "max_price": 565000,
+    "image": "/photos/projects/taman-wang-3.jpg",
+    "images": [
+      "/photos/projects/taman-wang-3.jpg"
+    ]
+  },
+  {
+    "slug": "amfield-tanjung",
+    "name": "Amfield Tanjung",
+    "area": "Tanjung",
+    "category": "landed",
+    "completion": "Year 2027",
+    "units": [
+      {
+        "type": "Double Storey Terrace Inter",
+        "price": "From RM 683,000",
+        "price_num": 683000
+      }
+    ],
+    "min_price": 683000,
+    "max_price": 683000,
+    "image": "/photos/projects/amfield-tanjung.jpg",
+    "images": [
+      "/photos/projects/amfield-tanjung.jpg"
+    ]
+  },
+  {
+    "slug": "casa-crest-residences",
+    "name": "Casa Crest Residences",
+    "area": "Tanjung",
+    "category": "landed",
+    "completion": "Year 2028",
+    "units": [
+      {
+        "type": "3 Storey Semi Detached",
+        "price": "From RM 1,680,000",
+        "price_num": 1680000
+      }
+    ],
+    "min_price": 1680000,
+    "max_price": 1680000,
+    "image": "/photos/projects/casa-crest-residences.jpg",
+    "images": [
+      "/photos/projects/casa-crest-residences.jpg"
+    ]
+  },
+  {
+    "slug": "miri-times-square",
+    "name": "Miri Times Square",
+    "area": "Times Square",
+    "category": "condo",
+    "completion": "Completed",
+    "units": [
+      {
+        "type": "SOHO Unit",
+        "price": "From RM 418,000",
+        "price_num": 418000
+      }
+    ],
+    "min_price": 418000,
+    "max_price": 418000,
+    "image": "/photos/projects/miri-times-square.jpg",
+    "images": [
+      "/photos/projects/miri-times-square.jpg"
+    ]
+  },
+  {
+    "slug": "harmony-park",
+    "name": "Harmony Park",
+    "area": "Tudan",
+    "category": "landed",
+    "completion": "Quarter of Year 2027",
+    "units": [
+      {
+        "type": "Double Storey Terrace",
+        "price": "From RM 638,000",
+        "price_num": 638000
+      }
+    ],
+    "min_price": 638000,
+    "max_price": 638000,
+    "image": "/photos/projects/harmony-park.jpg",
+    "images": [
+      "/photos/projects/harmony-park.jpg"
+    ]
+  },
+  {
+    "slug": "grace-height",
+    "name": "Grace Height",
+    "area": "Luak",
+    "category": "condo",
+    "completion": "Completed",
+    "units": [
+      {
+        "type": "3 Beds Luxury Condo",
+        "price": "From RM 808,000",
+        "price_num": 808000
+      }
+    ],
+    "min_price": 808000,
+    "max_price": 808000,
+    "image": "/photos/projects/grace-height.jpg",
+    "images": [
+      "/photos/projects/grace-height.jpg"
+    ]
+  },
+  {
+    "slug": "gracevue",
+    "name": "GraceVue",
+    "area": "Luak",
+    "category": "condo",
+    "completion": "Quarter of Year 2029",
+    "units": [
+      {
+        "type": "7 Storey Apartment",
+        "price": "From RM 365,000",
+        "price_num": 365000
+      }
+    ],
+    "min_price": 365000,
+    "max_price": 365000,
+    "image": "/photos/projects/gracevue.jpg",
+    "images": [
+      "/photos/projects/gracevue.jpg"
+    ]
+  },
+  {
+    "slug": "sun-sky-condo",
+    "name": "Sun Sky Condo",
+    "area": "Luak",
+    "category": "condo",
+    "completion": "Completed",
+    "units": [
+      {
+        "type": "7 Storey Apartment",
+        "price": "From RM 586,354",
+        "price_num": 586354
+      }
+    ],
+    "min_price": 586354,
+    "max_price": 586354,
+    "image": "/photos/projects/sun-sky-condo.jpg",
+    "images": [
+      "/photos/projects/sun-sky-condo.jpg"
+    ]
+  },
+  {
+    "slug": "the-wharf-condo",
+    "name": "The Wharf Condo",
+    "area": "Waterfront",
+    "category": "condo",
+    "completion": "Completed",
+    "units": [
+      {
+        "type": "3 Bedrooms Unit",
+        "price": "From RM 888,000",
+        "price_num": 888000
+      }
+    ],
+    "min_price": 888000,
+    "max_price": 888000,
+    "image": "/photos/projects/the-wharf-condo.jpg",
+    "images": [
+      "/photos/projects/the-wharf-condo.jpg"
+    ]
+  },
+  {
+    "slug": "emart-residences",
+    "name": "Emart Residences",
+    "area": "Bintulu",
+    "category": "condo",
+    "completion": "",
+    "units": [
+      {
+        "type": "Service Apartment",
+        "price": "From RM 470,000",
+        "price_num": 470000
+      }
+    ],
+    "min_price": 470000,
+    "max_price": 470000,
+    "image": "/photos/projects/emart-residences.jpg",
+    "images": [
+      "/photos/projects/emart-residences.jpg"
+    ]
+  },
+  {
+    "slug": "gustina-residence",
+    "name": "Gustina Residence",
+    "area": "Kota Samarahan",
+    "category": "condo",
+    "completion": "",
+    "units": [
+      {
+        "type": "9 Storey Apartment",
+        "price": "From RM 380,103",
+        "price_num": 380103
+      }
+    ],
+    "min_price": 380103,
+    "max_price": 380103,
+    "image": "/photos/projects/gustina-residence.jpg",
+    "images": [
+      "/photos/projects/gustina-residence.jpg"
+    ]
+  },
+  {
+    "slug": "westfield-project",
+    "name": "Westfield Project",
+    "area": "Kuala Lumpur",
+    "category": "condo",
+    "completion": "",
+    "units": [
+      {
+        "type": "Freehold 3 Bedrooms Apartment",
+        "price": "From RM 522,000",
+        "price_num": 522000
+      }
+    ],
+    "min_price": 522000,
+    "max_price": 522000,
+    "image": "/photos/projects/westfield-project.jpg",
+    "images": [
+      "/photos/projects/westfield-project.jpg"
+    ]
+  },
+  {
+    "slug": "sibuti-coastal",
+    "name": "Sibuti Coastal",
+    "area": "Bekenu",
+    "category": "commercial",
+    "completion": "Year 2028",
+    "units": [
+      {
+        "type": "2 Storey Shophouse",
+        "price": "From RM 838,888",
+        "price_num": 838888
+      }
+    ],
+    "min_price": 838888,
+    "max_price": 838888,
+    "image": "/photos/projects/sibuti-coastal.jpg",
+    "images": [
+      "/photos/projects/sibuti-coastal.jpg"
+    ]
+  },
+  {
+    "slug": "taman-lambirjaya",
+    "name": "Taman Lambirjaya",
+    "area": "Bekenu",
+    "category": "commercial",
+    "completion": "",
+    "units": [
+      {
+        "type": "Double Storey Shoplot",
+        "price": "From RM 780,447",
+        "price_num": 780447
+      }
+    ],
+    "min_price": 780447,
+    "max_price": 780447,
+    "image": "/photos/projects/taman-lambirjaya.jpg",
+    "images": [
+      "/photos/projects/taman-lambirjaya.jpg"
+    ]
+  },
+  {
+    "slug": "xiang-xiang-bakong",
+    "name": "Xiang Xiang Bakong",
+    "area": "Bekenu",
+    "category": "commercial",
+    "completion": "Year 2027",
+    "units": [
+      {
+        "type": "Double Storey Shophouse",
+        "price": "From RM 885,000",
+        "price_num": 885000
+      }
+    ],
+    "min_price": 885000,
+    "max_price": 885000,
+    "image": "/photos/projects/xiang-xiang-bakong.jpg",
+    "images": [
+      "/photos/projects/xiang-xiang-bakong.jpg"
+    ]
+  },
+  {
+    "slug": "springville",
+    "name": "Springville",
+    "area": "Bintulu",
+    "category": "commercial",
+    "completion": "Completed",
+    "units": [
+      {
+        "type": "3 Storey Shoplot",
+        "price": "From RM 1,238,000",
+        "price_num": 1238000
+      }
+    ],
+    "min_price": 1238000,
+    "max_price": 1238000,
+    "image": "/photos/projects/springville.jpg",
+    "images": [
+      "/photos/projects/springville.jpg"
+    ]
+  },
+  {
+    "slug": "assar-commercial",
+    "name": "Assar Commercial",
+    "area": "Bypass",
+    "category": "commercial",
+    "completion": "",
+    "units": [
+      {
+        "type": "3 Storey Shoplot",
+        "price": "From RM 1,380,000",
+        "price_num": 1380000
+      }
+    ],
+    "min_price": 1380000,
+    "max_price": 1380000,
+    "image": "/photos/projects/assar-commercial.jpg",
+    "images": [
+      "/photos/projects/assar-commercial.jpg"
+    ]
+  },
+  {
+    "slug": "autocity-eastwood",
+    "name": "Autocity Eastwood",
+    "area": "Bypass",
+    "category": "commercial",
+    "completion": "Infrastructure is completed",
+    "units": [
+      {
+        "type": "Industrial Land",
+        "price": "From RM 5,344,000",
+        "price_num": 5344000
+      }
+    ],
+    "min_price": 5344000,
+    "max_price": 5344000,
+    "image": "/photos/projects/autocity-eastwood.jpg",
+    "images": [
+      "/photos/projects/autocity-eastwood.jpg"
+    ]
+  },
+  {
+    "slug": "capital-commercial",
+    "name": "Capital Commercial",
+    "area": "Bypass",
+    "category": "commercial",
+    "completion": "End of year 2024 to 1st quarter year 2025",
+    "units": [
+      {
+        "type": "Three Storey Shophouse",
+        "price": "From RM 1,300,000",
+        "price_num": 1300000
+      }
+    ],
+    "min_price": 1300000,
+    "max_price": 1300000,
+    "image": "/photos/projects/capital-commercial.jpg",
+    "images": [
+      "/photos/projects/capital-commercial.jpg"
+    ]
+  },
+  {
+    "slug": "eastwood-towncentre",
+    "name": "Eastwood Towncentre",
+    "area": "Bypass",
+    "category": "commercial",
+    "completion": "3 months after SPA",
+    "units": [
+      {
+        "type": "2 Storey Shops",
+        "price": "From RM 977,000",
+        "price_num": 977000
+      }
+    ],
+    "min_price": 977000,
+    "max_price": 977000,
+    "image": "/photos/projects/eastwood-towncentre.jpg",
+    "images": [
+      "/photos/projects/eastwood-towncentre.jpg"
+    ]
+  },
+  {
+    "slug": "nexus-business-park",
+    "name": "Nexus Business Park",
+    "area": "Bypass",
+    "category": "commercial",
+    "completion": "Completed but pending OP",
+    "units": [
+      {
+        "type": "Double Storey Semi Detached Showrooms",
+        "price": "From RM 1,829,800",
+        "price_num": 1829800
+      }
+    ],
+    "min_price": 1829800,
+    "max_price": 1829800,
+    "image": "/photos/projects/nexus-business-park.jpg",
+    "images": [
+      "/photos/projects/nexus-business-park.jpg"
+    ]
+  },
+  {
+    "slug": "grand-residency-commercial",
+    "name": "Grand Residency Commercial",
+    "area": "Sungai Dalam",
+    "category": "commercial",
+    "completion": "Completed",
+    "units": [
+      {
+        "type": "Triple Storey Shoplot",
+        "price": "From RM 1,122,345",
+        "price_num": 1122345
+      }
+    ],
+    "min_price": 1122345,
+    "max_price": 1122345,
+    "image": "/photos/projects/grand-residency-commercial.jpg",
+    "images": [
+      "/photos/projects/grand-residency-commercial.jpg"
+    ]
+  },
+  {
+    "slug": "xiang-xiang-tudan",
+    "name": "Xiang Xiang Tudan",
+    "area": "Tudan",
+    "category": "commercial",
+    "completion": "Completed",
+    "units": [
+      {
+        "type": "Triple Storey Shoplot",
+        "price": "RM 1,250,000",
+        "price_num": 1250000
+      }
+    ],
+    "min_price": 1250000,
+    "max_price": 1250000,
+    "image": "/photos/projects/xiang-xiang-tudan.jpg",
+    "images": [
+      "/photos/projects/xiang-xiang-tudan.jpg"
+    ]
+  },
+  {
+    "slug": "pujut-7",
+    "name": "Pujut 7",
+    "area": "Pujut",
+    "category": "commercial",
+    "completion": "Completed",
+    "units": [
+      {
+        "type": "Three Storey Shoplot",
+        "price": "From RM 1,100,000",
+        "price_num": 1100000
+      }
+    ],
+    "min_price": 1100000,
+    "max_price": 1100000,
+    "image": "/photos/projects/pujut-7.jpg",
+    "images": [
+      "/photos/projects/pujut-7.jpg"
+    ]
+  },
+  {
+    "slug": "regency-park-land",
+    "name": "Regency Park (Land)",
+    "area": "Pujut",
+    "category": "land",
+    "completion": "",
+    "units": [
+      {
+        "type": "Residential Land",
+        "price": "From RM 1,690,000",
+        "price_num": 1690000
+      }
+    ],
+    "min_price": 1690000,
+    "max_price": 1690000,
+    "image": "/photos/projects/regency-park-land.jpg",
+    "images": [
+      "/photos/projects/regency-park-land.jpg"
+    ]
+  },
+  {
+    "slug": "nexus-land",
+    "name": "Nexus Land",
+    "area": "Bypass",
+    "category": "land",
+    "completion": "",
+    "units": [
+      {
+        "type": "3 Storey Shoplot",
+        "price": "RM 70,000 per point",
+        "price_num": 70000
+      }
+    ],
+    "min_price": 70000,
+    "max_price": 70000,
+    "image": "/photos/projects/nexus-land.jpg",
+    "images": [
+      "/photos/projects/nexus-land.jpg"
+    ]
+  },
+  {
+    "slug": "hilltop-8-land",
+    "name": "Hilltop 8 (Land)",
+    "area": "Taman Awam",
+    "category": "land",
+    "completion": "",
+    "units": [
+      {
+        "type": "Detached Land",
+        "price": "From RM 1,000,000",
+        "price_num": 1000000
+      }
+    ],
+    "min_price": 1000000,
+    "max_price": 1000000,
+    "image": "/photos/projects/hilltop-8-land.jpg",
+    "images": [
+      "/photos/projects/hilltop-8-land.jpg"
+    ]
+  },
+  {
+    "slug": "medical-road",
+    "name": "Medical Road",
+    "area": "Taman Awam",
+    "category": "land",
+    "completion": "",
+    "units": [
+      {
+        "type": "3 Storey Shoplot",
+        "price": "From RM 978,450",
+        "price_num": 978450
+      }
+    ],
+    "min_price": 978450,
+    "max_price": 978450,
+    "image": "/photos/projects/medical-road.jpg",
+    "images": [
+      "/photos/projects/medical-road.jpg"
+    ]
+  }
+]
