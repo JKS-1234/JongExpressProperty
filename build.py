@@ -1516,12 +1516,25 @@ def project_card_html(p, lang='en'):
         f'<li><span>{escape_html(u["type"])}</span><strong>{escape_html(u["price"])}</strong></li>'
         for u in p.get("units", [])
     )
+    tags_html = ''.join(f'<span class="proj-tag">{escape_html(tg)}</span>' for tg in p.get("tags", [])[:3])
+    est_mo = p.get("est_monthly")
+    est_line = ''
+    if est_mo:
+        if lang == 'zh':
+            est_line = f'<div class="proj-est">参考月供约 RM {est_mo:,}/月（90% 贷款 · 35 年）</div>'
+        elif lang == 'ms':
+            est_line = f'<div class="proj-est">Anggaran ansuran ~RM {est_mo:,}/bulan (90%, 35 thn)</div>'
+        else:
+            est_line = f'<div class="proj-est">Est. ~RM {est_mo:,}/mo (90% loan, 35 yrs @ 4.0%)</div>'
+    note_html = f'<p class="proj-note">{escape_html(p["highlight"])}</p>' if (lang == 'en' and p.get("highlight")) else ''
+    has_semid = any(k in " ".join(u["type"].lower() for u in p.get("units", [])) for k in ("semi detached", "bungalow", "detached"))
     wa_href = f"https://wa.me/{PHONE_INTL}?text={urllib.parse.quote(wa_msg)}"
-    search_blob = f"{p['name']} {p['area']} {AREA_ZH.get(p['area'], '')} {p['category']} {comp} " + " ".join(u["type"] for u in p.get("units", []))
+    search_blob = f"{p['name']} {p['area']} {AREA_ZH.get(p['area'], '')} {p['category']} {comp} " + " ".join(p.get("tags", [])) + " " + " ".join(u["type"] for u in p.get("units", []))
     return (
         f'<article class="card project-card" data-cat="{escape_html(p["category"])}" '
         f'data-area="{escape_html(p["area"].lower())}" data-price="{p.get("min_price") or 999999999}" '
-        f'data-search="{escape_html(search_blob.lower())}">'
+        f'data-ready="{"1" if p.get("ready") else "0"}" data-miri="{"1" if p.get("miri", True) else "0"}" '
+        f'data-semid="{"1" if has_semid else "0"}" data-search="{escape_html(search_blob.lower())}">'
         f'<a class="proj-img-link" href="{url}">'
         f'<span class="{badge_cls}">{escape_html(comp_disp)}</span>'
         f'<img src="{escape_html(img)}" alt="{escape_html(alt_txt)}" loading="lazy" decoding="async" />'
@@ -1530,6 +1543,9 @@ def project_card_html(p, lang='en'):
         f'<div class="card-area">{escape_html(cat_label)} · {escape_html(loc_disp)}</div>'
         f'<h3 class="proj-card-title"><a href="{url}">{escape_html(p["name"])}</a></h3>'
         f'<div class="card-price">{escape_html(price_str)}</div>'
+        f'{est_line}'
+        f'<div class="proj-tags">{tags_html}</div>'
+        f'{note_html}'
         f'<ul class="proj-unit-list">{unit_lines}</ul>'
         f'<div class="proj-card-actions">'
         f'<a class="proj-btn-view" href="{url}">{view_txt}</a>'
@@ -1596,20 +1612,62 @@ def build_project_page(ctx, p, all_projects):
     faq_html = ''.join(f'<div class="faq-box"><h3>{escape_html(q)}</h3><p>{escape_html(a)}</p></div>' for q, a in faqs)
     trail = [("Home", "/"), ("New Projects", "/projects/"), (p["name"], path)]
 
+    tags_row = ''.join(f'<span class="proj-tag">{escape_html(tg)}</span>' for tg in p.get("tags", []))
+    highlight_box = f'<div class="proj-takeaway"><strong>Jong&rsquo;s Take:</strong> {escape_html(p["highlight"])}</div>' if p.get("highlight") else ''
+    est_mo = p.get("est_monthly")
+    calc_html = ''
+    if p.get("min_price") and p["min_price"] >= 100_000:
+        mp = p["min_price"]
+        calc_html = f"""    <h2>Quick Monthly Mortgage Estimator</h2>
+    <div class="loan-calc" data-default-price="{mp}">
+      <div class="loan-inputs">
+        <label>Property Price (RM)<input type="number" id="lc-price" value="{mp}" step="10000" min="50000" /></label>
+        <label>Downpayment (%)<select id="lc-dp"><option value="10" selected>10% (90% Loan)</option><option value="20">20% (80% Loan)</option><option value="0">0% (Full Loan / Promo)</option></select></label>
+        <label>Interest Rate (% p.a.)<input type="number" id="lc-rate" value="4.0" step="0.1" min="2" max="9" /></label>
+        <label>Loan Tenure<select id="lc-years"><option value="35" selected>35 Years</option><option value="30">30 Years</option><option value="25">25 Years</option><option value="20">20 Years</option></select></label>
+      </div>
+      <div class="loan-result">
+        <div><span>Est. Monthly Repayment</span><strong id="lc-monthly">RM {est_mo:,}/month</strong></div>
+        <div><span>Est. Downpayment</span><strong id="lc-dp-amt">RM {int(mp * 0.10):,}</strong></div>
+      </div>
+      <p style="font-size:0.84rem; color:#718096; margin:10px 0 0;">* Indicative estimate only. WhatsApp Jong for a free bank loan eligibility &amp; DSR check across Malaysian banks.</p>
+    </div>
+    <script>
+      (function () {{
+        var pEl = document.getElementById('lc-price'), dpEl = document.getElementById('lc-dp'),
+            rEl = document.getElementById('lc-rate'), yEl = document.getElementById('lc-years'),
+            mEl = document.getElementById('lc-monthly'), dEl = document.getElementById('lc-dp-amt');
+        if (!pEl) return;
+        function update() {{
+          var price = Math.max(0, Number(pEl.value) || 0);
+          var dpPct = Number(dpEl.value) || 0;
+          var loan = price * (1 - dpPct / 100);
+          var r = (Number(rEl.value) || 4) / 100 / 12;
+          var n = (Number(yEl.value) || 35) * 12;
+          var pmt = r > 0 ? loan * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1) : (n ? loan / n : 0);
+          mEl.textContent = 'RM ' + Math.round(pmt).toLocaleString('en-MY') + '/month';
+          dEl.textContent = 'RM ' + Math.round(price * dpPct / 100).toLocaleString('en-MY');
+        }}
+        [pEl, dpEl, rEl, yEl].forEach(function (el) {{ el.addEventListener('input', update); el.addEventListener('change', update); }});
+      }})();
+    </script>"""
+
     body = f"""  <main class="seo-main">
     {breadcrumb_html(trail)}
-    <p><span class="badge">New Project</span> <span class="badge{' rent' if 'completed' in comp.lower() else ''}">{escape_html(comp)}</span> {escape_html(cat_label)} · {escape_html(loc_short)}</p>
+    <p><span class="badge">New Project</span> <span class="badge{' rent' if p.get('ready') else ''}">{escape_html(comp)}</span> {escape_html(cat_label)} · {escape_html(loc_short)}</p>
     <h1>{escape_html(p['name'])} — {escape_html(loc_short)}</h1>
-    <p class="price-line">{escape_html(start_price)}</p>
+    <p class="price-line">{escape_html(start_price)}{f' <span style="font-size:1rem;font-weight:600;color:#4a5568;">(Est. ~RM {est_mo:,}/mo)</span>' if est_mo else ''}</p>
+    <div class="proj-tags" style="margin-bottom:14px;">{tags_row}</div>
     <div class="{'gallery single' if len(images) == 1 else 'gallery'}">{gallery}</div>
-    <p><strong>{escape_html(p['name'])}</strong> is a new {escape_html(cat_label.lower())} development located in <strong>{escape_html(loc_full)}</strong>, marketed through EXPRESS Group (Kommons Realty). Estimated completion: <strong>{escape_html(comp)}</strong>. Contact Jong Kiat Shan (REN 84702) for official floor plans, remaining lot availability, and bank loan assistance.</p>
+    {highlight_box}
+    <p><strong>{escape_html(p['name'])}</strong> is a {escape_html(cat_label.lower())} development in <strong>{escape_html(loc_full)}</strong> marketed by Jong Kiat Shan (REN 84702, Kommons Realty). Estimated timeline: <strong>{escape_html(comp)}</strong>. Reach out on WhatsApp for official floor plans, live remaining lots, and developer packages.</p>
 
     <div class="facts">
       <div><strong>Starting Price</strong>{escape_html(start_price)}</div>
       <div><strong>Location</strong>{escape_html(loc_full)}</div>
       <div><strong>Category</strong>{escape_html(cat_label)}</div>
       <div><strong>Completion</strong>{escape_html(comp)}</div>
-      <div><strong>Agency</strong>Kommons Realty (REN 84702)</div>
+      <div><strong>Negotiator</strong>Jong KS (REN 84702)</div>
     </div>
 
     <h2>Unit Types &amp; Indicative Prices</h2>
@@ -1619,7 +1677,17 @@ def build_project_page(ctx, p, all_projects):
         <tbody>{unit_rows}</tbody>
       </table>
     </div>
-    <p style="font-size:0.9rem; color:#718096;">* Prices and completion dates are indicative and subject to developer changes. Please confirm latest lot availability and packages with Jong.</p>
+    <p style="font-size:0.9rem; color:#718096;">* Prices and completion dates are indicative and subject to developer updates. Confirm live lot availability and booking terms with Jong.</p>
+
+    {calc_html}
+
+    <h2>Before You Book — What Jong Checks For You</h2>
+    <ul class="desc-list">
+      <li><strong>Real unit availability:</strong> Confirming exact remaining intermediate, corner, or preferred facing lots directly with the developer.</li>
+      <li><strong>Sarawak land title &amp; tenure:</strong> Reviewing Mixed Zone status, leasehold years, and OP/completion progress.</li>
+      <li><strong>Total entry cost breakdown:</strong> Clarifying booking deposit, SPA/MOT legal fee subsidies, and freebies before you sign.</li>
+      <li><strong>Bank loan pre-assessment:</strong> Checking borrowing eligibility across major Malaysian banks so your booking goes smoothly.</li>
+    </ul>
 
     <div class="cta-row">
       <a class="wa-btn" href="{wa_link}" target="_blank" rel="noopener">💬 WhatsApp Jong for Floor Plans &amp; Booking (+60 16-924 2000)</a>
@@ -1689,7 +1757,9 @@ def build_projects_index(ctx, projects, lang='en'):
         trail = [("首页", "/"), ("美里中文房产", "/zh/"), ("美里新楼盘", path)]
         search_ph = "🔍 搜索项目名称、区域或房型（如 Alcasa, Luak, 鲁洼, 排屋, 半独立）"
         all_cat_lbl, all_area_lbl, any_budget_lbl = "全部类别", "全部区域", "不限预算"
-        sort_opts = '<option value="default">默认排序</option><option value="asc">价格从低到高</option><option value="desc">价格从高到低</option>'
+        sort_opts = '<option value="default">推荐排序（现房优先）</option><option value="asc">价格从低到高</option><option value="desc">价格从高到低</option><option value="ready">仅看现房优先</option>'
+        tab_labels = [("all", f"全部项目 ({n})"), ("ready", "⭐ 现房 / 已完工"), ("under500", "💰 RM 50万以下"), ("semid", "🏡 半独立 / 独立屋"), ("commercial", "🏢 商业店屋"), ("outside", "🗺️ 砂拉越其他区 / 吉隆坡")]
+        stat_labels = ("在售新项目", "现房 / 已完工", "RM 50万以下", "美里本地项目")
         clear_lbl = "✖ 重置筛选"
         wa_cta = "💬 WhatsApp 咨询 Jong 索取最新新楼盘价单"
         wa_msg = "你好 Jong，我想了解美里最新发展商新楼盘与优惠配套，请推荐适合我的项目！"
@@ -1706,7 +1776,9 @@ def build_projects_index(ctx, projects, lang='en'):
         trail = [("Utama", "/"), ("Hartanah Miri (BM)", "/ms/"), ("Projek Baru", path)]
         search_ph = "🔍 Cari nama projek, kawasan atau jenis rumah..."
         all_cat_lbl, all_area_lbl, any_budget_lbl = "Semua Kategori", "Semua Kawasan", "Semua Bajet"
-        sort_opts = '<option value="default">Susunan Asal</option><option value="asc">Harga Terendah</option><option value="desc">Harga Tertinggi</option>'
+        sort_opts = '<option value="default">Susunan Pilihan Jong</option><option value="asc">Harga Terendah</option><option value="desc">Harga Tertinggi</option><option value="ready">Siap Dibina Dahulu</option>'
+        tab_labels = [("all", f"Semua ({n})"), ("ready", "⭐ Siap Dibina"), ("under500", "💰 Bawah RM 500k"), ("semid", "🏡 Semi-D & Banglo"), ("commercial", "🏢 Komersial"), ("outside", "🗺️ Luar Miri")]
+        stat_labels = ("Jumlah Projek", "Siap Dibina", "Bawah RM 500k", "Projek di Miri")
         clear_lbl = "✖ Set Semula"
         wa_cta = "💬 Hubungi Jong di WhatsApp untuk Pelan Lantai & Harga Terkini"
         wa_msg = "Hai Jong, saya berminat dengan projek perumahan baru di Miri. Boleh kongsikan pilihan ikut bajet saya?"
@@ -1722,7 +1794,9 @@ def build_projects_index(ctx, projects, lang='en'):
         trail = [("Home", "/"), ("New Projects", path)]
         search_ph = "🔍 Search project name, area or unit type (e.g. Alcasa, Luak, Terrace, Semi-D, Shoplot)..."
         all_cat_lbl, all_area_lbl, any_budget_lbl = "All Categories", "All Areas", "Any Budget"
-        sort_opts = '<option value="default">Default Order</option><option value="asc">Lowest Price First</option><option value="desc">Highest Price First</option>'
+        sort_opts = '<option value="default">Jong&rsquo;s Recommended Order</option><option value="asc">Lowest Price First</option><option value="desc">Highest Price First</option><option value="ready">Ready / Completed First</option>'
+        tab_labels = [("all", f"All Launches ({n})"), ("ready", "⭐ Ready / Completed"), ("under500", "💰 Under RM 500k"), ("semid", "🏡 Semi-D & Bungalows"), ("commercial", "🏢 Commercial"), ("outside", "🗺️ Outside Miri")]
+        stat_labels = ("Curated Launches", "Ready to View", "Under RM 500k", "Miri Launches")
         clear_lbl = "✖ Reset"
         wa_cta = "💬 WhatsApp Jong for Floor Plans & Developer Packages (+60 16-924 2000)"
         wa_msg = "Hi Jong, I'm browsing your New Developer Projects directory and would like recommendations based on my budget."
@@ -1744,11 +1818,27 @@ def build_projects_index(ctx, projects, lang='en'):
         '<a href="/miri-property-price-guide">Miri Price Guide</a>'
     )
 
+    ready_cnt = sum(1 for p in projects if p.get("ready"))
+    u500_cnt = sum(1 for p in projects if p.get("min_price") and p["min_price"] <= 500_000)
+    miri_cnt = sum(1 for p in projects if p.get("miri", True))
+    tabs_html = ''.join(
+        f'<button type="button" class="proj-tab{" active" if k == "all" else ""}" data-tab="{k}">{escape_html(lbl)}</button>'
+        for k, lbl in tab_labels
+    )
+
     body = f"""  <main class="seo-main">
     {breadcrumb_html(trail)}
     <h1>{escape_html(h1)}</h1>
     <p>{escape_html(intro)}</p>
+    <div class="stats-row">
+      <div class="stat-box"><strong>{n}</strong><span>{stat_labels[0]}</span></div>
+      <div class="stat-box"><strong>{ready_cnt}</strong><span>{stat_labels[1]}</span></div>
+      <div class="stat-box"><strong>{u500_cnt}</strong><span>{stat_labels[2]}</span></div>
+      <div class="stat-box"><strong>{miri_cnt}</strong><span>{stat_labels[3]}</span></div>
+    </div>
     <div class="chip-row">{lang_chips}</div>
+
+    <div class="proj-tabs" id="proj-tabs">{tabs_html}</div>
 
     <div class="proj-filter-bar" id="proj-filter-bar">
       <input type="text" id="proj-search" class="proj-input" placeholder="{escape_html(search_ph)}" aria-label="Search projects" />
@@ -1796,6 +1886,8 @@ def build_projects_index(ctx, projects, lang='en'):
       var clearEl = document.getElementById('proj-clear');
       var countEl = document.getElementById('proj-count');
       var emptyEl = document.getElementById('proj-empty');
+      var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.proj-tab'));
+      var activeTab = 'all';
 
       function apply() {{
         var q = (qEl.value || '').toLowerCase().trim();
@@ -1807,15 +1899,23 @@ def build_projects_index(ctx, projects, lang='en'):
         var sorted = cards.slice().sort(function (a, b) {{
           if (mode === 'asc') return Number(a.dataset.price) - Number(b.dataset.price);
           if (mode === 'desc') return Number(b.dataset.price) - Number(a.dataset.price);
+          if (mode === 'ready') return (Number(b.dataset.ready) - Number(a.dataset.ready)) || (Number(a.dataset.orig) - Number(b.dataset.orig));
           return Number(a.dataset.orig) - Number(b.dataset.orig);
         }});
         var shown = 0;
         sorted.forEach(function (card) {{
+          var okTab = true;
+          if (activeTab === 'ready') okTab = card.dataset.ready === '1';
+          else if (activeTab === 'under500') okTab = Number(card.dataset.price) <= 500000;
+          else if (activeTab === 'semid') okTab = card.dataset.semid === '1';
+          else if (activeTab === 'commercial') okTab = card.dataset.cat === 'commercial';
+          else if (activeTab === 'outside') okTab = card.dataset.miri === '0';
+
           var okCat = cat === 'all' || card.dataset.cat === cat;
           var okArea = area === 'all' || card.dataset.area === area;
           var okBud = Number(card.dataset.price) <= bud;
           var okQ = !q || (card.dataset.search || '').indexOf(q) !== -1;
-          var vis = okCat && okArea && okBud && okQ;
+          var vis = okTab && okCat && okArea && okBud && okQ;
           card.style.display = vis ? '' : 'none';
           if (vis) shown++;
           grid.appendChild(card);
@@ -1824,10 +1924,19 @@ def build_projects_index(ctx, projects, lang='en'):
         emptyEl.style.display = shown === 0 ? 'block' : 'none';
       }}
 
+      tabBtns.forEach(function (btn) {{
+        btn.addEventListener('click', function () {{
+          activeTab = btn.dataset.tab || 'all';
+          tabBtns.forEach(function (b) {{ b.classList.toggle('active', b === btn); }});
+          apply();
+        }});
+      }});
       [qEl, catEl, areaEl, budEl, sortEl].forEach(function (el) {{
         el.addEventListener(el === qEl ? 'input' : 'change', apply);
       }});
       clearEl.addEventListener('click', function () {{
+        activeTab = 'all';
+        tabBtns.forEach(function (b) {{ b.classList.toggle('active', b.dataset.tab === 'all'); }});
         qEl.value = ''; catEl.value = 'all'; areaEl.value = 'all'; budEl.value = 'all'; sortEl.value = 'default';
         apply();
       }});

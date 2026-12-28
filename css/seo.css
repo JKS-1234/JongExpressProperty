@@ -105,6 +105,21 @@ footer .footer-cols ul { list-style: none; }
 .proj-btn-view:hover { background: var(--secondary); color: var(--primary) !important; }
 .proj-btn-wa { background: #15803d; color: #fff !important; }
 .proj-btn-wa:hover { background: #166534; }
+.proj-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 12px; }
+.proj-tab { background: #fff; color: var(--primary); border: 1.5px solid #cbd5e0; border-radius: 999px; padding: 7px 14px; font-size: 0.88rem; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+.proj-tab:hover, .proj-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.proj-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 4px; }
+.proj-tag { background: #edf2f7; color: var(--primary); font-size: 0.75rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; border: 1px solid #e2e8f0; }
+.proj-est { font-size: 0.83rem; font-weight: 600; color: #15803d; margin: 2px 0 4px; }
+.proj-note { font-size: 0.84rem !important; color: #4a5568 !important; margin: 6px 0 4px !important; line-height: 1.45; }
+.proj-takeaway { background: #fffbeb; border-left: 4px solid var(--secondary); border-radius: 6px; padding: 14px 16px; margin: 16px 0; color: #2d3748; font-size: 0.98rem; }
+.loan-calc { background: #fff; border: 1px solid #e2e8f0; border-top: 4px solid var(--primary); border-radius: 10px; padding: 20px; margin: 14px 0 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+.loan-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.loan-inputs label { display: flex; flex-direction: column; gap: 5px; font-size: 0.85rem; font-weight: 700; color: var(--primary); }
+.loan-inputs input, .loan-inputs select { padding: 9px 10px; border: 1.5px solid #cbd5e0; border-radius: 6px; font-size: 0.95rem; color: #2d3748; background: #fff; }
+.loan-result { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; background: #f8fafc; border-radius: 8px; padding: 14px 16px; border: 1px solid #edf2f7; }
+.loan-result span { display: block; font-size: 0.8rem; color: #718096; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+.loan-result strong { font-size: 1.35rem; color: var(--primary); }
 .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin: 22px 0 28px; }
 .stat-box { background: #fff; border: 1px solid #e2e8f0; border-top: 4px solid var(--secondary); border-radius: 10px; padding: 18px 16px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
 .stat-box strong { display: block; font-size: 1.9rem; color: var(--primary); line-height: 1.1; margin-bottom: 6px; }
