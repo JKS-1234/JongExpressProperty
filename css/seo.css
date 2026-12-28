@@ -5,6 +5,7 @@
 .seo-main h3 { color: var(--primary); font-size: 1.1rem; margin: 18px 0 6px; }
 .seo-main p { margin-bottom: 12px; color: #4a5568; }
 .seo-main a { color: #2b6cb0; }
+.seo-main a.btn { color: var(--primary); }
 .breadcrumb { font-size: 0.9rem; margin-bottom: 14px; color: #718096; }
 .breadcrumb a { color: #2b6cb0; text-decoration: none; }
 .breadcrumb span.sep { margin: 0 6px; }
@@ -78,10 +79,11 @@ footer .footer-cols ul { list-style: none; }
 .stat-box { background: #fff; border: 1px solid #e2e8f0; border-top: 4px solid var(--secondary); border-radius: 10px; padding: 18px 16px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
 .stat-box strong { display: block; font-size: 1.9rem; color: var(--primary); line-height: 1.1; margin-bottom: 6px; }
 .stat-box span { font-size: 0.9rem; color: #4a5568; font-weight: 600; }
-.table-wrap { overflow-x: auto; margin: 14px 0 28px; border-radius: 10px; border: 1px solid #e2e8f0; background: #fff; }
-.price-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; min-width: 560px; }
+.table-scroll-hint { display: none; font-size: 0.85rem; color: #718096; margin: 0 0 6px; font-weight: 600; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 14px 0 28px; border-radius: 10px; border: 1px solid #e2e8f0; background: #fff; }
+.price-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; min-width: 600px; }
 .price-table th { background: var(--primary); color: #fff; text-align: left; padding: 12px 14px; font-weight: 600; }
-.price-table td { padding: 11px 14px; border-bottom: 1px solid #edf2f7; color: #2d3748; }
+.price-table td { padding: 11px 14px; border-bottom: 1px solid #edf2f7; color: #2d3748; background: #fff; }
 .price-table tr:last-child td { border-bottom: 0; }
 .price-table tr:nth-child(even) td { background: #f8fafc; }
 .faq-list { display: flex; flex-direction: column; gap: 12px; margin: 14px 0 28px; }
@@ -96,6 +98,10 @@ footer .footer-cols ul { list-style: none; }
 .directory-toggle .link-columns { margin-top: 16px; font-size: 0.92rem; }
 @media (max-width: 768px) {
     .seo-main h1 { font-size: 1.5rem; }
+    .table-scroll-hint { display: block; }
+    .price-table th:first-child,
+    .price-table td:first-child { position: sticky; left: 0; z-index: 2; box-shadow: 2px 0 4px rgba(0,0,0,0.06); }
+    .price-table th:first-child { z-index: 3; }
     .property-lightbox { padding: 56px 12px 48px; }
     .property-lightbox[open] { grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 4px; }
     .lightbox-control { width: 40px; height: 40px; font-size: 1.6rem; }
