@@ -15,7 +15,7 @@
 - Languages served: English, Chinese (中文), Bahasa Malaysia
 
 ## Live Miri Property Inventory Snapshot (Updated 2026-12-28)
-- Active verified listings: 238 (169 for sale, 69 for rent)
+- Active verified listings: 239 (169 for sale, 70 for rent)
 - Live Price Guide: https://jongexpressproperty.online/miri-property-price-guide
 
 ### Miri Property Prices by Area
@@ -41,8 +41,8 @@
 | Shoplots | 69 | RM 1,000–RM 4,300,000 | https://jongexpressproperty.online/type/shoplots-miri |
 | Land | 12 | RM 728,000–RM 93,007,800 | https://jongexpressproperty.online/type/land-for-sale-miri |
 | Warehouses | 23 | RM 2,500–RM 8,000,000 | https://jongexpressproperty.online/type/warehouses-miri |
-| Condos | 7 | RM 3,000–RM 888,000 | https://jongexpressproperty.online/type/condos-miri |
-| Property for Rent | 69 | RM 900–RM 20,000/mo | https://jongexpressproperty.online/type/property-for-rent-miri |
+| Condos | 8 | RM 1,800–RM 888,000 | https://jongexpressproperty.online/type/condos-miri |
+| Property for Rent | 70 | RM 900–RM 20,000/mo | https://jongexpressproperty.online/type/property-for-rent-miri |
 
 ## Key Pages (English, 中文 & Bahasa Malaysia)
 - All Miri Listings: https://jongexpressproperty.online/property/
@@ -62,5 +62,5 @@
 - Kedai & Shoplot Miri: https://jongexpressproperty.online/ms/kedai-untuk-dijual-sewa-miri
 
 ## Live Machine-Readable Listing Feed
-- Sitemap (all 238+ pages): https://jongexpressproperty.online/sitemap.xml
+- Sitemap (all 239+ pages): https://jongexpressproperty.online/sitemap.xml
 - Google Sheets CSV Feed: https://docs.google.com/spreadsheets/d/e/2PACX-1vSaVVVJKkYOYo7Gs1vXMme9mBWAEtQUGkFbB7wcL_n-IGGkFzzwvq2yxQgWKuhyZKe-J4tYza3yzLtO/pub?output=csv
