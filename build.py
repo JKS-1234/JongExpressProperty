@@ -73,10 +73,20 @@ TYPES = [
      "desc": "Rent a house in Miri, Sarawak. Furnished and unfurnished terrace, semi-detached and corner houses near the airport, hospital and town, with monthly rent shown upfront.",
      "intro": "Searching for a house to rent in Miri? These are the homes currently available for tenancy, with the monthly rental shown upfront. We handle viewings, tenancy agreements and tenant screening so landlords and tenants both get a smooth, transparent process.",
      "filter": lambda l: l["status"] == "rent" and l["kind"] == "house"},
-    {"slug": "shoplots-miri", "name": "Shoplots", "h1": "Shoplots and Commercial Property in Miri",
+    {"slug": "shoplots-for-sale-miri", "name": "Shoplots for Sale", "h1": "Shoplots for Sale in Miri",
+     "title": "Shoplots for Sale in Miri, Sarawak | Commercial Shophouses | Jong Express Property",
+     "desc": "Buy shoplots and commercial buildings in Miri, Sarawak: 2, 3 and 4-storey intermediate & corner units in Pujut, Marina, Boulevard, Piasau, Krokop & Lutong.",
+     "intro": "Looking to buy a shoplot in Miri for your business or rental yield? Here are all verified commercial shoplots currently for sale across Miri's prime hubs — including Boulevard, Marina, Pujut, Pelita, Piasau, Krokop, Lutong, and Times Square — with upfront asking prices.",
+     "filter": lambda l: l["status"] == "sale" and l["kind"] in ("shoplot", "commercial")},
+    {"slug": "shoplots-for-rent-miri", "name": "Shoplots for Rent", "h1": "Shoplots for Rent in Miri",
+     "title": "Shoplots for Rent in Miri, Sarawak | Ground & Upper Floor Shops | Jong Express Property",
+     "desc": "Rent a shoplot or office space in Miri, Sarawak: ground-floor, 1st floor, 2nd floor and whole-unit commercial lots in Marina, Times Square, Senadin, Permyjaya & Riam.",
+     "intro": "Searching for a shoplot or office unit to rent in Miri? Compare ground-floor retail lots, upper-floor offices, and whole-unit commercial shoplots across Marina, Miri Times Square, Senadin, Permyjaya, Riam, Krokop, and Town Area with monthly rent shown upfront.",
+     "filter": lambda l: l["status"] == "rent" and l["kind"] in ("shoplot", "commercial")},
+    {"slug": "shoplots-miri", "name": "All Shoplots", "h1": "Shoplots and Commercial Property in Miri",
      "title": "Shoplots for Sale & Rent in Miri | Jong Express Property",
      "desc": "Shoplots for sale and rent in Miri, Sarawak: inter and corner shoplots in Pujut, Marina, Senadin, Lutong and Riam for F&B, office and retail use.",
-     "intro": "From two-storey inter shoplots to three-storey corner units and commercial buildings, these Miri shoplots suit F&B outlets, offices, clinics and retail. Browse units for sale or for rent and check built-up area, parking and surrounding businesses before you enquire.",
+     "intro": "From two-storey inter shoplots to three-storey corner units and commercial buildings, these Miri shoplots suit F&B outlets, offices, clinics and retail. Browse all shoplots below, or jump straight to Shoplots for Sale or Shoplots for Rent.",
      "filter": lambda l: l["kind"] in ("shoplot", "commercial")},
     {"slug": "land-for-sale-miri", "name": "Land", "h1": "Land for Sale in Miri",
      "title": "Land for Sale in Miri, Sarawak | Jong Express Property",
@@ -190,6 +200,8 @@ def load_projects():
 TYPE_HREFLANG = {
     "houses-for-sale-miri": {"zh-Hans-MY": "/zh/fangzi-chushou-miri", "ms-MY": "/ms/rumah-untuk-dijual-miri"},
     "houses-for-rent-miri": {"zh-Hans-MY": "/zh/fangzi-chuzu-miri", "ms-MY": "/ms/rumah-sewa-miri"},
+    "shoplots-for-sale-miri": {"zh-Hans-MY": "/zh/dianwu-chushou-miri", "ms-MY": "/ms/kedai-untuk-dijual-sewa-miri"},
+    "shoplots-for-rent-miri": {"zh-Hans-MY": "/zh/dianwu-chuzu-miri", "ms-MY": "/ms/kedai-untuk-dijual-sewa-miri"},
     "shoplots-miri": {"zh-Hans-MY": "/zh/dianwu-chushou-miri", "ms-MY": "/ms/kedai-untuk-dijual-sewa-miri"},
     "land-for-sale-miri": {"zh-Hans-MY": "/zh/tudi-chushou-miri", "ms-MY": "/ms/tanah-gudang-miri"},
     "warehouses-miri": {"zh-Hans-MY": "/zh/cangku-gongchang-miri", "ms-MY": "/ms/tanah-gudang-miri"},
@@ -217,7 +229,7 @@ ZH_PAGES = [
         "title": "美里店屋出售 | 店屋出售美里、角头与中间商业店铺 | Jong Express Property",
         "desc": "美里店屋出售（店屋出售美里）：埔奕、滨海城 Marina、富丽华 Boulevard、卑尔骚 Piasau、珠巴 Krokop、百利达与罗东商业店屋出售，明码标价，欢迎预约看店。",
         "intro": "正在寻找美里店屋出售（店屋出售美里）？这里汇总我们目前在美里（Miri, Sarawak）核实可售的两层、三层及四层中间与角头商业店屋，适合餐饮、办公室、诊所、零售或长期收租投资。每间店屋均清楚列出售价与所在商业区。",
-        "en_path": "/type/shoplots-miri", "ms_path": "/ms/kedai-untuk-dijual-sewa-miri",
+        "en_path": "/type/shoplots-for-sale-miri", "ms_path": "/ms/kedai-untuk-dijual-sewa-miri",
         "wa_msg": "你好 Jong，我想了解美里店屋出售的详情，请发更多资料给我。",
         "filter": lambda l: l["status"] == "sale" and l["kind"] in ("shoplot", "commercial"),
         "faqs": [
@@ -231,7 +243,7 @@ ZH_PAGES = [
         "title": "美里店屋出租 | 底楼、二楼与商业店铺出租 | Jong Express Property",
         "desc": "美里店屋出租（店屋出租美里）：美里时代广场、滨海城 Marina、柏迈再也、史纳丁、廉律 Emart、珠巴与市区底楼及楼上店屋出租，月租透明。",
         "intro": "寻找美里店屋出租？我们提供美里各大商业区（滨海城 Marina、美里时代广场、柏迈再也、史纳丁、廉律 Emart、珠巴 Krokop、罗东及市区）的底楼旺铺、一楼与二楼办公单位，租金公开透明，全程协助安排看店与租约。",
-        "en_path": "/type/shoplots-miri", "ms_path": "/ms/kedai-untuk-dijual-sewa-miri",
+        "en_path": "/type/shoplots-for-rent-miri", "ms_path": "/ms/kedai-untuk-dijual-sewa-miri",
         "wa_msg": "你好 Jong，我想找美里店屋出租，请问目前有哪些合适单位？",
         "filter": lambda l: l["status"] == "rent" and l["kind"] in ("shoplot", "commercial"),
         "faqs": [
@@ -1019,11 +1031,18 @@ def build_type_page(ctx, t, group):
     cards = f'<div class="card-grid">{"".join(card_html(l) for l in group)}</div>' if group else ''
     where = f'<h2>Where these properties are</h2><div class="chip-row">{area_chips}</div>' if area_chips else ''
     wa = urllib.parse.quote(f"Hi Jong, I am looking for {t['name'].lower()} in Miri")
+    split_links = ''
+    if t["slug"] == "shoplots-miri":
+        split_links = ('<div class="directory-actions" style="margin-top:12px;">'
+                       '<a href="/type/shoplots-for-sale-miri" class="directory-cta">Shoplots for Sale Only &rarr;</a>'
+                       '<a href="/type/shoplots-for-rent-miri" class="directory-cta directory-cta-alt">Shoplots for Rent Only &rarr;</a>'
+                       '</div>')
     body = f"""  <main class="seo-main">
     {breadcrumb_html(trail)}
     <h1>{escape_html(t['h1'])}</h1>
     <p>{escape_html(t['intro'])}</p>
     <p>{escape_html(summary)}</p>
+    {split_links}
     <h2>{escape_html(t['name'])} available now</h2>
     {cards}
     {where}
@@ -1175,26 +1194,176 @@ def build_lang_page(ctx, page, group, lang='zh'):
                       og_locale=og_locale, header_lang=lang, alternates=alts)
 
 
+def property_tab_key(l):
+    if l["status"] == "sold":
+        return "sold"
+    if l["kind"] in ("shoplot", "commercial"):
+        return "shoplots-rent" if l["status"] == "rent" else "shoplots-sale"
+    if l["kind"] in ("house", "project"):
+        return "houses-rent" if l["status"] == "rent" else "houses-sale"
+    if l["kind"] == "warehouse":
+        return "warehouses"
+    if l["kind"] == "land":
+        return "land"
+    if l["kind"] == "condo":
+        return "condos"
+    return "houses-sale"
+
+
+def index_card_html(l):
+    img = l["images"][0] if l["images"] else '/photos/icononly.png'
+    badge = STATUS_BADGE[l["status"]]
+    tab_key = property_tab_key(l)
+    area_zh = AREA_ZH.get(l["area_label"], "")
+    search_blob = f"{l['title']} {l['area_label']} {area_zh} {l['kind']} {badge} {l['price_text']}".lower()
+    return (
+        f'<article class="card prop-index-card" data-tab="{tab_key}" data-status="{l["status"]}" '
+        f'data-area="{escape_html(l["area_label"].lower())}" data-price="{int(l["price_num"]) if l["price_num"] else 999999999}" '
+        f'data-search="{escape_html(search_blob)}">'
+        f'<a href="{l["url"]}"><img src="{escape_html(img)}" alt="{escape_html(l["title"])} - {badge.lower()} in {escape_html(l["area_label"])}, Miri" loading="lazy" decoding="async" />'
+        f'<div class="card-body"><div class="card-price">{escape_html(l["price_text"])}</div>'
+        f'<div class="card-title">{escape_html(l["title"])}</div>'
+        f'<div class="card-area">{badge} · {escape_html(l["area_label"])}, Miri</div></div></a></article>'
+    )
+
+
 def build_property_index(ctx, listings):
     path = "/property/"
-    title = f"All Miri Properties for Sale & Rent ({len(listings)} Listings) | {BRAND}"
-    desc = f"Browse all {len(listings)} verified property listings in Miri, Sarawak: houses, shoplots, warehouses, land and condos for sale and rent in Pujut, Senadin, Lutong, Riam and more."
+    active_list = [l for l in listings if l["status"] != "sold"]
+    title = f"All Miri Properties for Sale & Rent ({len(active_list)} Active Listings) | {BRAND}"
+    desc = f"Browse all {len(active_list)} verified property listings in Miri, Sarawak separated by category: houses for sale, houses for rent, shoplots for sale, shoplots for rent, warehouses, land & condos."
     trail = [("Home", "/"), ("All Listings", path)]
+
+    tab_defs = [
+        ("all", "All Active", lambda l: l["status"] != "sold"),
+        ("houses-sale", "Houses for Sale", lambda l: property_tab_key(l) == "houses-sale"),
+        ("houses-rent", "Houses for Rent", lambda l: property_tab_key(l) == "houses-rent"),
+        ("shoplots-sale", "Shoplots for Sale", lambda l: property_tab_key(l) == "shoplots-sale"),
+        ("shoplots-rent", "Shoplots for Rent", lambda l: property_tab_key(l) == "shoplots-rent"),
+        ("warehouses", "Warehouses", lambda l: property_tab_key(l) == "warehouses"),
+        ("land", "Land", lambda l: property_tab_key(l) == "land"),
+        ("condos", "Condos", lambda l: property_tab_key(l) == "condos"),
+        ("sold", "Recently Sold", lambda l: l["status"] == "sold"),
+    ]
+    tabs_html = []
+    for key, label, fn in tab_defs:
+        cnt = sum(1 for l in listings if fn(l))
+        if cnt == 0 and key != "all":
+            continue
+        tabs_html.append(f'<button type="button" class="proj-tab{" active" if key == "all" else ""}" data-tab="{key}">{escape_html(label)} ({cnt})</button>')
+
     order = list(KIND_LABEL)
-    sections = []
-    for status, heading in (('sale', 'Properties for Sale in Miri'), ('rent', 'Properties for Rent in Miri'), ('sold', 'Recently Sold in Miri')):
-        grp = sorted([l for l in listings if l["status"] == status], key=lambda l: (order.index(l["kind"]), l["title"]))
-        if grp:
-            sections.append(f'<h2>{heading} ({len(grp)})</h2><div class="card-grid">{"".join(card_html(l) for l in grp)}</div>')
+    ordered_listings = sorted(listings, key=lambda l: (l["status"] == "sold", l["status"] != "sale", order.index(l["kind"]), l["title"]))
+    cards = "".join(index_card_html(l) for l in ordered_listings)
+
+    areas_sorted = sorted({l["area_label"] for l in listings})
+    area_opts = "".join(f'<option value="{escape_html(a.lower())}">{escape_html(a)}</option>' for a in areas_sorted)
     a_chips, t_chips = other_links_chips(ctx)
+
     body = f"""  <main class="seo-main">
     {breadcrumb_html(trail)}
     <h1>Miri Properties for Sale and Rent</h1>
-    <p>Every listing below is currently marketed by Jong (REN 84702, Kommons Realty). Browse houses, shoplots, warehouses, land and condos across Miri, or jump to a neighbourhood or property type.</p>
-    <h2>Browse by area</h2><div class="chip-row">{a_chips}</div>
-    <h2>Browse by type</h2><div class="chip-row">{t_chips}</div>
-    {''.join(sections)}
-  </main>"""
+    <p>Every listing below is verified and marketed by Jong (REN 84702, Kommons Realty). Use the category tabs below to separate <strong>Houses for Sale</strong>, <strong>Houses for Rent</strong>, <strong>Shoplots for Sale</strong>, <strong>Shoplots for Rent</strong>, warehouses, land, and condos — or browse dedicated category pages.</p>
+
+    <div class="proj-tabs" id="prop-tabs">{''.join(tabs_html)}</div>
+
+    <div class="proj-filter-bar">
+      <input type="text" id="prop-search" class="proj-input" placeholder="🔍 Search title, area or keyword (e.g. Pujut, Marina, Corner, 埔奕, 珠巴)..." aria-label="Search listings" />
+      <div class="proj-filter-row">
+        <select id="prop-area" class="proj-select" aria-label="Miri Area"><option value="all">All Miri Areas</option>{area_opts}</select>
+        <select id="prop-status" class="proj-select" aria-label="Status">
+          <option value="all">Active (Sale &amp; Rent)</option>
+          <option value="sale">For Sale Only</option>
+          <option value="rent">For Rent Only</option>
+        </select>
+        <select id="prop-sort" class="proj-select" aria-label="Sort">
+          <option value="default">Default Order</option>
+          <option value="asc">Lowest Price First</option>
+          <option value="desc">Highest Price First</option>
+        </select>
+        <button type="button" id="prop-clear" class="proj-clear-btn">✖ Reset</button>
+      </div>
+      <div class="proj-count" id="prop-count">Showing <strong>{len(active_list)}</strong> of <strong>{len(active_list)}</strong> active listings</div>
+    </div>
+
+    <div class="card-grid" id="prop-grid">{cards}</div>
+    <p id="prop-empty" style="display:none; text-align:center; padding:32px 16px; color:#4a5568; font-weight:600;">No matching listings found. Try clearing your filters or WhatsApp Jong for more options.</p>
+
+    <h2>Dedicated Category Pages</h2><div class="chip-row"><a href="/projects/">New Developer Projects</a>{t_chips}</div>
+    <h2>Browse by Miri Area</h2><div class="chip-row">{a_chips}</div>
+  </main>
+  <script>
+    (function () {{
+      var grid = document.getElementById('prop-grid');
+      if (!grid) return;
+      var cards = Array.prototype.slice.call(grid.querySelectorAll('.prop-index-card'));
+      cards.forEach(function (c, i) {{ c.dataset.orig = String(i); }});
+      var tabBtns = Array.prototype.slice.call(document.querySelectorAll('#prop-tabs .proj-tab'));
+      var qEl = document.getElementById('prop-search');
+      var areaEl = document.getElementById('prop-area');
+      var statusEl = document.getElementById('prop-status');
+      var sortEl = document.getElementById('prop-sort');
+      var clearEl = document.getElementById('prop-clear');
+      var countEl = document.getElementById('prop-count');
+      var emptyEl = document.getElementById('prop-empty');
+
+      var params = new URLSearchParams(window.location.search);
+      var activeTab = params.get('tab') || 'all';
+      if (!tabBtns.some(function (b) {{ return b.dataset.tab === activeTab; }})) activeTab = 'all';
+
+      function syncTabs() {{
+        tabBtns.forEach(function (b) {{ b.classList.toggle('active', b.dataset.tab === activeTab); }});
+      }}
+
+      function apply() {{
+        var q = (qEl.value || '').toLowerCase().trim();
+        var area = areaEl.value;
+        var st = statusEl.value;
+        var mode = sortEl.value;
+
+        var sorted = cards.slice().sort(function (a, b) {{
+          if (mode === 'asc') return Number(a.dataset.price) - Number(b.dataset.price);
+          if (mode === 'desc') return Number(b.dataset.price) - Number(a.dataset.price);
+          return Number(a.dataset.orig) - Number(b.dataset.orig);
+        }});
+
+        var shown = 0;
+        sorted.forEach(function (card) {{
+          var okTab = activeTab === 'all' ? card.dataset.status !== 'sold' : card.dataset.tab === activeTab;
+          var okArea = area === 'all' || card.dataset.area === area;
+          var okSt = activeTab === 'sold' ? true : (st === 'all' ? card.dataset.status !== 'sold' : card.dataset.status === st);
+          var okQ = !q || (card.dataset.search || '').indexOf(q) !== -1;
+          var vis = okTab && okArea && okSt && okQ;
+          card.style.display = vis ? '' : 'none';
+          if (vis) shown++;
+          grid.appendChild(card);
+        }});
+
+        countEl.innerHTML = 'Showing <strong>' + shown + '</strong> matching listing' + (shown === 1 ? '' : 's');
+        emptyEl.style.display = shown === 0 ? 'block' : 'none';
+      }}
+
+      tabBtns.forEach(function (btn) {{
+        btn.addEventListener('click', function () {{
+          activeTab = btn.dataset.tab || 'all';
+          syncTabs();
+          apply();
+        }});
+      }});
+      [qEl, areaEl, statusEl, sortEl].forEach(function (el) {{
+        el.addEventListener(el === qEl ? 'input' : 'change', apply);
+      }});
+      clearEl.addEventListener('click', function () {{
+        activeTab = 'all';
+        qEl.value = ''; areaEl.value = 'all'; statusEl.value = 'all'; sortEl.value = 'default';
+        syncTabs();
+        apply();
+      }});
+
+      syncTabs();
+      apply();
+    }})();
+  </script>"""
     return page_shell(ctx, title=title, desc=desc, path=path, og_image=LOGO, body=body, jsonld=collection_ld(title, desc, path, listings, trail))
 
 
