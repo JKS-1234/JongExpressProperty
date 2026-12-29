@@ -15,13 +15,13 @@
 - Languages served: English, Chinese (中文), Bahasa Malaysia
 
 ## Live Miri Property Inventory Snapshot (Updated 2026-12-29)
-- Active verified listings: 241 (171 for sale, 70 for rent)
+- Active verified listings: 242 (171 for sale, 71 for rent)
 - Live Price Guide: https://jongexpressproperty.online/miri-property-price-guide
 
 ### Miri Property Prices by Area
 | Area (EN / 中文) | Active | Sale Range | Median Sale | Rent Range | URL |
 |---|---:|---|---|---|---|
-| Pujut (埔奕) | 27 | RM 450,000–RM 4,300,000 | RM 1,049,460 | RM 1,500–RM 20,000/mo | https://jongexpressproperty.online/area/pujut |
+| Pujut (埔奕) | 28 | RM 450,000–RM 4,300,000 | RM 1,049,460 | RM 1,500–RM 20,000/mo | https://jongexpressproperty.online/area/pujut |
 | Senadin (史纳丁) | 36 | RM 388,000–RM 2,100,000 | RM 620,000 | RM 1,100–RM 7,000/mo | https://jongexpressproperty.online/area/senadin |
 | Permyjaya (柏迈再也) | 17 | RM 338,000–RM 1,480,000 | RM 665,000 | RM 1,500–RM 20,000/mo | https://jongexpressproperty.online/area/permyjaya |
 | Lutong (罗东) | 13 | RM 500,000–RM 4,785,000 | RM 810,000 | RM 1,600–RM 3,500/mo | https://jongexpressproperty.online/area/lutong |
@@ -38,11 +38,11 @@
 |---|---:|---|---|---|---|
 | Houses for Sale | 111 | RM 338,000–RM 8,500,000 | RM 740,000 | N/A | https://jongexpressproperty.online/type/houses-for-sale-miri |
 | Houses for Rent | 17 | N/A | N/A | RM 1,200–RM 5,000/mo | https://jongexpressproperty.online/type/houses-for-rent-miri |
-| Shoplots | 70 | RM 750,000–RM 4,300,000 | RM 1,300,000 | RM 900–RM 15,000/mo | https://jongexpressproperty.online/type/shoplots-miri |
+| Shoplots | 71 | RM 750,000–RM 4,300,000 | RM 1,300,000 | RM 900–RM 15,000/mo | https://jongexpressproperty.online/type/shoplots-miri |
 | Land | 12 | RM 728,000–RM 93,007,800 | RM 2,396,850 | N/A | https://jongexpressproperty.online/type/land-for-sale-miri |
 | Warehouses | 23 | RM 880,000–RM 8,000,000 | RM 1,300,000 | RM 2,500–RM 20,000/mo | https://jongexpressproperty.online/type/warehouses-miri |
 | Condos | 8 | RM 320,000–RM 888,000 | RM 563,000 | RM 1,800–RM 3,000/mo | https://jongexpressproperty.online/type/condos-miri |
-| Property for Rent | 70 | N/A | N/A | RM 900–RM 20,000/mo | https://jongexpressproperty.online/type/property-for-rent-miri |
+| Property for Rent | 71 | N/A | N/A | RM 900–RM 20,000/mo | https://jongexpressproperty.online/type/property-for-rent-miri |
 
 ## Key Pages (English, 中文 & Bahasa Malaysia)
 - All Miri Listings: https://jongexpressproperty.online/property/
@@ -150,5 +150,5 @@
 | Xiang Xiang Bakong | Bekenu, Sarawak | Commercial & Shoplot | From RM 885,000 | Est. 2027 | https://jongexpressproperty.online/projects/xiang-xiang-bakong |
 
 ## Live Machine-Readable Listing Feed
-- Sitemap (all 322+ pages): https://jongexpressproperty.online/sitemap.xml
+- Sitemap (all 323+ pages): https://jongexpressproperty.online/sitemap.xml
 - Google Sheets CSV Feed: https://docs.google.com/spreadsheets/d/e/2PACX-1vSaVVVJKkYOYo7Gs1vXMme9mBWAEtQUGkFbB7wcL_n-IGGkFzzwvq2yxQgWKuhyZKe-J4tYza3yzLtO/pub?output=csv
