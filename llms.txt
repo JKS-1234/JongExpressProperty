@@ -38,7 +38,9 @@
 |---|---:|---|---|---|---|
 | Houses for Sale | 111 | RM 338,000–RM 8,500,000 | RM 740,000 | N/A | https://jongexpressproperty.online/type/houses-for-sale-miri |
 | Houses for Rent | 17 | N/A | N/A | RM 1,200–RM 5,000/mo | https://jongexpressproperty.online/type/houses-for-rent-miri |
-| Shoplots | 71 | RM 750,000–RM 4,300,000 | RM 1,300,000 | RM 900–RM 15,000/mo | https://jongexpressproperty.online/type/shoplots-miri |
+| Shoplots for Sale | 30 | RM 750,000–RM 4,300,000 | RM 1,300,000 | N/A | https://jongexpressproperty.online/type/shoplots-for-sale-miri |
+| Shoplots for Rent | 41 | N/A | N/A | RM 900–RM 15,000/mo | https://jongexpressproperty.online/type/shoplots-for-rent-miri |
+| All Shoplots | 71 | RM 750,000–RM 4,300,000 | RM 1,300,000 | RM 900–RM 15,000/mo | https://jongexpressproperty.online/type/shoplots-miri |
 | Land | 12 | RM 728,000–RM 93,007,800 | RM 2,396,850 | N/A | https://jongexpressproperty.online/type/land-for-sale-miri |
 | Warehouses | 23 | RM 880,000–RM 8,000,000 | RM 1,300,000 | RM 2,500–RM 20,000/mo | https://jongexpressproperty.online/type/warehouses-miri |
 | Condos | 8 | RM 320,000–RM 888,000 | RM 563,000 | RM 1,800–RM 3,000/mo | https://jongexpressproperty.online/type/condos-miri |
